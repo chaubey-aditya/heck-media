@@ -519,6 +519,32 @@ a { color: inherit; }
 .maths .total dd { font-family: var(--serif); font-size: 1.45rem; }
 .price-card.example { background: #f8f3e8; border-color: var(--gold-soft); }
 
+/* Pricing page */
+.btn[disabled], .btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+.pricing-plans { margin-top: 1.8rem; }
+.pricing-card .tick-list { margin-bottom: 1.2rem; }
+.pricing-action { margin-top: auto; }
+.pricing-action .btn { width: 100%; }
+.pricing-helper { margin: 0.65rem 0 0; font-size: 0.84rem; line-height: 1.45; color: var(--muted); }
+.price-card.dark .pricing-helper { color: #cfc6b4; }
+.price-sub-inline { font-family: var(--sans); font-size: 1rem; color: var(--muted); margin-left: 0.2rem; }
+.pricing-note { margin: 1.8rem auto 0; max-width: 62ch; text-align: center; font-size: 0.86rem; color: var(--muted); }
+
+/* Report status line on account details card */
+.account-report-note {
+  margin: 0 0 1.2rem;
+  padding: 1.05rem 1.1rem;
+  border: 1px solid var(--gold);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  background: #fdf8ec;
+  color: #3a2f1a;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.account-report-note p { margin: 0; }
+.account-report-note .btn { margin-top: 0.85rem; }
+
 /* Niches */
 .niche-grid {
   list-style: none;

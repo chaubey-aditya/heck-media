@@ -642,6 +642,9 @@ export default function Landing() {
                 <p className="price-sub">All figures in Indian rupees. Fees are always itemised.</p>
               </article>
             </div>
+            <div className="cta-row center-row">
+              <a className="btn btn-outline" id="see-analytics-plans" href="/pricing">See analytics plans →</a>
+            </div>
           </div>
         </section>
 

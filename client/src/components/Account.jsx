@@ -119,10 +119,11 @@ export default function Account() {
     setProfile(p);
     setView('details');
     setAccountStatus('');
-    const waiting = force === true || (p && p.report_status === 'waiting_screenshots');
+    const sent = !!(p && p.report_status === 'report_sent');
+    const waiting = !sent && (force === true || (p && p.report_status === 'waiting_screenshots'));
     setPrivateNotice(!!waiting);
     setForcePrivate(!!waiting);
-    setSuccess(waiting ? '' : (successText || SUCCESS_TEXT[r]));
+    setSuccess(waiting || sent ? '' : (successText || SUCCESS_TEXT[r]));
   }, []);
 
   const showAccount = useCallback((p, u, r, successText) => {
@@ -395,7 +396,11 @@ export default function Account() {
         });
       };
 
-      const reportStatus = isPrivate ? 'waiting_screenshots' : 'new';
+      /* One free report only: keep report_sent on edit/resubmit. */
+      const previousStatus = current.current.profile && current.current.profile.report_status;
+      const reportStatus = previousStatus === 'report_sent'
+        ? 'report_sent'
+        : (isPrivate ? 'waiting_screenshots' : 'new');
 
       return writeRow(true, reportStatus).catch((err) => {
         if (isMissingMetaColumn(err)) return writeRow(false);
@@ -637,6 +642,7 @@ export default function Account() {
                     <div className="account-actions">
                       <button className="btn btn-dark" id="account-save" type="submit" disabled={busy}>{saveLabel || submitDefault}</button>
                       <button className="btn btn-outline" id="account-cancel" type="button" hidden={!profile || !hasSubmittedProfile(profile, currentRole)} onClick={onCancel}>Cancel</button>
+                      <a className="btn btn-outline" id="account-pricing" href="/pricing">Pricing</a>
                       <button className="btn btn-outline" id="account-logout" type="button" onClick={(e) => runLogout(e.currentTarget)}>Log out</button>
                     </div>
                     <p className={'account-status' + (statusError ? ' is-error' : '')} id="account-status" role="status" aria-live="polite">{status}</p>
@@ -680,6 +686,17 @@ export default function Account() {
                     <div><dt>Status</dt><dd id="details-status">{dateText ? 'Submitted on ' + dateText : 'Submitted'}</dd></div>
                   </dl>
 
+                  {profile && profile.report_status === 'report_sent' ? (
+                    <div className="account-report-note" id="account-report-sent">
+                      <p>✅ Free analytics report received — your one free report has been sent to your Instagram DM. One free report per account.</p>
+                      <a className="btn btn-dark" href="/pricing">See analytics plans</a>
+                    </div>
+                  ) : (!privateNotice && (
+                    <div className="account-report-note" id="account-report-preparing">
+                      <p>Your one-time free analytics report is being prepared and will arrive in your Instagram DM.</p>
+                    </div>
+                  ))}
+
                   <div className="account-private-notice" id="account-private-notice" hidden={!privateNotice}>
                     <p className="private-notice-title">Your Instagram account is private 🔒</p>
                     <p>We can't see your posts, views or analytics from outside — and we don't guess numbers.</p>
@@ -696,6 +713,7 @@ export default function Account() {
 
                   <div className="account-actions">
                     <button className="btn btn-dark" id="account-edit" type="button" onClick={onEdit} ref={editRef}>Edit</button>
+                    <a className="btn btn-outline" id="account-pricing-details" href="/pricing">Pricing</a>
                     <button className="btn btn-outline" id="account-logout-details" type="button" onClick={(e) => runLogout(e.currentTarget)}>Log out</button>
                   </div>
                   <p className={'account-status' + (statusError ? ' is-error' : '')} id="account-status-details" role="status" aria-live="polite">{status}</p>

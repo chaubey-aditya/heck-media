@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export default function Header({ accountPage, signedIn, onOpenAuth }) {
+export default function Header({ accountPage, pricingPage, signedIn, onOpenAuth }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const linksRef = useRef(null);
@@ -22,8 +22,8 @@ export default function Header({ accountPage, signedIn, onOpenAuth }) {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const prefix = accountPage ? '/' : '';
-  const hash = (id) => (accountPage ? '/#' + id : '#' + id);
+  const innerPage = accountPage || pricingPage;
+  const hash = (id) => (innerPage ? '/#' + id : '#' + id);
 
   return (
     <header className={'site-header' + (scrolled ? ' scrolled' : '')} id="site-header">
@@ -40,8 +40,13 @@ export default function Header({ accountPage, signedIn, onOpenAuth }) {
           <li><a href={hash('faq')} onClick={closeMenu}>FAQ</a></li>
         </ul>
         <div className="nav-actions">
-          {accountPage ? (
-            <a className="btn btn-outline btn-sm nav-auth-btn" href="/">Home</a>
+          {innerPage ? (
+            <>
+              <a className="btn btn-outline btn-sm nav-auth-btn" href="/">Home</a>
+              {accountPage && (
+                <a className="btn btn-outline btn-sm nav-auth-btn" id="nav-pricing" href="/pricing">Pricing</a>
+              )}
+            </>
           ) : (
             <>
               {!signedIn && (
@@ -51,7 +56,10 @@ export default function Header({ accountPage, signedIn, onOpenAuth }) {
                 </>
               )}
               {signedIn && (
-                <a className="btn btn-outline btn-sm nav-auth-btn" id="nav-account" href="/account">My Account</a>
+                <>
+                  <a className="btn btn-outline btn-sm nav-auth-btn" id="nav-pricing" href="/pricing">Pricing</a>
+                  <a className="btn btn-outline btn-sm nav-auth-btn" id="nav-account" href="/account">My Account</a>
+                </>
               )}
             </>
           )}
