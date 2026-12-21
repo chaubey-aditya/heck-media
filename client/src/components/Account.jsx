@@ -494,7 +494,11 @@ export default function Account() {
             <div className="section-head">
               <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Your account</p>
               <h1 className="account-title" id="account-page-title">My Account</h1>
-              <p className="lead">Log in to submit or update your details. Your free report is sent to your Instagram DM.</p>
+              <p className="lead">{!hasSubmittedProfile(profile, currentRole)
+                ? 'Submit your details below — after submission, your one-time free report will be sent to your Instagram DM.'
+                : profile && profile.report_status === 'report_sent'
+                  ? 'Your free analytics report has been sent to your Instagram DM. One free report per account.'
+                  : 'Your details are submitted. Your free report will be sent to your Instagram DM.'}</p>
             </div>
 
             {phase === 'loading' && <p className="account-loading" id="account-loading">Checking your login…</p>}
