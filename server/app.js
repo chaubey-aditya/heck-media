@@ -1,0 +1,58 @@
+/* Heck Media — Express app.
+ * Shared by the local server (server/index.js) and Vercel (api/index.js).
+ */
+const path = require('path');
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const checkHandle = require('./routes/checkHandle');
+
+const app = express();
+
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+
+app.use(
+  helmet({
+    contentSecurityPolicy: false
+  })
+);
+app.use(cors());
+app.use(express.json({ limit: '32kb' }));
+
+/* General API limiter. The check-handle route keeps its own stricter
+ * 10 req/min token bucket with Retry-After. */
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 120,
+  standardHeaders: true,
+  legacyHeaders: false
+});
+app.use('/api/', apiLimiter);
+
+app.get('/api/health', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({
+    ok: true,
+    service: 'heck-media-api',
+    time: new Date().toISOString()
+  });
+});
+
+app.get('/api/check-handle', checkHandle);
+app.all('/api/check-handle', checkHandle);
+
+/* Unknown API routes return JSON instead of the SPA shell. */
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
+
+/* Serve the Vite build locally. On Vercel, static files are served by the platform. */
+const distDir = path.join(__dirname, '..', 'dist');
+app.use(express.static(distDir));
+app.get('*', (req, res) => {
+  res.sendFile(path.join(distDir, 'index.html'));
+});
+
+module.exports = app;
