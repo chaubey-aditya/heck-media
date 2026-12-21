@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FLOW, INITIAL_QUESTIONS, LINKS, WELCOME, respondToFreeText } from '../lib/assistant.js';
+import { FLOW, INITIAL_QUESTIONS, LINKS, respondToFreeText } from '../lib/assistant.js';
+import { configured, getClient } from '../lib/supabase.js';
 
 function canAutoFocus() {
   if (typeof window === 'undefined' || !window.matchMedia) return true;
@@ -11,6 +12,8 @@ export default function ChatBot() {
   const [messages, setMessages] = useState([]);
   const [suggestions, setSuggestions] = useState(INITIAL_QUESTIONS);
   const [input, setInput] = useState('');
+  const [handle, setHandle] = useState('');
+  const [history, setHistory] = useState([]);
   const greeted = useRef(false);
   const logRef = useRef(null);
   const inputRef = useRef(null);
@@ -28,16 +31,49 @@ export default function ChatBot() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  function addMessage(role, text, source, cta) {
-    setMessages((prev) => [...prev, { role, text, source, cta }]);
+  /* Resolve logged-in handle for greeting. */
+  useEffect(() => {
+    if (!configured) return;
+    let active = true;
+    const readHandle = (client, user) => {
+      if (!user) { if (active) setHandle(''); return; }
+      const read = (role) => client.from(role === 'business' ? 'profiles_businesses' : 'profiles_influencers').select('instagram_handle').eq('id', user.id).maybeSingle();
+      Promise.all([read('influencer'), read('business')]).then((rows) => {
+        if (!active) return;
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          if (r && r.data && r.data.instagram_handle) { setHandle(String(r.data.instagram_handle).replace(/^@/, '')); return; }
+        }
+        setHandle('');
+      }).catch(() => { if (active) setHandle(''); });
+    };
+    getClient().then((client) => {
+      if (!active) return;
+      client.auth.getSession().then((res) => {
+        const session = res && res.data ? res.data.session : null;
+        if (session && session.user) readHandle(client, session.user);
+      });
+      client.auth.onAuthStateChange((event, session) => {
+        if (!active) return;
+        if (event === 'SIGNED_OUT' || !session || !session.user) { setHandle(''); return; }
+        readHandle(client, session.user);
+      });
+    }).catch(() => { /* login optional */ });
+    return () => { active = false; };
+  }, []);
+
+  function addMessage(role, text, source, cta, title) {
+    setMessages((prev) => [...prev, { role, text, source, cta, title }]);
   }
 
   function openPanel() {
     setOpen(true);
     if (!greeted.current) {
       greeted.current = true;
-      addMessage('bot', WELCOME, 'Heck Media assistant · public website facts only');
+      const greeting = handle ? 'Hello @' + handle + ', how can I help you?' : 'Hello, how can I help you?';
+      addMessage('bot', greeting, 'Heck Media assistant · public website facts only', [], '');
       setSuggestions(INITIAL_QUESTIONS);
+      setHistory([]);
     }
     if (canAutoFocus() && inputRef.current) {
       try { inputRef.current.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
@@ -50,11 +86,26 @@ export default function ChatBot() {
   }
 
   function askPrepared(id) {
+    if (id === 'back') { goBack(); return; }
     const node = FLOW[id];
     if (!node) return;
     addMessage('user', node.question);
-    addMessage('bot', node.answer, 'Source: ' + node.source, node.cta);
+    addMessage('bot', node.answer, 'Source: ' + node.source, node.cta, node.title);
+    setHistory((prev) => [...prev, id]);
     setSuggestions(node.next || INITIAL_QUESTIONS);
+  }
+
+  function goBack() {
+    setHistory((prev) => {
+      const next = prev.slice(0, -1);
+      if (next.length === 0) {
+        setSuggestions(INITIAL_QUESTIONS);
+      } else {
+        const cur = FLOW[next[next.length - 1]];
+        setSuggestions((cur && cur.next) || INITIAL_QUESTIONS);
+      }
+      return next;
+    });
   }
 
   function onSubmit(e) {
@@ -64,9 +115,14 @@ export default function ChatBot() {
     setInput('');
     addMessage('user', text);
     const out = respondToFreeText(text);
-    addMessage('bot', out.text, 'Source: ' + out.source, out.cta);
+    addMessage('bot', out.text, out.source, out.cta, out.title);
     setSuggestions(out.questions || INITIAL_QUESTIONS);
+    if (out.nodeId) {
+      setHistory((prev) => [...prev, out.nodeId]);
+    }
   }
+
+  const canGoBack = history.length > 0;
 
   return (
     <>
@@ -104,6 +160,7 @@ export default function ChatBot() {
         <div className="chat-log" id="chat-log" role="log" aria-live="polite" ref={logRef}>
           {messages.map((m, i) => (
             <div key={i} className={'chat-msg ' + (m.role === 'user' ? 'from-user' : 'from-bot')}>
+              {m.title && m.role === 'bot' && <p className="chat-node-title">{m.title}</p>}
               <p className="chat-bubble">{m.text}</p>
               {m.source && <p className="chat-source">{m.source}</p>}
               {m.cta && m.cta.length > 0 && (
@@ -111,8 +168,9 @@ export default function ChatBot() {
                   {m.cta.map((key) => {
                     const link = LINKS[key];
                     if (!link) return null;
+                    const isInternal = String(link.href || '').startsWith('/');
                     return (
-                      <a key={key} className="btn btn-dark btn-sm chat-cta" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+                      <a key={key} className="btn btn-dark btn-sm chat-cta" href={link.href} target={isInternal ? '_self' : '_blank'} rel="noopener noreferrer">{link.label}</a>
                     );
                   })}
                 </div>
@@ -130,6 +188,11 @@ export default function ChatBot() {
               </button>
             );
           })}
+          {canGoBack && (
+            <button type="button" className="chat-suggestion chat-back" onClick={goBack}>
+              Back
+            </button>
+          )}
         </div>
         <form className="chat-form" id="chat-form" autoComplete="off" onSubmit={onSubmit}>
           <label className="sr-only" htmlFor="chat-input">Ask the Heck Media assistant</label>

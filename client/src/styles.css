@@ -1517,3 +1517,146 @@ body.auth-open { overflow: hidden; }
     max-height: min(72vh, 560px);
   }
 }
+
+/* Monitoring plans (3 tiers) */
+.monitor-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  align-items: stretch;
+}
+.monitor-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.monitor-card.is-popular {
+  border: 2px solid var(--gold);
+  box-shadow: 0 18px 40px rgba(193, 154, 61, 0.18);
+}
+.monitor-head { display: flex; flex-direction: column; gap: 0.3rem; }
+.monitor-badge {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #5c4714;
+}
+.monitor-badge.popular { background: var(--gold); color: #14110a; }
+.monitor-name { margin: 0.2rem 0 0; font-family: var(--serif); font-size: 1.5rem; }
+.monitor-price { font-family: var(--serif); font-size: 2.4rem; line-height: 1; margin: 0.3rem 0 0.2rem; }
+.monitor-total { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.monitor-subscribe-wrap { display: flex; flex-direction: column; gap: 0.4rem; }
+.monitor-subscribe { width: 100%; }
+.monitor-section { margin-top: 0.6rem; }
+.monitor-section-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+.monitor-features { list-style: none; margin: 0; padding: 0; }
+.monitor-feature { padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.monitor-feature:last-child { border-bottom: 0; }
+.monitor-feature.not-included { opacity: 0.55; }
+.monitor-feature-main { display: flex; align-items: flex-start; gap: 0.5rem; }
+.feature-status {
+  flex: none;
+  width: 1.1rem;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.feature-status.included { color: var(--gold); }
+.feature-status.not { color: var(--muted); }
+.feature-label { flex: 1 1 auto; font-size: 0.88rem; color: var(--ink); display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.not-included .feature-label { color: var(--muted); }
+.not-text { font-size: 0.72rem; color: var(--muted); font-style: italic; }
+.new-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #14110a;
+}
+.help-btn {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg-alt);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.help-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.help-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.help-popover {
+  margin: 0.4rem 0 0 1.6rem;
+  padding: 0.5rem 0.7rem;
+  background: #f8f3e8;
+  border: 1px solid var(--gold-soft);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.module-box {
+  margin: 0.5rem 0 0 1.6rem;
+  padding: 0.6rem 0.7rem;
+  background: #f8f3e8;
+  border: 1px solid var(--gold);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+}
+.module-title { margin: 0 0 0.3rem; font-size: 0.78rem; font-weight: 700; color: #5c4714; }
+.module-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.module-list li {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--white);
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .monitor-grid { grid-template-columns: repeat(3, 1fr); }
+  .pricing-top-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Chatbot node title + bigger tap targets */
+.chat-node-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.from-user .chat-node-title { color: var(--bg); }
+.chat-suggestion { min-height: 44px; padding: 0.5rem 0.85rem; font-size: 0.82rem; }
+.chat-back { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.chat-back:hover { background: #2a2a2a; }

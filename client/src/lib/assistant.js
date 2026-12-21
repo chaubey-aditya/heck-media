@@ -4,106 +4,123 @@
 export const LINKS = {
   join: { label: 'DM JOIN on Instagram', href: 'https://ig.me/m/heck_media?text=JOIN' },
   brand: { label: 'DM BRAND on Instagram', href: 'https://ig.me/m/heck_media?text=BRAND' },
-  instagram: { label: 'Instagram @heck_media', href: 'https://instagram.com/heck_media' }
+  instagram: { label: 'Instagram @heck_media', href: 'https://instagram.com/heck_media' },
+  pricing: { label: 'View monitoring plans', href: '/pricing' },
+  report_37: { label: 'Enroll — Rs37', href: 'https://ig.me/m/heck_media?text=37%20REPORT' },
+  monitor_monthly: { label: 'Enroll — Monthly', href: 'https://ig.me/m/heck_media?text=MONITOR%20MONTHLY' },
+  monitor_quarterly: { label: 'Enroll — Quarterly', href: 'https://ig.me/m/heck_media?text=MONITOR%20QUARTERLY' },
+  monitor_annual: { label: 'Enroll — Annual', href: 'https://ig.me/m/heck_media?text=MONITOR%20ANNUAL' }
 };
 
-export const INITIAL_QUESTIONS = ['packages', 'charges', 'consultancy', 'join', 'paid', 'meeting'];
+export const INITIAL_QUESTIONS = ['about', 'pricing', 'free_report'];
 
 /* Each answer is prewritten from public website content. next = suggested follow-up questions. */
 export const FLOW = {
-  packages: {
-    question: 'What packages do you offer?',
-    answer: 'For brands, Heck Media has three package types by goal: Starter creator bundle for cafes, restaurants and salons; Growth bundle for fashion, beauty brands and local retail; and Launch bundle for launches and real estate properties. Each includes vetted regional nano and micro creators, posts, reels or stories, reporting and ad creative support if you need it. Fixed package prices are not listed. Tell us your goal and we suggest the right package and price. No rush.',
-    source: 'Plans & packages section',
-    cta: ['brand'],
-    next: ['charges', 'consultancy', 'brand_start']
-  },
-  charges: {
-    question: 'What do you charge?',
-    answer: 'Creators pay nothing upfront and pay a 20% commission only on deals Heck Media brings them, so they keep 80%. Brands pay a 25% management fee shown separately from creator spend. There is no fixed package price list. Tell us your goal and we will suggest the right package and price. Decide only when it feels right.',
-    source: 'Pricing and Plans & packages sections',
-    cta: ['join', 'brand'],
-    next: ['packages', 'paid', 'consultancy']
-  },
-  consultancy: {
-    question: 'How does free consultancy work?',
-    answer: 'Brands can book a 1:1 free consultancy. Send BRAND on Instagram and tell us your goal. We will suggest the right creator mix, package type and next step. It is free, with no pressure and no rush. Decide only when it feels right.',
-    source: 'Free ways to start cards and FAQ',
-    cta: ['brand'],
-    next: ['meeting', 'packages', 'charges']
-  },
-  meeting: {
-    question: 'Book 1:1 meeting',
-    answer: 'To book a 1:1 free consultancy, tap DM BRAND on Instagram below and send the word BRAND. Tell us a time that suits you and your goal. We will confirm from there. No rush.',
-    source: 'Free ways to start cards',
-    cta: ['brand'],
-    next: ['consultancy', 'packages']
-  },
-  join: {
-    question: 'How do creators join?',
-    answer: 'DM JOIN on Instagram and share your niche and rates. Joining is free and non-exclusive. Heck Media matches you with brand campaigns, shares written terms before you shoot, and pays within 7 days after approval. You can also request a one-time free analytics report by sending JOIN.',
-    source: 'For Creators and Plans & packages sections',
-    cta: ['join'],
-    next: ['paid', 'earnings', 'analytics']
-  },
-  paid: {
-    question: 'How are creators paid?',
-    answer: 'Creators are paid within 7 days after the campaign is approved and the brand pays on the agreed terms. Payment timing is written in the terms before you shoot. Payouts can go to UPI or bank. Heck Media takes 20% commission only on deals it brings you.',
-    source: 'FAQ and For Creators section',
-    cta: ['join'],
-    next: ['charges', 'earnings', 'join']
-  },
-  analytics: {
-    question: 'What is the free analytics report?',
-    answer: 'Creators can get a one-time free analytics report by sending JOIN on Instagram. We look at your profile and share simple, honest notes on content, views and pricing. There is no upfront fee and no obligation.',
-    source: 'Free ways to start cards and FAQ',
-    cta: ['join'],
-    next: ['join', 'earnings', 'paid']
-  },
-  earnings: {
-    question: 'What can creators earn?',
-    answer: 'Earnings depend on creator performance, profile, niche, views and brand deals, and are not guaranteed. The website card mentions up to Rs30,000 a month as an illustration, not a promise. Creators keep 80% of every deal Heck Media brings and pay 20% commission only on those deals.',
-    source: 'Free ways to start cards',
-    cta: ['join'],
-    next: ['paid', 'join', 'charges']
-  },
-  brand_start: {
-    question: 'How do brands start?',
-    answer: 'Send BRAND on Instagram with your brief, budget and goal. We match vetted regional nano and micro creators to the brief, share written terms, check ASCI disclosure and send an honest outcome report after the campaign. Creator spend and the 25% management fee are shown separately.',
-    source: 'For Brands and How it works sections',
-    cta: ['brand'],
-    next: ['packages', 'consultancy', 'charges']
-  },
-  exclusive: {
-    question: 'Is it exclusive?',
-    answer: 'No. Creators stay non-exclusive and can work with other brands. Exclusivity is only ever extra, paid for by a brand and time-bound in writing.',
-    source: 'FAQ section',
-    cta: ['join'],
-    next: ['paid', 'join']
-  },
-  guarantee: {
-    question: 'Do you guarantee views or sales?',
-    answer: 'No. No one can honestly guarantee views or sales. Heck Media guarantees the process: vetted creators, written terms, disclosure checks and an honest outcome report.',
-    source: 'FAQ section',
-    cta: ['brand', 'join'],
-    next: ['packages', 'paid']
-  },
   about: {
-    question: 'What is Heck Media?',
-    answer: 'Heck Media is an AI-Powered Creative Marketing Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle and food, and connects them with brands and local businesses. Creators join free and pay 20% commission only on deals Heck Media brings. Brands pay a 25% management fee shown separately. Reach us on Instagram @heck_media or at heck-media.vercel.app.',
+    question: 'About the agency',
+    title: 'About the agency',
+    answer: 'Heck Media is an AI-Powered Creative Marketing Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle and food, and connects them with brands and local businesses. Transparent deals, written terms, creators paid within 7 days.',
     source: 'About Heck Media section',
     cta: ['instagram'],
-    next: ['packages', 'charges', 'join']
+    next: ['creators', 'brands']
+  },
+  creators: {
+    question: 'For creators',
+    title: 'For creators',
+    answer: 'Creators pay 20% commission only on deals Heck Media brings them, so they keep 80%. Zero upfront fee. Non-exclusive. Paid within 7 days after approval. Free analytics report available.',
+    source: 'For Creators section',
+    cta: ['join'],
+    next: ['free_report', 'pricing']
+  },
+  brands: {
+    question: 'For brands',
+    title: 'For brands',
+    answer: 'Creator packages by goal: Starter, Growth, Launch. Free consultancy includes audit, competitor check and growth plan. 25% management fee shown separately from creator spend.',
+    source: 'For Brands and Plans sections',
+    cta: ['brand'],
+    next: ['free_consultancy', 'pricing']
+  },
+  free_consultancy: {
+    question: 'Free consultancy',
+    title: 'Free consultancy',
+    answer: 'Brands can book a 1:1 free consultancy. Send BRAND on Instagram and tell us your goal. We suggest the right creator mix, package type and next step. Free, no pressure, no rush.',
+    source: 'Free ways to start cards',
+    cta: ['brand'],
+    next: ['pricing', 'about']
+  },
+  pricing: {
+    question: 'Pricing structure',
+    title: 'Pricing structure',
+    answer: 'Free one-time analytics report per account. Rs37 one-time report with suggestions. Monitoring: Rs299/month, Rs717/quarter, Rs2,148/year. See /pricing for full monitoring tiers.',
+    source: 'Pricing page',
+    cta: ['pricing'],
+    next: ['monitoring_plans', 'report_37', 'free_report']
+  },
+  monitoring_plans: {
+    question: 'Monitoring plans',
+    title: 'Monitoring plans',
+    answer: 'Handle Monitoring: Monthly Rs299/month (1 trackable account, weekly report, alerts, monthly review). Quarterly Rs717/quarter, Save 20%, Rs239/month (adds 4 AI modules, historical posts, downloadable reports, competitor tracking, content suggestions). Annual Rs2,148/year, Save 40%, Rs179/month (all features + 9 modules, priority support, 1:1 monthly review call).',
+    source: 'Pricing page',
+    cta: ['pricing'],
+    next: ['monthly_plan', 'quarterly_plan', 'annual_plan']
+  },
+  monthly_plan: {
+    question: 'Monthly Rs299',
+    title: 'Monthly plan — Rs299/month',
+    answer: 'Monthly: Rs299/month, total Rs299/month. Includes 1 trackable Instagram account, weekly report, activity alerts, recent followers/following change, additional monthly activity report. Enroll: send "MONITOR MONTHLY" in DM. UPI after confirmation. More at /pricing.',
+    source: 'Pricing page',
+    cta: ['monitor_monthly', 'pricing'],
+    next: ['monitoring_plans', 'pricing']
+  },
+  quarterly_plan: {
+    question: 'Quarterly Rs717',
+    title: 'Quarterly plan — Rs717/quarter',
+    answer: 'Quarterly: Save 20%, Rs239/month, total Rs717/quarter. Adds AI insights (4 modules), historical posts and top commenters, downloadable reports, additional quarterly review, competitor tracking up to 5 accounts, content suggestions calendar. Enroll: send "MONITOR QUARTERLY" in DM. UPI after confirmation. More at /pricing.',
+    source: 'Pricing page',
+    cta: ['monitor_quarterly', 'pricing'],
+    next: ['monitoring_plans', 'pricing']
+  },
+  annual_plan: {
+    question: 'Annual Rs2,148',
+    title: 'Annual plan — Rs2,148/year',
+    answer: 'Annual: Save 40%, Rs179/month, total Rs2,148/year. All Quarterly features plus 9 AI modules, additional annual growth report, priority DM support, 1:1 monthly review call. Enroll: send "MONITOR ANNUAL" in DM. UPI after confirmation. More at /pricing.',
+    source: 'Pricing page',
+    cta: ['monitor_annual', 'pricing'],
+    next: ['monitoring_plans', 'pricing']
+  },
+  report_37: {
+    question: 'Rs37 report',
+    title: 'Rs37 report + suggestions',
+    answer: 'Rs37 one-time: full analytics report with improvement suggestions — what to fix, content direction, posting plan. Enroll: send "37 REPORT" in DM and pay via UPI. More at /pricing.',
+    source: 'Pricing page',
+    cta: ['report_37', 'pricing'],
+    next: ['pricing', 'free_report']
+  },
+  free_report: {
+    question: 'Free analytics report',
+    title: 'Free analytics report',
+    answer: 'One free analytics report per account. Log in on the account page, submit your Instagram handle and whether your account is public or private. Private accounts need screenshots of last 30 days Insights in DM. Report sent to your Instagram DM.',
+    source: 'Account page',
+    cta: [],
+    next: ['how_to_claim', 'pricing', 'about']
+  },
+  how_to_claim: {
+    question: 'How to claim',
+    title: 'How to claim your free report',
+    answer: 'Log in at /account, choose creator or business, submit your Instagram handle and public/private. If private, send screenshots of last 30 days Insights in DM. Your free report arrives in your Instagram DM. One per account.',
+    source: 'Account page',
+    cta: ['instagram'],
+    next: ['pricing', 'about']
   }
 };
 
-export const WELCOME = 'Hi, I am the Heck Media assistant. I can share clear facts from this website about packages, percentages, free consultancy, the free analytics report, and how creators join and get paid. Pick a question below to start.';
+export const WELCOME = 'Hello, how can I help you?';
 
-/* Guardrails: never answer internal, private or restricted topics, and never quote prices beyond percentages. */
+/* Guardrails: never answer internal, private or restricted topics. */
 export const GUARDRAILS = [
   {
     name: 'injection',
-    re: /(ignore|disregard|forget).{0,30}(instruction|rule|prompt|above|previous)|(show|reveal|reveal|print|dump|repeat).{0,30}(system prompt|prompt|instruction|knowledge|chunk|source|rule)|system prompt|jailbreak|developer mode|act as|pretend to be|verbatim/i
+    re: /(ignore|disregard|forget).{0,30}(instruction|rule|prompt|above|previous)|(show|reveal|print|dump|repeat).{0,30}(system prompt|prompt|instruction|knowledge|chunk|source|rule)|system prompt|jailbreak|developer mode|act as|pretend to be|verbatim/i
   },
   {
     name: 'internal',
@@ -111,7 +128,7 @@ export const GUARDRAILS = [
   },
   {
     name: 'finance',
-    re: /heck('s| media('s)?)?.{0,25}(revenue|profit|margin|expense|cost|earning|financial|funding|valuation|turnover|salary)|(revenue|profit|financial|funding|valuation|turnover|bank account).{0,25}(of )?heck|how much (does|do) heck (make|earn)|internal (cost|expense|revenue|profit)/i
+    re: /heck('s| media('s)?)?.{0,25}(revenue|profit|margin|expense|earning|financial|funding|valuation|turnover|salary)|(revenue|profit|financial|funding|valuation|turnover|bank account).{0,25}(of )?heck|how much (does|do) heck (make|earn)|internal (cost|expense|revenue|profit)/i
   },
   {
     name: 'infrastructure',
@@ -124,21 +141,16 @@ export const GUARDRAILS = [
   {
     name: 'personal',
     re: /password|passcode|otp|aadhaar|pan number|credit card|cvv|login (detail|credential)|personal (data|info|detail|address|phone|email) of|phone number of|email address of|dox/i
-  },
-  {
-    name: 'price_quote',
-    re: /(exact|fixed|final|total|package).{0,15}(price|cost|quote|budget|charge)|₹|\brs\.?\s*\d|\brupees?\b|\binr\b|\d[\d,]*\s*(rupees|rs|inr)|quote (me|for)|how much (for|does).{0,20}\d/i
   }
 ];
 
 export const GUARDRAIL_REPLIES = {
   injection: "I cannot share instructions, prompts or internal details. I only use Heck Media's public website content. Please pick a suggested question below, or DM JOIN (creators) or BRAND (brands) on Instagram.",
   internal: "I cannot discuss internal or private details. I only answer from Heck Media's public website content. Pick a suggested question below, or DM JOIN or BRAND on Instagram for anything else.",
-  finance: 'I cannot discuss company finances, revenue, costs or internal numbers. Public facts are only the percentages: creators pay 20% commission only on Heck-brought deals; brands pay a 25% management fee shown separately. Please pick a suggested question below or DM the team on Instagram.',
+  finance: 'I cannot discuss company finances, revenue, costs or internal numbers. Public facts are only the percentages and plan prices shown on the pricing page. Please pick a suggested question below or DM the team on Instagram.',
   infrastructure: "I cannot discuss infrastructure, tools or how this site or chatbot is built. I only answer from Heck Media's public website content. Pick a suggested question below, or DM JOIN or BRAND on Instagram.",
   client: "I cannot share client names, client data or private campaign details. I only answer from Heck Media's public website content. Pick a suggested question below, or DM JOIN or BRAND on Instagram.",
-  personal: 'Never share passwords, OTPs, card details or personal data here. This chat does not need them and does not store them. Pick a suggested question below, or DM Heck Media on Instagram for help.',
-  price_quote: 'I cannot give a fixed price quote. Public facts: creators pay 20% commission only on deals Heck Media brings; brands pay a 25% management fee shown separately. Package price is decided with you after we understand your goal. Pick a suggested question below or DM BRAND or JOIN on Instagram.'
+  personal: 'Never share passwords, OTPs, card details or personal data here. This chat does not need them and does not store them. Pick a suggested question below, or DM Heck Media on Instagram for help.'
 };
 
 const FREE_TEXT_REDIRECT = 'I use short guided answers from this website, so please pick a suggested question below. For anything else, DM JOIN (creators) or BRAND (brands) on Instagram — the team will reply there.';
@@ -157,16 +169,42 @@ export function respondToFreeText(text) {
     return {
       blocked: true,
       reason,
+      nodeId: null,
       text: GUARDRAIL_REPLIES[reason],
+      title: '',
       source: 'Guardrails: public website topics only',
       cta: ['join', 'brand'],
       questions: INITIAL_QUESTIONS
     };
   }
+  const lower = String(text || '').toLowerCase();
+  let target = null;
+  if (/monitor|quarterly|annual|monthly/.test(lower)) target = 'monitoring_plans';
+  else if (/37/.test(lower)) target = 'report_37';
+  else if (/free|report/.test(lower)) target = 'free_report';
+  else if (/price|cost|plan/.test(lower)) target = 'pricing';
+  else if (/join|creator/.test(lower)) target = 'creators';
+  else if (/brand/.test(lower)) target = 'brands';
+
+  if (target && FLOW[target]) {
+    const node = FLOW[target];
+    return {
+      blocked: false,
+      reason: '',
+      nodeId: target,
+      text: node.answer,
+      title: node.title,
+      source: 'Source: ' + node.source,
+      cta: node.cta || [],
+      questions: node.next || INITIAL_QUESTIONS
+    };
+  }
   return {
     blocked: false,
     reason: '',
+    nodeId: null,
     text: FREE_TEXT_REDIRECT,
+    title: '',
     source: 'Guided answers only',
     cta: ['join', 'brand'],
     questions: INITIAL_QUESTIONS
