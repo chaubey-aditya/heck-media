@@ -57,6 +57,60 @@ function Footer() {
 
 const EMPTY_FORM = { name: '', handle: '', city: '', niche: '', businessType: '', privacy: '' };
 
+const RC_EMPTY = { reel: '', story: '', static_post: '', carousel: '', ugc_video: '', live_session: '', usage_rights_pct: '', whitelisting_pct: '', barter: 'no', notes: '' };
+
+function cleanNum(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return null;
+  const n = Number(s.replace(/[^0-9.]/g, ''));
+  if (isNaN(n)) return s;
+  return n;
+}
+
+function mapRcToForm(rc) {
+  if (!rc) return { ...RC_EMPTY };
+  return {
+    reel: rc.reel != null ? String(rc.reel) : '',
+    story: rc.story != null ? String(rc.story) : '',
+    static_post: rc.static_post != null ? String(rc.static_post) : '',
+    carousel: rc.carousel != null ? String(rc.carousel) : '',
+    ugc_video: rc.ugc_video != null ? String(rc.ugc_video) : '',
+    live_session: rc.live_session != null ? String(rc.live_session) : '',
+    usage_rights_pct: rc.usage_rights_pct != null ? String(rc.usage_rights_pct) : '',
+    whitelisting_pct: rc.whitelisting_pct != null ? String(rc.whitelisting_pct) : '',
+    barter: rc.barter === 'yes' ? 'yes' : 'no',
+    notes: rc.notes ? String(rc.notes) : ''
+  };
+}
+
+function hasRateCard(rc) {
+  if (!rc) return false;
+  const keys = ['reel', 'story', 'static_post', 'carousel', 'ugc_video', 'live_session', 'usage_rights_pct', 'whitelisting_pct'];
+  if (keys.some((k) => rc[k] != null && String(rc[k]).trim() !== '')) return true;
+  if (rc.barter === 'yes') return true;
+  if (rc.notes && String(rc.notes).trim()) return true;
+  return false;
+}
+
+function suggestTier(followers) {
+  const n = Number(String(followers || '').replace(/[^0-9]/g, ''));
+  if (!n || n <= 0) return null;
+  if (n <= 10000) return { name: 'Nano', note: '1k–10k followers', range: '₹500–5,000 per Reel' };
+  if (n <= 100000) return { name: 'Micro', note: '10k–100k followers', range: '₹5,000–50,000 per Reel' };
+  if (n <= 500000) return { name: 'Mid', note: '100k–500k followers', range: '₹25,000–2,00,000 per Reel' };
+  if (n <= 1000000) return { name: 'Macro', note: '500k–1M followers', range: '₹1,00,000–5,00,000 per Reel' };
+  return { name: 'Mega', note: '1M+ followers', range: '₹5,00,000+ per Reel' };
+}
+
+function money(v) {
+  if (v == null || String(v).trim() === '') return '—';
+  return '₹' + String(v);
+}
+function pct(v) {
+  if (v == null || String(v).trim() === '') return '—';
+  return String(v) + '%';
+}
+
 export default function Account() {
   useReveal();
   const [phase, setPhase] = useState('loading'); // loading | loggedOut | signedIn
@@ -65,7 +119,7 @@ export default function Account() {
   const [authError, setAuthError] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
 
-  const current = useRef({ client: null, user: null, role: 'influencer', profile: null });
+  const current = useRef({ client: null, user: null, role: 'influencer', profile: null, locked: false });
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [view, setView] = useState('form'); // form | details
@@ -78,11 +132,24 @@ export default function Account() {
   const [success, setSuccess] = useState('');
   const [privateNotice, setPrivateNotice] = useState(false);
   const [forcePrivate, setForcePrivate] = useState(false);
+  const [roleLocked, setRoleLocked] = useState(false);
+  const [roleNotice, setRoleNotice] = useState('');
   const handleRef = useRef(null);
   const nicheRef = useRef(null);
   const bizRef = useRef(null);
   const privacyRef = useRef(null);
   const editRef = useRef(null);
+
+  // Rate card state (influencer only)
+  const [rateCard, setRateCard] = useState(null);
+  const [rcEditing, setRcEditing] = useState(false);
+  const [rcForm, setRcForm] = useState({ ...RC_EMPTY });
+  const [rcStatus, setRcStatus] = useState('');
+  const [rcStatusError, setRcStatusError] = useState(false);
+  const [rcSaving, setRcSaving] = useState(false);
+  const [rcColumnMissing, setRcColumnMissing] = useState(false);
+  const [rcFollowers, setRcFollowers] = useState('');
+  const [rcViews, setRcViews] = useState('');
 
   const setAuthMsg = (text, isError) => {
     setAuthStatus(text || '');
@@ -92,10 +159,30 @@ export default function Account() {
     setStatus(text || '');
     setStatusError(!!isError);
   };
+  const setRcMsg = (text, isError) => {
+    setRcStatus(text || '');
+    setRcStatusError(!!isError);
+  };
 
   const showLoginPrompt = useCallback((message, isError) => {
     setPhase('loggedOut');
     setAuthMsg(message || '', isError);
+  }, []);
+
+  const hydrateRateCard = useCallback((p, u) => {
+    const fromProfile = p && p.rate_card ? p.rate_card : null;
+    let fromLocal = null;
+    const key = u && u.id ? 'heck-rate-card-' + u.id : '';
+    if (key) {
+      try { fromLocal = JSON.parse(window.localStorage.getItem(key) || 'null'); } catch (e) { fromLocal = null; }
+    }
+    const rc = fromProfile || fromLocal || null;
+    setRateCard(rc);
+    setRcForm(mapRcToForm(rc));
+    setRcEditing(false);
+    setRcStatus('');
+    setRcStatusError(false);
+    setRcColumnMissing(!fromProfile && !!fromLocal);
   }, []);
 
   const fillAccount = useCallback((p, userMeta, r) => {
@@ -126,11 +213,18 @@ export default function Account() {
     setSuccess(waiting || sent ? '' : (successText || SUCCESS_TEXT[r]));
   }, []);
 
-  const showAccount = useCallback((p, u, r, successText) => {
-    current.current = { client: current.current.client, user: u, role: r, profile: p };
-    setRoleState(setRole(r, false));
+  const showAccount = useCallback((p, u, r, successText, locked, preferredRole) => {
+    current.current = { client: current.current.client, user: u, role: r, profile: p, locked: !!locked };
+    setRoleState(setRole(r, locked ? true : false));
     setUser(u);
     setProfile(p);
+    setRoleLocked(!!locked);
+    if (locked && preferredRole && preferredRole !== r) {
+      const label = r === 'business' ? 'Business' : 'Influencer';
+      setRoleNotice('This Google account is registered as an ' + label + ' account. One account, one category — it cannot be changed. Use a different Google account for the other category.');
+    } else {
+      setRoleNotice('');
+    }
     fillAccount(p, (u && u.user_metadata) || {}, r);
     setPrivateNotice(false);
     setSuccess('');
@@ -145,42 +239,18 @@ export default function Account() {
     setPhase('signedIn');
     setBusy(false);
     setSaveLabel('');
-  }, [fillAccount, showDetailsCard]);
+    hydrateRateCard(p, u);
+  }, [fillAccount, showDetailsCard, hydrateRateCard]);
 
   const loadProfile = useCallback((client, u, preferredRole) => {
-    const wanted = preferredRole === 'business' ? 'business' : 'influencer';
-    const other = wanted === 'business' ? 'influencer' : 'business';
     const read = (r) => client.from(TABLES[r]).select('*').eq('id', u.id).maybeSingle();
-    const makeRow = (r) => {
-      const meta = u.user_metadata || {};
-      const row = {
-        id: u.id,
-        email: u.email || '',
-        name: cleanText(meta.full_name, 60) || cleanText(meta.name, 60),
-        avatar_url: String(meta.avatar_url || '')
-      };
-      if (r === 'business') row.business_type = '';
-      else row.niche = '';
-      return row;
-    };
-    return read(wanted).then((res) => {
-      if (res.error) throw res.error;
-      if (res.data) return { role: wanted, profile: res.data };
-      return read(other).then((res2) => {
-        if (res2.error) throw res2.error;
-        if (res2.data) return { role: other, profile: res2.data };
-        const row = makeRow(wanted);
-        return client.from(TABLES[wanted]).insert(row).select('*').single().then((res3) => {
-          if (!res3.error) return { role: wanted, profile: res3.data };
-          if (res3.error.code === '23505') {
-            return read(wanted).then((res4) => {
-              if (res4.error) throw res4.error;
-              return { role: wanted, profile: res4.data };
-            });
-          }
-          throw res3.error;
-        });
-      });
+    return Promise.all([read('influencer'), read('business')]).then(([inf, biz]) => {
+      if (inf.error) throw inf.error;
+      if (biz.error) throw biz.error;
+      if (inf.data) return { role: 'influencer', profile: inf.data, locked: true };
+      if (biz.data) return { role: 'business', profile: biz.data, locked: true };
+      const wanted = preferredRole === 'business' ? 'business' : 'influencer';
+      return { role: wanted, profile: null, locked: false };
     });
   }, []);
 
@@ -188,8 +258,9 @@ export default function Account() {
     if (!session || !session.user) return;
     current.current.client = client;
     current.current.user = session.user;
-    loadProfile(client, session.user, getRole()).then((out) => {
-      showAccount(out.profile, session.user, out.role);
+    const preferred = getRole();
+    loadProfile(client, session.user, preferred).then((out) => {
+      showAccount(out.profile, session.user, out.role, undefined, out.locked, preferred);
     }).catch((err) => {
       const code = err && err.code ? String(err.code) : '';
       const hint = (code === '42P01' || code === 'PGRST205')
@@ -208,6 +279,8 @@ export default function Account() {
     setAccountStatus('');
     setSuccess('');
     setPrivateNotice(false);
+    setRoleLocked(false);
+    setRoleNotice('');
     showLoginPrompt('', false);
   }, [showLoginPrompt]);
 
@@ -263,7 +336,7 @@ export default function Account() {
       return;
     }
     setGoogleBusy(true);
-    setAuthMsg('Opening Google\u2026');
+    setAuthMsg('Opening Google\\u2026');
     getClient().then((client) => client.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -279,6 +352,11 @@ export default function Account() {
   };
 
   const onField = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  const onCategoryChange = (r) => {
+    setRoleState(setRole(r));
+    current.current.role = r;
+  };
 
   const checkHandle = (handle) => {
     if (typeof window.fetch !== 'function') return Promise.resolve(null);
@@ -349,76 +427,113 @@ export default function Account() {
     }
     const declaredPrivate = privacy === 'private';
 
-    setBusy(true);
-    setPrivateNotice(false);
-    setBusy(true);
-    setSaveLabel('Checking your Instagram account\u2026');
-    setAccountStatus('Checking your Instagram account\u2026');
+    const chosenRole = current.current.role;
 
-    checkHandle(handle).then((serverPrivate) => {
-      const isPrivate = declaredPrivate || serverPrivate === true;
-      setSaveLabel('Saving\u2026');
-      setAccountStatus('Saving\u2026');
-
-      const isMissingMetaColumn = (err) => {
-        const code = err && err.code ? String(err.code) : '';
-        const msg = err && err.message ? String(err.message) : '';
-        if (code === '42703' || code === 'PGRST204') return true;
-        return /submitted_at|report_status/i.test(msg) && /column|schema cache/i.test(msg);
-      };
-      const copyInto = (target, source) => {
-        for (const k in source) {
-          if (Object.prototype.hasOwnProperty.call(source, k)) target[k] = source[k];
-        }
-        return target;
-      };
-      const writeRow = (includeMeta, reportStatus) => {
-        const body = copyInto({}, payload);
-        if (includeMeta) {
-          body.submitted_at = new Date().toISOString();
-          body.report_status = reportStatus || 'new';
-        }
-        return current.current.client.from(TABLES[current.current.role]).update(body).eq('id', current.current.user.id).select('*').maybeSingle().then((res) => {
-          if (res.error) throw res.error;
-          if (res.data) return res.data;
-          const base = current.current.profile || {};
-          const row = copyInto({
-            id: current.current.user.id,
-            email: current.current.user.email || base.email || '',
-            name: base.name || payload.name || '',
-            avatar_url: base.avatar_url || ''
-          }, body);
-          return current.current.client.from(TABLES[current.current.role]).upsert(row, { onConflict: 'id' }).select('*').maybeSingle().then((res2) => {
-            if (res2.error) throw res2.error;
-            if (!res2.data) throw new Error('The save did not return your profile row. Please try again.');
-            return res2.data;
-          });
-        });
-      };
-
-      /* One free report only: keep report_sent on edit/resubmit. */
-      const previousStatus = current.current.profile && current.current.profile.report_status;
-      const reportStatus = previousStatus === 'report_sent'
-        ? 'report_sent'
-        : (isPrivate ? 'waiting_screenshots' : 'new');
-
-      return writeRow(true, reportStatus).catch((err) => {
-        if (isMissingMetaColumn(err)) return writeRow(false);
+    // Role lock enforcement: refuse writing to the other table if a row exists.
+    const guard = Promise.all([
+      current.current.client.from(TABLES.influencer).select('id').eq('id', current.current.user.id).maybeSingle(),
+      current.current.client.from(TABLES.business).select('id').eq('id', current.current.user.id).maybeSingle()
+    ]).then(([a, b]) => {
+      if (a.error) throw a.error;
+      if (b.error) throw b.error;
+      const existing = a.data ? 'influencer' : (b.data ? 'business' : null);
+      if (existing && existing !== chosenRole) {
+        const err = new Error('ROLE_LOCKED');
+        err.lockedRole = existing;
         throw err;
-      }).then((row) => {
-        setBusy(false);
-        setSaveLabel('');
-        current.current.profile = row;
-        setProfile(row);
-        fillAccount(row, (current.current.user && current.current.user.user_metadata) || {}, current.current.role);
-        showDetailsCard(row, (current.current.user && current.current.user.user_metadata) || {}, current.current.role, SUCCESS_TEXT[current.current.role], isPrivate);
-        if (editRef.current) { try { editRef.current.focus(); } catch (e2) { /* ignore */ } }
+      }
+      return existing;
+    });
+
+    guard.then((existing) => {
+      setBusy(true);
+      setPrivateNotice(false);
+      setSaveLabel('Checking your Instagram account\\u2026');
+      setAccountStatus('Checking your Instagram account\\u2026');
+      if (existing) {
+        setRoleLocked(true);
+        current.current.locked = true;
+      }
+
+      checkHandle(handle).then((serverPrivate) => {
+        const isPrivate = declaredPrivate || serverPrivate === true;
+        setSaveLabel('Saving\\u2026');
+        setAccountStatus('Saving\\u2026');
+
+        const isMissingMetaColumn = (err) => {
+          const code = err && err.code ? String(err.code) : '';
+          const msg = err && err.message ? String(err.message) : '';
+          if (code === '42703' || code === 'PGRST204') return true;
+          return /submitted_at|report_status/i.test(msg) && /column|schema cache/i.test(msg);
+        };
+        const copyInto = (target, source) => {
+          for (const k in source) {
+            if (Object.prototype.hasOwnProperty.call(source, k)) target[k] = source[k];
+          }
+          return target;
+        };
+        const writeRow = (includeMeta, reportStatus) => {
+          const body = copyInto({}, payload);
+          if (includeMeta) {
+            body.submitted_at = new Date().toISOString();
+            body.report_status = reportStatus || 'new';
+          }
+          return current.current.client.from(TABLES[current.current.role]).update(body).eq('id', current.current.user.id).select('*').maybeSingle().then((res) => {
+            if (res.error) throw res.error;
+            if (res.data) return res.data;
+            const base = current.current.profile || {};
+            const row = copyInto({
+              id: current.current.user.id,
+              email: current.current.user.email || base.email || '',
+              name: base.name || payload.name || '',
+              avatar_url: base.avatar_url || ''
+            }, body);
+            return current.current.client.from(TABLES[current.current.role]).upsert(row, { onConflict: 'id' }).select('*').maybeSingle().then((res2) => {
+              if (res2.error) throw res2.error;
+              if (!res2.data) throw new Error('The save did not return your profile row. Please try again.');
+              return res2.data;
+            });
+          });
+        };
+
+        /* One free report only: keep report_sent on edit/resubmit. */
+        const previousStatus = current.current.profile && current.current.profile.report_status;
+        const reportStatus = previousStatus === 'report_sent'
+          ? 'report_sent'
+          : (isPrivate ? 'waiting_screenshots' : 'new');
+
+        return writeRow(true, reportStatus).catch((err) => {
+          if (isMissingMetaColumn(err)) return writeRow(false);
+          throw err;
+        }).then((row) => {
+          setBusy(false);
+          setSaveLabel('');
+          current.current.profile = row;
+          setProfile(row);
+          setRoleLocked(true);
+          current.current.locked = true;
+          fillAccount(row, (current.current.user && current.current.user.user_metadata) || {}, current.current.role);
+          showDetailsCard(row, (current.current.user && current.current.user.user_metadata) || {}, current.current.role, SUCCESS_TEXT[current.current.role], isPrivate);
+          hydrateRateCard(row, current.current.user);
+          if (editRef.current) { try { editRef.current.focus(); } catch (e2) { /* ignore */ } }
+        });
       });
     }).catch((err) => {
       setBusy(false);
       setSaveLabel('');
       setSuccess('');
-      setAccountStatus('Could not save: ' + (err && err.message ? err.message : 'unknown error'), true);
+      if (err && err.message === 'ROLE_LOCKED') {
+        const label = err.lockedRole === 'business' ? 'Business' : 'Influencer';
+        const msg = 'This Google account is registered as an ' + label + ' account. One account, one category — it cannot be changed. Use a different Google account for the other category.';
+        setRoleNotice(msg);
+        setAccountStatus(msg, true);
+        current.current.role = err.lockedRole;
+        setRoleState(setRole(err.lockedRole, false));
+        setRoleLocked(true);
+        current.current.locked = true;
+      } else {
+        setAccountStatus('Could not save: ' + (err && err.message ? err.message : 'unknown error'), true);
+      }
     });
   };
 
@@ -442,13 +557,102 @@ export default function Account() {
     setTimeout(() => { if (editRef.current) { try { editRef.current.focus(); } catch (e) { /* ignore */ } } }, 0);
   };
 
+  const saveRateCard = () => {
+    if (!configured || !current.current.client || !current.current.user) {
+      setRcMsg('Login setup in progress.', true);
+      return;
+    }
+    const rc = {
+      reel: cleanNum(rcForm.reel),
+      story: cleanNum(rcForm.story),
+      static_post: cleanNum(rcForm.static_post),
+      carousel: cleanNum(rcForm.carousel),
+      ugc_video: cleanNum(rcForm.ugc_video),
+      live_session: cleanNum(rcForm.live_session),
+      usage_rights_pct: cleanNum(rcForm.usage_rights_pct),
+      whitelisting_pct: cleanNum(rcForm.whitelisting_pct),
+      barter: rcForm.barter === 'yes' ? 'yes' : 'no',
+      notes: cleanText(rcForm.notes, 240)
+    };
+
+    setRcSaving(true);
+    setRcMsg('');
+    const isMissingColumn = (err) => {
+      const code = err && err.code ? String(err.code) : '';
+      const msg = err && err.message ? String(err.message) : '';
+      if (code === '42703' || code === 'PGRST204') return true;
+      return /rate_card/i.test(msg) && /column|schema cache/i.test(msg);
+    };
+
+    current.current.client.from(TABLES.influencer).update({ rate_card: rc }).eq('id', current.current.user.id).select('*').maybeSingle()
+      .then((res) => {
+        if (res.error) throw res.error;
+        if (!res.data) {
+          const base = current.current.profile || {};
+          const row = {
+            id: current.current.user.id,
+            email: current.current.user.email || base.email || '',
+            name: base.name || '',
+            avatar_url: base.avatar_url || '',
+            instagram_handle: base.instagram_handle || '',
+            city: base.city || '',
+            niche: base.niche || '',
+            rate_card: rc
+          };
+          return current.current.client.from(TABLES.influencer).upsert(row, { onConflict: 'id' }).select('*').maybeSingle();
+        }
+        return res;
+      })
+      .then((res) => {
+        if (res && res.error) throw res.error;
+        setRcSaving(false);
+        setRateCard(rc);
+        setRcEditing(false);
+        setRcColumnMissing(false);
+        const row = res && res.data ? res.data : null;
+        if (row) {
+          setProfile(row);
+          current.current.profile = row;
+          hydrateRateCard(row, current.current.user);
+        } else {
+          const prof = current.current.profile ? { ...current.current.profile, rate_card: rc } : null;
+          if (prof) { setProfile(prof); current.current.profile = prof; }
+        }
+        setRcMsg('Rate card saved.');
+        setRcStatusError(false);
+      })
+      .catch((err) => {
+        setRcSaving(false);
+        if (isMissingColumn(err)) {
+          try { window.localStorage.setItem('heck-rate-card-' + current.current.user.id, JSON.stringify(rc)); } catch (e) { /* ignore */ }
+          setRateCard(rc);
+          setRcEditing(false);
+          setRcColumnMissing(true);
+          setRcMsg('Saved on this device. Online saving will activate shortly.');
+          setRcStatusError(false);
+          const prof = current.current.profile ? { ...current.current.profile, rate_card: rc } : null;
+          if (prof) { setProfile(prof); current.current.profile = prof; }
+        } else {
+          setRcMsg('Could not save: ' + (err && err.message ? err.message : 'unknown error'), true);
+          setRcStatusError(true);
+        }
+      });
+  };
+
+  const cancelRateCardEdit = () => {
+    setRcEditing(false);
+    setRcForm(mapRcToForm(rateCard));
+    setRcMsg('');
+    setRcStatusError(false);
+  };
+
   const runLogout = (btn) => {
     if (!current.current.client) {
       window.location.href = '/';
       return;
     }
     if (btn) btn.disabled = true;
-    setAccountStatus('Logging out\u2026');
+    setAccountStatus('Logging out\\u2026');
     current.current.client.auth.signOut().then((res) => {
       if (btn) btn.disabled = false;
       if (res && res.error) {
@@ -470,7 +674,7 @@ export default function Account() {
 
   const detailsName = displayName || 'Heck Media member';
   const initialsSource = String(displayName || (profile && profile.email) || 'HM').replace(/@.*$/, '').trim();
-  const initialsParts = initialsSource.split(/[\s._-]+/).filter(Boolean);
+  const initialsParts = initialsSource.split(/[\\s._-]+/).filter(Boolean);
   const first = initialsParts[0] ? initialsParts[0].charAt(0) : 'H';
   const second = initialsParts[1] ? initialsParts[1].charAt(0) : (initialsParts[0] && initialsParts[0].length > 1 ? initialsParts[0].charAt(1) : 'M');
   const initials = (first + second).toUpperCase();
@@ -482,6 +686,8 @@ export default function Account() {
   const submitDefault = currentRole === 'business'
     ? 'Submit — get my free page audit'
     : 'Submit — get my free analytics report';
+
+  const tier = suggestTier(rcFollowers);
 
   return (
     <>
@@ -524,6 +730,10 @@ export default function Account() {
 
             {phase === 'signedIn' && (
               <div className="account-wrap" id="account-panel">
+                {roleNotice && (
+                  <p className="account-status is-error" id="role-notice" role="status" aria-live="polite">{roleNotice}</p>
+                )}
+
                 {/* FORM VIEW */}
                 <div className="account-card" id="account-form-card" hidden={view !== 'form'}>
                   <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Your account</p>
@@ -531,7 +741,9 @@ export default function Account() {
                     {profile && profile.avatar_url && <img className="account-avatar" id="account-avatar" alt="" width="56" height="56" src={profile.avatar_url} />}
                     <div>
                       <h2 id="account-title">Hello, <span id="account-name">{formName}</span></h2>
-                      <p className="account-role" id="account-role">{currentRole === 'business' ? 'Business account' : 'Influencer account'}</p>
+                      <p className="account-role" id="account-role">{roleLocked
+                        ? (currentRole === 'business' ? 'Business account — category locked' : 'Influencer account — category locked')
+                        : (currentRole === 'business' ? 'Business account' : 'Influencer account')}</p>
                     </div>
                   </div>
                   <p className="account-email" id="account-email">{profile ? (profile.email || '') : ''}</p>
@@ -539,6 +751,12 @@ export default function Account() {
 
                   <form className="account-form" id="account-form" noValidate onSubmit={onSubmit}>
                     <div className="form-grid">
+                      {!roleLocked && (
+                        <div className="field" style={{ gridColumn: '1 / -1' }}>
+                          <span className="field-label" id="account-category-label">Choose your category — this is permanent for this account <span className="req" aria-hidden="true">*</span></span>
+                          <RoleChoices role={role} onChange={onCategoryChange} prefix="account-form-" />
+                        </div>
+                      )}
                       <div className="field">
                         <label htmlFor="account-display-name">Name</label>
                         <input id="account-display-name" name="name" type="text" maxLength={60} autoComplete="name" value={form.name} onChange={onField('name')} />
@@ -668,7 +886,7 @@ export default function Account() {
                     )}
                     <div className="details-hero-text">
                       <h2 id="details-name">{detailsName}</h2>
-                      <p className="account-role" id="details-role">{currentRole === 'business' ? 'Business account' : 'Influencer account'}</p>
+                      <p className="account-role" id="details-role">{currentRole === 'business' ? 'Business account' : 'Influencer account'}{roleLocked ? ' — category locked' : ''}</p>
                       <p className="details-handle">
                         <a
                           id="details-handle-link"
@@ -689,6 +907,122 @@ export default function Account() {
                     <div><dt>Email</dt><dd id="details-email">{profile ? (profile.email || (user && user.email) || '—') : '—'}</dd></div>
                     <div><dt>Status</dt><dd id="details-status">{dateText ? 'Submitted on ' + dateText : 'Submitted'}</dd></div>
                   </dl>
+
+                  {currentRole === 'influencer' && (
+                    <div className="rate-card-section" id="rate-card-section">
+                      <h3>My Rate Card</h3>
+                      <p className="micro-note">Heck Media uses this to pitch you to brands. Private to your account for now.</p>
+
+                      {!rcEditing ? (
+                        <>
+                          {!hasRateCard(rateCard) ? (
+                            <div className="account-report-note" id="rate-card-empty">
+                              <p>You haven't set your rates yet — brands see a clear rate card as professional. Add yours.</p>
+                              <div className="account-actions">
+                                <button className="btn btn-dark" id="rate-card-edit" type="button" onClick={() => { setRcEditing(true); setRcMsg(''); }}>Edit rate card</button>
+                              </div>
+                            </div>
+                          ) : (
+                            <div>
+                              <dl className="details-list">
+                                <div><dt>Instagram handle</dt><dd>{handleValue ? '@' + handleValue : '—'}</dd></div>
+                                <div><dt>Niche</dt><dd>{kind || '—'}</dd></div>
+                                <div><dt>City</dt><dd>{(profile && cleanText(profile.city, 40)) || '—'}</dd></div>
+                                <div><dt>Reel</dt><dd>{money(rateCard.reel)}</dd></div>
+                                <div><dt>Story (per story)</dt><dd>{money(rateCard.story)}</dd></div>
+                                <div><dt>Static post</dt><dd>{money(rateCard.static_post)}</dd></div>
+                                <div><dt>Carousel</dt><dd>{money(rateCard.carousel)}</dd></div>
+                                <div><dt>UGC video (no posting)</dt><dd>{money(rateCard.ugc_video)}</dd></div>
+                                <div><dt>Live session</dt><dd>{money(rateCard.live_session)}</dd></div>
+                                <div><dt>Usage rights add-on</dt><dd>{pct(rateCard.usage_rights_pct)}</dd></div>
+                                <div><dt>Whitelisting/boosting add-on</dt><dd>{pct(rateCard.whitelisting_pct)}</dd></div>
+                                <div><dt>Barter accepted</dt><dd>{rateCard.barter === 'yes' ? 'Yes' : 'No'}</dd></div>
+                                {rateCard.notes ? <div><dt>Notes</dt><dd>{rateCard.notes}</dd></div> : null}
+                              </dl>
+                              {rcColumnMissing && <p className="micro-note">Saved on this device. Online saving will activate shortly.</p>}
+                              <div className="account-actions">
+                                <button className="btn btn-dark" id="rate-card-edit" type="button" onClick={() => { setRcEditing(true); setRcMsg(''); }}>Edit rate card</button>
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <form className="account-form" id="rate-card-form" noValidate onSubmit={(e) => { e.preventDefault(); saveRateCard(); }}>
+                          <div className="form-grid">
+                            <div className="field">
+                              <label htmlFor="rc-reel">Reel (INR)</label>
+                              <input id="rc-reel" type="text" inputMode="numeric" value={rcForm.reel} onChange={(e) => setRcForm((f) => ({ ...f, reel: e.target.value }))} />
+                            </div>
+                            <div className="field">
+                              <label htmlFor="rc-story">Story (per story) (INR)</label>
+                              <input id="rc-story" type="text" inputMode="numeric" value={rcForm.story} onChange={(e) => setRcForm((f) => ({ ...f, story: e.target.value }))} />
+                            </div>
+                            <div className="field">
+                              <label htmlFor="rc-static">Static post (INR)</label>
+                              <input id="rc-static" type="text" inputMode="numeric" value={rcForm.static_post} onChange={(e) => setRcForm((f) => ({ ...f, static_post: e.target.value }))} />
+                            </div>
+                            <div className="field">
+                              <label htmlFor="rc-carousel">Carousel (INR)</label>
+                              <input id="rc-carousel" type="text" inputMode="numeric" value={rcForm.carousel} onChange={(e) => setRcForm((f) => ({ ...f, carousel: e.target.value }))} />
+                            </div>
+                            <div className="field">
+                              <label htmlFor="rc-ugc">UGC video, no posting (INR)</label>
+                              <input id="rc-ugc" type="text" inputMode="numeric" value={rcForm.ugc_video} onChange={(e) => setRcForm((f) => ({ ...f, ugc_video: e.target.value }))} />
+                            </div>
+                            <div className="field">
+                              <label htmlFor="rc-live">Live session (optional) (INR)</label>
+                              <input id="rc-live" type="text" inputMode="numeric" value={rcForm.live_session} onChange={(e) => setRcForm((f) => ({ ...f, live_session: e.target.value }))} />
+                            </div>
+                            <div className="field">
+                              <label htmlFor="rc-usage">Usage rights add-on % (optional)</label>
+                              <input id="rc-usage" type="text" inputMode="numeric" value={rcForm.usage_rights_pct} onChange={(e) => setRcForm((f) => ({ ...f, usage_rights_pct: e.target.value }))} />
+                            </div>
+                            <div className="field">
+                              <label htmlFor="rc-white">Whitelisting/boosting add-on % (optional)</label>
+                              <input id="rc-white" type="text" inputMode="numeric" value={rcForm.whitelisting_pct} onChange={(e) => setRcForm((f) => ({ ...f, whitelisting_pct: e.target.value }))} />
+                            </div>
+                            <div className="field">
+                              <label htmlFor="rc-barter">Barter accepted?</label>
+                              <select id="rc-barter" value={rcForm.barter} onChange={(e) => setRcForm((f) => ({ ...f, barter: e.target.value }))}>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                              </select>
+                            </div>
+                            <div className="field" style={{ gridColumn: '1 / -1' }}>
+                              <label htmlFor="rc-notes">Notes (optional, short)</label>
+                              <textarea id="rc-notes" maxLength={240} value={rcForm.notes} onChange={(e) => setRcForm((f) => ({ ...f, notes: e.target.value }))} />
+                            </div>
+                          </div>
+
+                          <div className="rate-card-suggest">
+                            <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Suggested range — you decide your price</p>
+                            <div className="form-grid">
+                              <div className="field">
+                                <label htmlFor="rc-followers">Follower count (optional)</label>
+                                <input id="rc-followers" type="text" inputMode="numeric" value={rcFollowers} onChange={(e) => setRcFollowers(e.target.value)} />
+                              </div>
+                              <div className="field">
+                                <label htmlFor="rc-views">Median reel views (optional)</label>
+                                <input id="rc-views" type="text" inputMode="numeric" value={rcViews} onChange={(e) => setRcViews(e.target.value)} />
+                              </div>
+                            </div>
+                            {tier ? (
+                              <p><strong>{tier.name} ({tier.note})</strong>: {tier.range}.</p>
+                            ) : (
+                              <p>Enter your follower count to see a suggested reel range.</p>
+                            )}
+                            <p className="micro-note">Usage and whitelisting typically add +30–100%. Price by median reel views, not followers. Keep creator, agency and usage fees separate. Ranges are a guide, not guaranteed income.</p>
+                          </div>
+
+                          <div className="account-actions">
+                            <button className="btn btn-dark" id="rate-card-save" type="submit" disabled={rcSaving}>{rcSaving ? 'Saving…' : 'Save rate card'}</button>
+                            <button className="btn btn-outline" id="rate-card-cancel" type="button" onClick={cancelRateCardEdit}>Cancel</button>
+                          </div>
+                          <p className={'account-status' + (rcStatusError ? ' is-error' : '')} id="rate-card-status" role="status" aria-live="polite">{rcStatus}</p>
+                        </form>
+                      )}
+                    </div>
+                  )}
 
                   {profile && profile.report_status === 'report_sent' ? (
                     <div className="account-report-note" id="account-report-sent">
