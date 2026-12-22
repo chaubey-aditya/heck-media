@@ -1205,6 +1205,75 @@ body.auth-open { overflow: hidden; }
   .nav-links { gap: 1.2rem; }
 }
 
+/* Searchable select (state/city) */
+.searchable-select { position: relative; }
+.searchable-select input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+}
+.searchable-select input:focus { border-color: var(--gold); }
+.searchable-select input:disabled { opacity: 0.6; cursor: not-allowed; }
+.searchable-options {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.searchable-options li {
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+.searchable-options li:hover,
+.searchable-options li.is-selected { background: #f8f3e8; }
+.searchable-empty { color: var(--muted); cursor: default; }
+
+/* Coming soon modal */
+.coming-soon-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.coming-soon-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.55);
+}
+.coming-soon-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.6rem 1.3rem;
+  text-align: center;
+}
+.coming-soon-dialog h2 { margin: 0 0 0.5rem; }
+.coming-soon-dialog p { color: var(--muted); margin: 0 0 1.1rem; }
+
 /* ---------- Utilities ---------- */
 .sr-only {
   position: absolute;

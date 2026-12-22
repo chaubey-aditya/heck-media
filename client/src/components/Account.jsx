@@ -3,6 +3,7 @@ import Header from './Header.jsx';
 import ChatBot from './ChatBot.jsx';
 import { GoogleIcon, RoleChoices, SetupNote } from './AuthModal.jsx';
 import { useReveal } from '../lib/useReveal.js';
+import { ALL_REGIONS, BUSINESS_CATEGORIES, citiesForState } from '../lib/locations.js';
 import {
   ACCOUNT_URL,
   cleanText,
@@ -55,7 +56,8 @@ function Footer() {
   );
 }
 
-const EMPTY_FORM = { name: '', handle: '', city: '', niche: '', businessType: '', privacy: '' };
+const EMPTY_FORM = { name: '', handle: '', city: '', niche: '', businessType: '', privacy: '', businessName: '', businessCategory: '', state: '', citySelect: '', cityOther: '', contactEmail: '', whatsapp: '' };
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const RC_EMPTY = { reel: '', story: '', static_post: '', carousel: '', ugc_video: '', live_session: '', usage_rights_pct: '', whitelisting_pct: '', barter: 'no', notes: '' };
 
@@ -111,6 +113,57 @@ function pct(v) {
   return String(v) + '%';
 }
 
+function SearchableSelect({ id, value, onChange, options, placeholder, disabled, error }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) setQuery('');
+  }, [open]);
+  useEffect(() => {
+    const handler = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, []);
+  const selected = (options || []).find((o) => o.value === value);
+  const display = open ? query : (selected ? selected.label : '');
+  const filtered = (options || []).filter((o) => String(o.label).toLowerCase().indexOf(String(query || '').toLowerCase()) !== -1);
+  return (
+    <div className="searchable-select" ref={ref}>
+      <input
+        id={id}
+        type="text"
+        role="combobox"
+        aria-expanded={open ? 'true' : 'false'}
+        placeholder={placeholder}
+        value={display}
+        disabled={disabled}
+        onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
+        onFocus={() => { if (!disabled) setOpen(true); }}
+        aria-invalid={error ? 'true' : undefined}
+      />
+      {open && !disabled && (
+        <ul className="searchable-options" role="listbox">
+          {filtered.length === 0 && <li className="searchable-empty">No matches</li>}
+          {filtered.map((o) => (
+            <li
+              key={o.value}
+              role="option"
+              aria-selected={o.value === value ? 'true' : 'false'}
+              className={o.value === value ? 'is-selected' : ''}
+              onMouseDown={(e) => { e.preventDefault(); onChange(o.value); setOpen(false); setQuery(''); }}
+            >
+              {o.label}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function Account() {
   useReveal();
   const [phase, setPhase] = useState('loading'); // loading | loggedOut | signedIn
@@ -124,7 +177,9 @@ export default function Account() {
   const [profile, setProfile] = useState(null);
   const [view, setView] = useState('form'); // form | details
   const [form, setForm] = useState(EMPTY_FORM);
-  const [errors, setErrors] = useState({ handle: '', niche: '', businessType: '', privacy: '' });
+  const [errors, setErrors] = useState({ handle: '', niche: '', businessType: '', privacy: '', businessName: '', businessCategory: '', state: '', city: '', contactEmail: '', whatsapp: '' });
+  const [comingSoonOpen, setComingSoonOpen] = useState(false);
+  const [saveColumnMissing, setSaveColumnMissing] = useState(false);
   const [saveLabel, setSaveLabel] = useState('');
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
@@ -139,6 +194,12 @@ export default function Account() {
   const bizRef = useRef(null);
   const privacyRef = useRef(null);
   const editRef = useRef(null);
+  const businessNameRef = useRef(null);
+  const businessCategoryRef = useRef(null);
+  const stateRef = useRef(null);
+  const cityRef = useRef(null);
+  const contactEmailRef = useRef(null);
+  const whatsappRef = useRef(null);
 
   // Rate card state (influencer only)
   const [rateCard, setRateCard] = useState(null);
@@ -188,17 +249,34 @@ export default function Account() {
   const fillAccount = useCallback((p, userMeta, r) => {
     const meta = userMeta || {};
     const displayName = cleanText(p && p.name, 60) || cleanText(meta.full_name, 60) || cleanText(meta.name, 60) || '';
+    const isBiz = r === 'business';
+    let citySelect = '';
+    let cityOther = '';
+    if (isBiz) {
+      const savedCity = (p && p.city) || '';
+      const list = citiesForState((p && p.state) || '');
+      if (savedCity && list.indexOf(savedCity) !== -1) citySelect = savedCity;
+      else if (savedCity) { citySelect = 'Other — type my city'; cityOther = savedCity; }
+    }
+    const googleEmail = (meta && (meta.email || meta.preferred_email)) || (current.current.user && current.current.user.email) || '';
     setForm({
       name: (p && p.name) || displayName,
       handle: (p && p.instagram_handle) || '',
-      city: (p && p.city) || '',
+      city: isBiz ? '' : ((p && p.city) || ''),
       niche: (p && p.niche) || '',
       businessType: (p && p.business_type) || '',
       privacy: cleanText(p && p.instagram_handle, 40)
         ? (p.report_status === 'waiting_screenshots' ? 'private' : 'public')
-        : ''
+        : '',
+      businessName: (p && p.business_name) || '',
+      businessCategory: (p && (p.business_category || p.business_type)) || '',
+      state: (p && p.state) || '',
+      citySelect: citySelect,
+      cityOther: cityOther,
+      contactEmail: (p && p.contact_email) || googleEmail || '',
+      whatsapp: (p && p.whatsapp_number) || ''
     });
-    setErrors({ handle: '', niche: '', businessType: '', privacy: '' });
+    setErrors({ handle: '', niche: '', businessType: '', privacy: '', businessName: '', businessCategory: '', state: '', city: '', contactEmail: '', whatsapp: '' });
   }, []);
 
   const showDetailsCard = useCallback((p, userMeta, r, successText, force) => {
@@ -381,7 +459,8 @@ export default function Account() {
     const isBusiness = current.current.role === 'business';
     setAccountStatus('');
     setSuccess('');
-    setErrors({ handle: '', niche: '', businessType: '', privacy: '' });
+    setErrors({ handle: '', niche: '', businessType: '', privacy: '', businessName: '', businessCategory: '', state: '', city: '', contactEmail: '', whatsapp: '' });
+    setSaveColumnMissing(false);
 
     const handle = parseHandle(form.handle);
     setForm((f) => ({ ...f, handle: handle ? '@' + handle : '' }));
@@ -396,19 +475,82 @@ export default function Account() {
       return;
     }
 
+    // Compute city for business from dropdown + other.
+    let finalCity = form.city;
+    const newFields = {};
+    if (isBusiness) {
+      const businessName = cleanText(form.businessName, 60);
+      if (!businessName) {
+        setErrors((er) => ({ ...er, businessName: 'Enter your business name.' }));
+        if (businessNameRef.current) businessNameRef.current.focus();
+        return;
+      }
+      const businessCategory = cleanText(form.businessCategory, 60);
+      if (!businessCategory) {
+        setErrors((er) => ({ ...er, businessCategory: 'Select your business category.' }));
+        if (businessCategoryRef.current) businessCategoryRef.current.focus();
+        return;
+      }
+      const state = cleanText(form.state, 60);
+      if (!state) {
+        setErrors((er) => ({ ...er, state: 'Select your state.' }));
+        if (stateRef.current) stateRef.current.focus();
+        return;
+      }
+      let cityVal = '';
+      if (form.citySelect === 'Other — type my city') {
+        cityVal = cleanText(form.cityOther, 40);
+        if (!cityVal) {
+          setErrors((er) => ({ ...er, city: 'Enter your city.' }));
+          if (cityRef.current) cityRef.current.focus();
+          return;
+        }
+      } else {
+        cityVal = cleanText(form.citySelect, 40);
+        if (!cityVal) {
+          setErrors((er) => ({ ...er, city: 'Select your city.' }));
+          if (cityRef.current) cityRef.current.focus();
+          return;
+        }
+      }
+      finalCity = cityVal;
+      const contactEmail = cleanText(form.contactEmail, 120);
+      if (!contactEmail) {
+        setErrors((er) => ({ ...er, contactEmail: 'Enter your contact email.' }));
+        if (contactEmailRef.current) contactEmailRef.current.focus();
+        return;
+      }
+      if (!emailRe.test(contactEmail)) {
+        setErrors((er) => ({ ...er, contactEmail: 'Enter a valid email address.' }));
+        if (contactEmailRef.current) contactEmailRef.current.focus();
+        return;
+      }
+      const rawWa = String(form.whatsapp || '').trim();
+      const digits = rawWa.replace(/\D/g, '');
+      let ten = digits;
+      if (ten.length === 12 && ten.startsWith('91')) ten = ten.slice(2);
+      if (ten.length !== 10 || !/^[6-9]/.test(ten)) {
+        setErrors((er) => ({ ...er, whatsapp: 'Enter a valid 10-digit Indian mobile number.' }));
+        if (whatsappRef.current) whatsappRef.current.focus();
+        return;
+      }
+      const normalizedWa = '+91' + ten;
+
+      newFields.business_name = businessName;
+      newFields.business_category = businessCategory;
+      newFields.state = state;
+      newFields.contact_email = contactEmail;
+      newFields.whatsapp_number = normalizedWa;
+    }
+
     const payload = {
       name: cleanText(form.name, 60),
       instagram_handle: handle,
-      city: cleanText(form.city, 40)
+      city: cleanText(finalCity, 40)
     };
     if (isBusiness) {
-      const businessType = cleanText(form.businessType, 60);
-      if (!businessType) {
-        setErrors((er) => ({ ...er, businessType: 'Enter your business type.' }));
-        if (bizRef.current) bizRef.current.focus();
-        return;
-      }
-      payload.business_type = businessType;
+      const businessCategory = cleanText(form.businessCategory, 60);
+      payload.business_type = businessCategory; // synced
     } else {
       const niche = cleanText(form.niche, 60);
       if (!niche) {
@@ -472,11 +614,28 @@ export default function Account() {
           }
           return target;
         };
-        const writeRow = (includeMeta, reportStatus) => {
+        const isMissingAnyColumn = (err) => {
+          const code = err && err.code ? String(err.code) : '';
+          const msg = err && err.message ? String(err.message) : '';
+          if (code === '42703' || code === 'PGRST204') return true;
+          return /column|schema cache/i.test(msg);
+        };
+        const extractMissingColumn = (err) => {
+          const msg = err && err.message ? String(err.message) : '';
+          let m = /Could not find the '([a-zA-Z_]+)' column/i.exec(msg);
+          if (m) return m[1];
+          m = /'([a-zA-Z_]+)' column/i.exec(msg);
+          if (m) return m[1];
+          m = /column "([a-zA-Z_]+)"/i.exec(msg);
+          if (m) return m[1];
+          return '';
+        };
+        const writeRow = (includeMeta, includeNew, reportStatusVal) => {
           const body = copyInto({}, payload);
+          if (includeNew && isBusiness) copyInto(body, newFields);
           if (includeMeta) {
             body.submitted_at = new Date().toISOString();
-            body.report_status = reportStatus || 'new';
+            body.report_status = reportStatusVal || 'new';
           }
           return current.current.client.from(TABLES[current.current.role]).update(body).eq('id', current.current.user.id).select('*').maybeSingle().then((res) => {
             if (res.error) throw res.error;
@@ -502,10 +661,30 @@ export default function Account() {
           ? 'report_sent'
           : (isPrivate ? 'waiting_screenshots' : 'new');
 
-        return writeRow(true, reportStatus).catch((err) => {
-          if (isMissingMetaColumn(err)) return writeRow(false);
-          throw err;
-        }).then((row) => {
+        const attemptSave = (includeMeta, includeNew) => {
+          return writeRow(includeMeta, includeNew, reportStatus).catch((err) => {
+            if (!isMissingAnyColumn(err)) throw err;
+            const col = extractMissingColumn(err);
+            setSaveColumnMissing(true);
+            if (col && isBusiness && Object.prototype.hasOwnProperty.call(newFields, col)) {
+              delete newFields[col];
+              return attemptSave(includeMeta, true);
+            }
+            if (col === 'submitted_at' || col === 'report_status') {
+              return attemptSave(false, includeNew);
+            }
+            if (includeNew && isBusiness) {
+              return attemptSave(includeMeta, false);
+            }
+            if (includeMeta) {
+              return attemptSave(false, includeNew);
+            }
+            throw err;
+          });
+        };
+
+        setSaveColumnMissing(false);
+        return attemptSave(true, isBusiness).then((row) => {
           setBusy(false);
           setSaveLabel('');
           current.current.profile = row;
@@ -815,7 +994,7 @@ export default function Account() {
                         </div>
                         <span className="field-error" id="account-privacy-error" role="alert" hidden={!errors.privacy}>{errors.privacy}</span>
                       </div>
-                      <div className="field">
+                      <div className="field" hidden={currentRole === 'business'}>
                         <label htmlFor="account-city">City</label>
                         <input id="account-city" name="city" type="text" maxLength={40} placeholder="e.g. your city" autoComplete="address-level2" value={form.city} onChange={onField('city')} />
                       </div>
@@ -842,23 +1021,123 @@ export default function Account() {
                         <span className="field-error" id="account-niche-error" role="alert" hidden={!errors.niche}>{errors.niche}</span>
                       </div>
                       <div className="field" data-role-field="business" hidden={currentRole !== 'business'}>
-                        <label htmlFor="account-business-type">Business type <span className="req" aria-hidden="true">*</span></label>
+                        <label htmlFor="account-business-name">Business name <span className="req" aria-hidden="true">*</span></label>
                         <input
-                          id="account-business-type"
-                          name="business_type"
+                          id="account-business-name"
+                          name="business_name"
                           type="text"
                           maxLength={60}
-                          placeholder="e.g. Cafe, salon, fashion brand"
+                          placeholder="e.g. your cafe name"
                           autoComplete="organization"
                           required
                           aria-required="true"
-                          aria-describedby="account-business-type-error"
-                          aria-invalid={errors.businessType ? 'true' : undefined}
-                          value={form.businessType}
-                          onChange={onField('businessType')}
-                          ref={bizRef}
+                          aria-describedby="account-business-name-error"
+                          aria-invalid={errors.businessName ? 'true' : undefined}
+                          value={form.businessName}
+                          onChange={onField('businessName')}
+                          ref={businessNameRef}
                         />
-                        <span className="field-error" id="account-business-type-error" role="alert" hidden={!errors.businessType}>{errors.businessType}</span>
+                        <span className="field-error" id="account-business-name-error" role="alert" hidden={!errors.businessName}>{errors.businessName}</span>
+                      </div>
+                      <div className="field" data-role-field="business" hidden={currentRole !== 'business'}>
+                        <label htmlFor="account-business-category">Business category <span className="req" aria-hidden="true">*</span></label>
+                        <select
+                          id="account-business-category"
+                          name="business_category"
+                          required
+                          aria-required="true"
+                          aria-describedby="account-business-category-error"
+                          aria-invalid={errors.businessCategory ? 'true' : undefined}
+                          value={form.businessCategory}
+                          onChange={onField('businessCategory')}
+                          ref={businessCategoryRef}
+                        >
+                          <option value="">Select category</option>
+                          {BUSINESS_CATEGORIES.map((c) => (
+                            <option key={c} value={c}>{c}</option>
+                          ))}
+                        </select>
+                        <span className="field-error" id="account-business-category-error" role="alert" hidden={!errors.businessCategory}>{errors.businessCategory}</span>
+                      </div>
+                      <div className="field" data-role-field="business" hidden={currentRole !== 'business'}>
+                        <label htmlFor="account-state">State <span className="req" aria-hidden="true">*</span></label>
+                        <SearchableSelect
+                          id="account-state"
+                          value={form.state}
+                          onChange={(v) => setForm((f) => ({ ...f, state: v, citySelect: '', cityOther: '' }))}
+                          options={ALL_REGIONS.map((s) => ({ value: s, label: s }))}
+                          placeholder="Search state / UT"
+                          error={errors.state}
+                        />
+                        <input type="hidden" ref={stateRef} />
+                        <span className="field-error" id="account-state-error" role="alert" hidden={!errors.state}>{errors.state}</span>
+                      </div>
+                      <div className="field" data-role-field="business" hidden={currentRole !== 'business'}>
+                        <label htmlFor="account-city-select">City <span className="req" aria-hidden="true">*</span></label>
+                        <SearchableSelect
+                          id="account-city-select"
+                          value={form.citySelect}
+                          onChange={(v) => setForm((f) => ({ ...f, citySelect: v }))}
+                          options={[...citiesForState(form.state).map((c) => ({ value: c, label: c })), { value: 'Other — type my city', label: 'Other — type my city' }]}
+                          placeholder={form.state ? 'Search city' : 'Select state first'}
+                          error={errors.city}
+                          disabled={!form.state}
+                        />
+                        <input type="hidden" ref={cityRef} />
+                        {form.citySelect === 'Other — type my city' && (
+                          <input
+                            id="account-city-other"
+                            name="city_other"
+                            type="text"
+                            maxLength={40}
+                            placeholder="Type your city"
+                            autoComplete="address-level2"
+                            style={{ marginTop: '0.5rem' }}
+                            value={form.cityOther}
+                            onChange={onField('cityOther')}
+                            ref={cityRef}
+                          />
+                        )}
+                        <span className="field-error" id="account-city-error" role="alert" hidden={!errors.city}>{errors.city}</span>
+                      </div>
+                      <div className="field" data-role-field="business" hidden={currentRole !== 'business'}>
+                        <label htmlFor="account-contact-email">Contact email <span className="req" aria-hidden="true">*</span></label>
+                        <input
+                          id="account-contact-email"
+                          name="contact_email"
+                          type="email"
+                          maxLength={120}
+                          placeholder="you@example.com"
+                          autoComplete="email"
+                          required
+                          aria-required="true"
+                          aria-describedby="account-contact-email-error"
+                          aria-invalid={errors.contactEmail ? 'true' : undefined}
+                          value={form.contactEmail}
+                          onChange={onField('contactEmail')}
+                          ref={contactEmailRef}
+                        />
+                        <span className="field-error" id="account-contact-email-error" role="alert" hidden={!errors.contactEmail}>{errors.contactEmail}</span>
+                      </div>
+                      <div className="field" data-role-field="business" hidden={currentRole !== 'business'}>
+                        <label htmlFor="account-whatsapp">WhatsApp number <span className="req" aria-hidden="true">*</span></label>
+                        <input
+                          id="account-whatsapp"
+                          name="whatsapp_number"
+                          type="tel"
+                          inputMode="tel"
+                          maxLength={16}
+                          placeholder="10-digit mobile, +91 optional"
+                          autoComplete="tel"
+                          required
+                          aria-required="true"
+                          aria-describedby="account-whatsapp-error"
+                          aria-invalid={errors.whatsapp ? 'true' : undefined}
+                          value={form.whatsapp}
+                          onChange={onField('whatsapp')}
+                          ref={whatsappRef}
+                        />
+                        <span className="field-error" id="account-whatsapp-error" role="alert" hidden={!errors.whatsapp}>{errors.whatsapp}</span>
                       </div>
                     </div>
                     <div className="account-actions">
@@ -902,10 +1181,25 @@ export default function Account() {
                   </div>
 
                   <dl className="details-list">
-                    <div><dt id="details-kind-label">{currentRole === 'business' ? 'Business type' : 'Niche'}</dt><dd id="details-kind">{kind || '—'}</dd></div>
-                    <div><dt>City</dt><dd id="details-city">{(profile && cleanText(profile.city, 40)) || '—'}</dd></div>
-                    <div><dt>Email</dt><dd id="details-email">{profile ? (profile.email || (user && user.email) || '—') : '—'}</dd></div>
-                    <div><dt>Status</dt><dd id="details-status">{dateText ? 'Submitted on ' + dateText : 'Submitted'}</dd></div>
+                    {currentRole === 'business' ? (
+                      <>
+                        <div><dt>Business name</dt><dd id="details-business-name">{(profile && cleanText(profile.business_name, 60)) || '—'}</dd></div>
+                        <div><dt>Business category</dt><dd id="details-business-category">{(profile && cleanText(profile.business_category || profile.business_type, 60)) || '—'}</dd></div>
+                        <div><dt>State</dt><dd id="details-state">{(profile && cleanText(profile.state, 60)) || '—'}</dd></div>
+                        <div><dt>City</dt><dd id="details-city">{(profile && cleanText(profile.city, 40)) || '—'}</dd></div>
+                        <div><dt>Contact email</dt><dd id="details-contact-email">{(profile && cleanText(profile.contact_email, 120)) || '—'}</dd></div>
+                        <div><dt>WhatsApp</dt><dd id="details-whatsapp">{(profile && (profile.whatsapp_number || '—')) || '—'}</dd></div>
+                        <div><dt>Instagram handle</dt><dd id="details-handle">{handleValue ? '@' + handleValue : '—'}</dd></div>
+                        <div><dt>Status</dt><dd id="details-status">{dateText ? 'Submitted on ' + dateText : 'Submitted'}</dd></div>
+                      </>
+                    ) : (
+                      <>
+                        <div><dt id="details-kind-label">Niche</dt><dd id="details-kind">{kind || '—'}</dd></div>
+                        <div><dt>City</dt><dd id="details-city">{(profile && cleanText(profile.city, 40)) || '—'}</dd></div>
+                        <div><dt>Email</dt><dd id="details-email">{profile ? (profile.email || (user && user.email) || '—') : '—'}</dd></div>
+                        <div><dt>Status</dt><dd id="details-status">{dateText ? 'Submitted on ' + dateText : 'Submitted'}</dd></div>
+                      </>
+                    )}
                   </dl>
 
                   {currentRole === 'influencer' && (
@@ -1049,6 +1343,17 @@ export default function Account() {
                     <a className="btn btn-dark private-notice-btn" href="https://ig.me/m/heck_media" target="_blank" rel="noopener noreferrer">Send screenshots in Instagram DM</a>
                   </div>
 
+                  {currentRole === 'business' && (
+                    <div className="account-actions" id="business-promote-actions" style={{ marginBottom: '0.8rem' }}>
+                      <button className="btn btn-dark" id="want-to-promote" type="button" onClick={() => setComingSoonOpen(true)}>Want to promote</button>
+                      <button className="btn btn-outline" id="start-campaign" type="button" onClick={() => setComingSoonOpen(true)}>Start campaign</button>
+                    </div>
+                  )}
+
+                  {saveColumnMissing && (
+                    <p className="micro-note" id="save-column-missing-note">Some fields may not be stored yet. They will activate shortly.</p>
+                  )}
+
                   <div className="account-actions">
                     <button className="btn btn-dark" id="account-edit" type="button" onClick={onEdit} ref={editRef}>Edit</button>
                     <a className="btn btn-outline" id="account-pricing-details" href="/pricing">Pricing</a>
@@ -1065,6 +1370,17 @@ export default function Account() {
 
       <Footer />
       <ChatBot />
+
+      {comingSoonOpen && (
+        <div className="coming-soon-modal" id="coming-soon-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title">
+          <div className="coming-soon-backdrop" onClick={() => setComingSoonOpen(false)}></div>
+          <div className="coming-soon-dialog">
+            <h2 id="coming-soon-title">Coming soon</h2>
+            <p>We're building this for you. Our team will reach out on WhatsApp/email meanwhile.</p>
+            <button className="btn btn-dark" id="coming-soon-close" type="button" onClick={() => setComingSoonOpen(false)}>Close</button>
+          </div>
+        </div>
+      )}
     </>
   );
 }
