@@ -30,6 +30,12 @@ export default function App() {
     document.body.id = isAccountPath(path) ? 'account-page' : (isPricingPath(path) ? 'pricing-page' : '');
   }, [path]);
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'page_view', { page_path: location.pathname });
+    }
+  }, [path]);
+
   if (isAccountPath(path)) return <Account />;
   if (isPricingPath(path)) return <Pricing />;
   return <Landing />;
