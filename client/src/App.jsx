@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Landing from './components/Landing.jsx';
 import Account from './components/Account.jsx';
 import Pricing from './components/Pricing.jsx';
+import Services from './components/Services.jsx';
 
 function currentPath() {
   return window.location.pathname.replace(/\/+$/, '') || '/';
@@ -17,6 +18,11 @@ function isPricingPath(path) {
   return path === '/pricing' || path === '/pricing.html';
 }
 
+/* Both /services and /services.html are the services page. */
+function isServicesPath(path) {
+  return path === '/services' || path === '/services.html';
+}
+
 export default function App() {
   const [path, setPath] = useState(currentPath());
 
@@ -27,7 +33,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.id = isAccountPath(path) ? 'account-page' : (isPricingPath(path) ? 'pricing-page' : '');
+    window.scrollTo(0, 0);
+  }, [path]);
+
+  useEffect(() => {
+    document.body.id = isAccountPath(path) ? 'account-page' : (isPricingPath(path) ? 'pricing-page' : (isServicesPath(path) ? 'services-page' : ''));
   }, [path]);
 
   useEffect(() => {
@@ -38,5 +48,6 @@ export default function App() {
 
   if (isAccountPath(path)) return <Account />;
   if (isPricingPath(path)) return <Pricing />;
+  if (isServicesPath(path)) return <Services />;
   return <Landing />;
 }

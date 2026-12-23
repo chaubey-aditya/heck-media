@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export default function Header({ accountPage, pricingPage, signedIn, onOpenAuth }) {
+export default function Header({ accountPage, pricingPage, servicesPage, signedIn, onOpenAuth }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const linksRef = useRef(null);
@@ -22,7 +22,7 @@ export default function Header({ accountPage, pricingPage, signedIn, onOpenAuth 
 
   const closeMenu = () => setMenuOpen(false);
 
-  const innerPage = accountPage || pricingPage;
+  const innerPage = accountPage || pricingPage || servicesPage;
   const hash = (id) => (innerPage ? '/#' + id : '#' + id);
 
   return (
@@ -33,19 +33,19 @@ export default function Header({ accountPage, pricingPage, signedIn, onOpenAuth 
           <span className="brand-name">Heck Media</span>
         </a>
         <ul className={'nav-links' + (menuOpen ? ' open' : '')} id="nav-links" ref={linksRef}>
-          <li><a href={hash('creators')} onClick={closeMenu}>Creators</a></li>
-          <li><a href={hash('brands')} onClick={closeMenu}>Brands</a></li>
-          <li><a href={hash('pricing')} onClick={closeMenu}>Pricing</a></li>
-          {!accountPage && <li><a href="#proof" onClick={closeMenu}>Proof</a></li>}
-          <li><a href={hash('faq')} onClick={closeMenu}>FAQ</a></li>
+          <li><a href="/" onClick={closeMenu}>Home</a></li>
+          <li>
+            <a href="/services" onClick={closeMenu}>Services</a>
+            <ul className="nav-sub">
+              <li><a href="/pricing" onClick={closeMenu}>Pricing</a></li>
+            </ul>
+          </li>
+          <li><a href="/account" onClick={closeMenu}>{signedIn ? 'My Account' : 'Account / Login'}</a></li>
         </ul>
         <div className="nav-actions">
           {innerPage ? (
             <>
               <a className="btn btn-outline btn-sm nav-auth-btn" href="/">Home</a>
-              {accountPage && (
-                <a className="btn btn-outline btn-sm nav-auth-btn" id="nav-pricing" href="/pricing">Pricing</a>
-              )}
             </>
           ) : (
             <>
@@ -57,7 +57,6 @@ export default function Header({ accountPage, pricingPage, signedIn, onOpenAuth 
               )}
               {signedIn && (
                 <>
-                  <a className="btn btn-outline btn-sm nav-auth-btn" id="nav-pricing" href="/pricing">Pricing</a>
                   <a className="btn btn-outline btn-sm nav-auth-btn" id="nav-account" href="/account">My Account</a>
                 </>
               )}

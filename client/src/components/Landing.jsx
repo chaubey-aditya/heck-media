@@ -282,7 +282,7 @@ const SWIPE_CARDS = [
     tag: 'For creators',
     heading: 'Get a one-time free analytics report',
     text: 'Send JOIN and we will look at your creator profile. You get a one-time free analytics report with clear, honest next steps for your content and rates.',
-    ticks: ['One-time free report for creators', 'Simple notes on views, content and pricing', 'No upfront fee and no obligation'],
+    ticks: ['One-time free report for creators', 'Simple notes on views, content and rates', 'No upfront fee and no obligation'],
     cta: { href: 'https://ig.me/m/heck_media?text=JOIN', label: 'Get free analytics report', aria: 'Request a free analytics report by opening a Heck Media Instagram DM for creators (opens in a new tab)' }
   },
   {
@@ -548,7 +548,7 @@ export default function Landing() {
               <li className="feature"><h3>Zero upfront fee</h3><p>You pay nothing to join or to be matched.</p></li>
               <li className="feature"><h3>20% commission</h3><p>Only on deals we bring you. You keep 80%.</p></li>
               <li className="feature"><h3>Non-exclusive</h3><p>You stay free to work with other brands and platforms.</p></li>
-              <li className="feature"><h3>Pricing guidance</h3><p>Rate advice based on your median views, not follower hype.</p></li>
+              <li className="feature"><h3>Rate guidance</h3><p>Rate advice based on your median views, not follower hype.</p></li>
               <li className="feature"><h3>Written terms first</h3><p>You see scope, deliverables and pay before you shoot.</p></li>
               <li className="feature"><h3>Paid in 7 days</h3><p>Payment within 7 days after the campaign is approved.</p></li>
               <li className="feature"><h3>Media kit help</h3><p>We help you build a simple media kit and rate card.</p></li>
@@ -601,151 +601,6 @@ export default function Landing() {
                 <p>Content goes live. Brands get an honest outcome report. Creators are paid within 7 days after approval.</p>
               </li>
             </ol>
-          </div>
-        </section>
-
-        {/* PRICING */}
-        <section className="section alt reveal" id="pricing" aria-labelledby="pricing-title">
-          <div className="container">
-            <div className="section-head center">
-              <p className="eyebrow">Transparent pricing</p>
-              <h2 id="pricing-title">Every number on the table.</h2>
-            </div>
-            <div className="price-grid">
-              <article className="price-card reveal">
-                <p className="price-tag">Creators</p>
-                <p className="price-big">20%</p>
-                <p className="price-sub">commission on deals we bring</p>
-                <ul className="tick-list">
-                  <li>You keep 80%</li>
-                  <li>Zero upfront fee</li>
-                  <li>Non-exclusive</li>
-                </ul>
-              </article>
-              <article className="price-card dark reveal">
-                <p className="price-tag">Brands</p>
-                <p className="price-big">25%</p>
-                <p className="price-sub">management fee, shown separately from creator spend</p>
-                <ul className="tick-list">
-                  <li>No fixed package price. It is decided with you after we understand your goal</li>
-                  <li>50–100% advance</li>
-                  <li>Usage rights or exclusivity: extra and time-bound</li>
-                </ul>
-              </article>
-              <article className="price-card example reveal">
-                <p className="price-tag">Example maths — not a client result</p>
-                <dl className="maths">
-                  <div><dt>Creator spend</dt><dd>₹20,000</dd></div>
-                  <div><dt>Management fee (25%)</dt><dd>₹5,000</dd></div>
-                  <div className="total"><dt>Total</dt><dd>₹25,000</dd></div>
-                </dl>
-                <p className="price-sub">All figures in Indian rupees. Fees are always itemised.</p>
-              </article>
-            </div>
-            <div className="cta-row center-row">
-              <a className="btn btn-outline" id="see-analytics-plans" href="/pricing">See analytics plans →</a>
-            </div>
-          </div>
-        </section>
-
-        {/* PLANS & PACKAGES */}
-        <section className="section reveal" id="plans" aria-labelledby="plans-title">
-          <div className="container">
-            <div className="section-head center">
-              <p className="eyebrow">Plans &amp; packages</p>
-              <h2 id="plans-title">Clear plans. Both sides.</h2>
-              <p className="lead">Creators join free. Brands choose a package type by goal. Price is decided with you after we understand your goal. No rush. Reach out, tell us your goal, we will suggest the right package and price — decide only when it feels right.</p>
-            </div>
-
-            <div className="sub-block">
-              <h3 className="sub-title">Influencer plans</h3>
-              <div className="plan-grid">
-                <article className="plan-card">
-                  <p className="price-tag">Representation</p>
-                  <h4>Free to join</h4>
-                  <ul className="tick-list">
-                    <li>Non-exclusive agreement</li>
-                    <li>20% commission only on deals we bring</li>
-                    <li>Zero upfront fee</li>
-                    <li>Part of brand campaigns, sponsorships &amp; collabs</li>
-                    <li>Deals negotiated for you</li>
-                    <li>Paid within 7 days</li>
-                  </ul>
-                </article>
-                <article className="plan-card gold-card">
-                  <p className="price-tag">Growth Support</p>
-                  <h4>After revenue</h4>
-                  <ul className="tick-list">
-                    <li>Media kit</li>
-                    <li>Rate card</li>
-                    <li>Content and pricing guidance</li>
-                  </ul>
-                  <p className="plan-note">Pricing is discussed after your first deals. No upfront fee.</p>
-                </article>
-              </div>
-              <h3 className="sub-title">How joining works</h3>
-              <ol className="flow">
-                <li><span>01</span>DM JOIN on Instagram</li>
-                <li><span>02</span>Agreement (written, non-exclusive)</li>
-                <li><span>03</span>Campaigns &amp; collabs</li>
-                <li><span>04</span>Paid in 7 days</li>
-              </ol>
-              <div className="cta-row plan-cta">
-                <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a creator (opens in a new tab)">DM JOIN on Instagram</a>
-              </div>
-            </div>
-
-            <div className="sub-block">
-              <h3 className="sub-title">Brand package types by goal</h3>
-              <p className="plan-note">Price is not fixed on this page. Tell us your goal and we will suggest the right package and price — no rush, decide only when it feels right.</p>
-              <div className="pkg-grid">
-                <article className="plan-card">
-                  <p className="price-tag">Starter creator bundle</p>
-                  <p className="plan-for">For cafes, restaurants and salons.</p>
-                  <ul className="tick-list">
-                    <li>5 regional nano or micro creators to start</li>
-                    <li>Posts, reels or stories with your location</li>
-                    <li>Coupon or footfall tracking if used</li>
-                    <li>Honest report on content live and views</li>
-                    <li>Ad creative support if you need it</li>
-                  </ul>
-                </article>
-                <article className="plan-card">
-                  <p className="price-tag">Growth bundle</p>
-                  <p className="plan-for">For fashion, beauty brands and local retail.</p>
-                  <ul className="tick-list">
-                    <li>5–10 creators matched to your niche</li>
-                    <li>Reels, stories and posts with offer-led content</li>
-                    <li>Honest report: posts live, views, comments and coupon use if used</li>
-                    <li>Ad creative support if you need it</li>
-                  </ul>
-                </article>
-                <article className="plan-card gold-card">
-                  <p className="price-tag">Launch bundle</p>
-                  <p className="plan-for">For launches and real estate properties.</p>
-                  <ul className="tick-list">
-                    <li>5 creators start across relevant niches</li>
-                    <li>Launch reels, posts and stories with approval before posting</li>
-                    <li>Honest outcome report after the campaign</li>
-                    <li>Ad creative support if you need it</li>
-                  </ul>
-                </article>
-              </div>
-              <ul className="plan-facts">
-                <li>Package price is decided after we understand your goal, creators and deliverables. There is no fixed price list.</li>
-                <li>Creator spend is separate. A 25% management fee is always shown separately.</li>
-                <li>UGC add-on: priced per brief once the goal is clear.</li>
-                <li>Monthly option: available after a repeat campaign.</li>
-                <li>No rush. Ask questions first and decide when it feels right.</li>
-              </ul>
-              <p className="chip-label">Categories we serve</p>
-              <ul className="chip-row">
-                <li>Cafes</li><li>Restaurants</li><li>Salons</li><li>Real Estate</li><li>Beauty brands</li><li>Fashion</li><li>Local retail</li>
-              </ul>
-              <div className="cta-row plan-cta">
-                <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM for a brand campaign (opens in a new tab)">DM BRAND on Instagram</a>
-              </div>
-            </div>
           </div>
         </section>
 
