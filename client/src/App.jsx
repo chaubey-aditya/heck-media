@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import Landing from './components/Landing.jsx';
-import Account from './components/Account.jsx';
-import Pricing from './components/Pricing.jsx';
-import Services from './components/Services.jsx';
-import Privacy from './components/Privacy.jsx';
-import Terms from './components/Terms.jsx';
-import Refunds from './components/Refunds.jsx';
-import CookiePolicy from './components/CookiePolicy.jsx';
-import About from './components/About.jsx';
-import Contact from './components/Contact.jsx';
+const Account = lazy(() => import('./components/Account.jsx'));
+const Pricing = lazy(() => import('./components/Pricing.jsx'));
+const Services = lazy(() => import('./components/Services.jsx'));
+const Privacy = lazy(() => import('./components/Privacy.jsx'));
+const Terms = lazy(() => import('./components/Terms.jsx'));
+const Refunds = lazy(() => import('./components/Refunds.jsx'));
+const CookiePolicy = lazy(() => import('./components/CookiePolicy.jsx'));
+const About = lazy(() => import('./components/About.jsx'));
+const Contact = lazy(() => import('./components/Contact.jsx'));
 import CookieBanner from './components/CookieBanner.jsx';
 import { applySeo } from './lib/seo.js';
 
@@ -84,7 +84,9 @@ export default function App() {
 
   return (
     <>
-      {page}
+      <Suspense fallback={<div style={{minHeight:'60vh'}} aria-hidden="true" />}>
+        {page}
+      </Suspense>
       <CookieBanner />
     </>
   );

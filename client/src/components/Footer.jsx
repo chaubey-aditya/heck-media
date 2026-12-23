@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <div className="footer-col footer-brand">
-          <img src="/assets/logo.jpg" alt="Heck Media logo" width="32" height="32" loading="lazy" decoding="async" />
+          <img src="/assets/logo-144.webp" alt="Heck Media logo" width="32" height="32" loading="lazy" decoding="async" />
           <div>
             <p className="footer-name">Heck Media</p>
             <p className="footer-tagline">AI Creative Creator Management Agency</p>

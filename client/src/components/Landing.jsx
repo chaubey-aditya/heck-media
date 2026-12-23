@@ -1,10 +1,9 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
-import AuthModal from './AuthModal.jsx';
-import ChatBot from './ChatBot.jsx';
+const AuthModal = lazy(() => import('./AuthModal.jsx'));
+const ChatBot = lazy(() => import('./ChatBot.jsx'));
 import { useReveal } from '../lib/useReveal.js';
-import { configured, getClient, urlAuthError } from '../lib/supabase.js';
 
 function HeroVisual() {
   const sceneRef = useRef(null);
@@ -242,7 +241,7 @@ function HeroVisual() {
             </div>
 
             <div className="layer layer-main card" data-depth="26">
-              <img className="layer-logo" src="/assets/logo.jpg" alt="" width="72" height="72" decoding="async" />
+              <img className="layer-logo" src="/assets/logo-144.webp" alt="" width="72" height="72" decoding="async" />
               <p className="card-kicker">Creator card</p>
               <p className="card-title">Onboarded</p>
               <ul className="mini-list">
@@ -455,25 +454,27 @@ export default function Landing() {
   const [modal, setModal] = useState({ open: false, mode: 'login', message: '', error: false });
 
   useEffect(() => {
-    if (!configured) return;
     let active = true;
     let subscription = null;
-    const errText = urlAuthError();
-    getClient().then((client) => {
-      if (!active) return;
-      subscription = client.auth.onAuthStateChange((event, session) => {
-        if (event === 'SIGNED_OUT') setSignedIn(false);
-        else if (session && session.user) setSignedIn(true);
-      });
-      return client.auth.getSession();
-    }).then((res) => {
-      if (!active) return;
-      const session = res && res.data ? res.data.session : null;
-      if (session && session.user) setSignedIn(true);
-      else if (errText) {
-        setModal({ open: true, mode: 'login', message: 'Google login did not finish: ' + errText, error: true });
-      }
-    }).catch(() => { /* login optional on landing */ });
+    import('../lib/supabase.js').then(({ configured, getClient, urlAuthError }) => {
+      if (!active || !configured) return;
+      const errText = urlAuthError();
+      getClient().then((client) => {
+        if (!active) return;
+        subscription = client.auth.onAuthStateChange((event, session) => {
+          if (event === 'SIGNED_OUT') setSignedIn(false);
+          else if (session && session.user) setSignedIn(true);
+        });
+        return client.auth.getSession();
+      }).then((res) => {
+        if (!active) return;
+        const session = res && res.data ? res.data.session : null;
+        if (session && session.user) setSignedIn(true);
+        else if (errText) {
+          setModal({ open: true, mode: 'login', message: 'Google login did not finish: ' + errText, error: true });
+        }
+      }).catch(() => { /* login optional on landing */ });
+    }).catch(() => { /* login optional */ });
     return () => {
       active = false;
       if (subscription && subscription.data && subscription.data.subscription) {
@@ -757,14 +758,16 @@ export default function Landing() {
 
       <Footer />
 
-      <AuthModal
-        open={modal.open}
-        mode={modal.mode}
-        onClose={closeAuth}
-        initialMessage={modal.message}
-        initialError={modal.error}
-      />
-      <ChatBot />
+      <Suspense fallback={null}>
+        <AuthModal
+          open={modal.open}
+          mode={modal.mode}
+          onClose={closeAuth}
+          initialMessage={modal.message}
+          initialError={modal.error}
+        />
+        <ChatBot />
+      </Suspense>
     </>
   );
 }
