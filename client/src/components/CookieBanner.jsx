@@ -72,14 +72,16 @@ export default function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <div className="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
-      <div className="cookie-banner-inner">
-        <p className="cookie-banner-text">
-          We use cookies for analytics to improve the site. Read our <a href="/privacy">Privacy Policy</a>. You can change this anytime via Cookie settings in the footer.
+    <div className="cookie-overlay" role="dialog" aria-modal="true" aria-label="Cookie consent">
+      <div className="cookie-backdrop" aria-hidden="true" />
+      <div className="cookie-card">
+        <h2 className="cookie-card-title">We use cookies</h2>
+        <p className="cookie-card-text">
+          We use cookies for analytics to improve the site. You can accept or reject. Read our <a href="/privacy">Privacy Policy</a>.
         </p>
-        <div className="cookie-banner-actions">
-          <button type="button" className="btn btn-outline btn-sm" onClick={reject}>Reject</button>
-          <button type="button" className="btn btn-dark btn-sm" onClick={accept}>Accept</button>
+        <div className="cookie-card-actions">
+          <button type="button" className="btn btn-outline btn-sm cookie-btn" onClick={reject}>Reject</button>
+          <button type="button" className="btn btn-dark btn-sm cookie-btn" onClick={accept}>Accept</button>
         </div>
       </div>
     </div>

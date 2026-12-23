@@ -52,7 +52,7 @@ export default function Privacy() {
               <p>You can ask to access, correct or delete your data by email. Grievance officer: Aditya Chaubey, Founder, adi.personal.works27@gmail.com, 7827813368. We acknowledge within 48 hours and resolve within 30 days.</p>
 
               <h3>Cookies</h3>
-              <p>We use cookies only for analytics, and only after you accept. You can reopen the cookie banner anytime via "Cookie settings" in the footer to change your choice. Rejecting cookies keeps the full site working with no analytics.</p>
+              <p>We use cookies only for analytics, and only after you accept. Your choice is saved on your device. To change it, clear this site's cookies or browser storage and reload. Rejecting cookies keeps the full site working with no analytics.</p>
 
               <h3>Age</h3>
               <p>This service is for people aged 18 and above.</p>
