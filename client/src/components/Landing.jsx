@@ -680,7 +680,7 @@ export default function Landing() {
               <h2 id="about-title">What Heck Media is</h2>
             </div>
             <div className="about-card">
-              <p><strong>Heck Media</strong> is an AI Creative Creator Management Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle and food, and connects them with brands and local businesses.</p>
+              <p><strong>Heck Media</strong> is an AI-Powered Creative Influencer Management Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle and food, and connects them with brands and local businesses.</p>
               <ul className="tick-list">
                 <li><strong>For creators:</strong> free to join, 20% commission only on deals Heck Media brings, 80% kept, non-exclusive, written terms first, paid within 7 days after approval.</li>
                 <li><strong>For brands:</strong> reviewed regional creators, one contract and one invoice, brief and approval support, ASCI disclosure checks, honest outcome reports, and a 25% management fee shown separately from creator spend.</li>

@@ -19,7 +19,7 @@ export default function Privacy() {
             </div>
             <div className="about-card">
               <h2 className="legal-h">Who we are</h2>
-              <p>Heck Media is an AI Creative Creator Management Agency in India. Legal name: Heck Media. Support and grievance contact: Aditya Chaubey (Founder), adi.personal.works27@gmail.com, +91 7827813368.</p>
+              <p>Heck Media is an AI-Powered Creative Influencer Management Agency in India. Legal name: Heck Media. Support and grievance contact: Aditya Chaubey (Founder), adi.personal.works27@gmail.com, +91 7827813368.</p>
 
               <h2 className="legal-h">Data we collect</h2>
               <ul className="tick-list">
