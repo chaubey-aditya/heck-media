@@ -58,14 +58,12 @@ function pruneMap(map, max) {
 }
 
 function getClientIp(req) {
-  var xff = req && req.headers ? req.headers['x-forwarded-for'] : '';
-  if (Array.isArray(xff)) xff = xff[0];
-  var ip = String(xff || '').split(',')[0].trim();
-  if (!ip && req && req.headers) {
-    ip = String(req.headers['x-real-ip'] || '').trim();
+  var ip = '';
+  if (req && req.ip) {
+    ip = String(req.ip).trim();
   }
   if (!ip && req && req.socket && req.socket.remoteAddress) {
-    ip = String(req.socket.remoteAddress);
+    ip = String(req.socket.remoteAddress).trim();
   }
   return ip || 'unknown';
 }

@@ -18,7 +18,21 @@ app.use(
     contentSecurityPolicy: false
   })
 );
-app.use(cors());
+const ALLOWED_ORIGINS = [
+  'https://heckmedia.in',
+  'https://www.heckmedia.in',
+  'https://heck-media.vercel.app',
+  'http://localhost:5173'
+];
+app.use(cors({
+  origin: function (origin, cb) {
+    if (!origin) return cb(null, true);
+    if (ALLOWED_ORIGINS.indexOf(origin) !== -1) return cb(null, true);
+    return cb(null, false);
+  },
+  methods: ['GET', 'HEAD', 'OPTIONS'],
+  credentials: false
+}));
 app.use(express.json({ limit: '32kb' }));
 
 /* General API limiter. The check-handle route keeps its own stricter
@@ -53,6 +67,11 @@ const distDir = path.join(__dirname, '..', 'dist');
 app.use(express.static(distDir));
 app.get('*', (req, res) => {
   res.sendFile(path.join(distDir, 'index.html'));
+});
+
+/* JSON error handler: no stack or internal detail. */
+app.use(function (err, req, res, next) {
+  res.status(500).json({ error: 'Server error' });
 });
 
 module.exports = app;
