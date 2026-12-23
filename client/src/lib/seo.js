@@ -59,6 +59,13 @@ export function getSeo(path) {
   return SEO[normalizePath(path)] || SEO['/'];
 }
 
+function isAccountPath(path) {
+  let p = String(path || '').trim();
+  if (p.endsWith('.html')) p = p.slice(0, -5);
+  if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
+  return p === '/account';
+}
+
 export function applySeo(path) {
   const { title, description } = getSeo(path);
   document.title = title;
@@ -67,4 +74,8 @@ export function applySeo(path) {
   setMeta('property', 'og:description', description);
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
+  const robots = isAccountPath(path)
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1';
+  setMeta('name', 'robots', robots);
 }
