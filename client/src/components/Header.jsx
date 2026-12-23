@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 export default function Header({ accountPage, pricingPage, servicesPage, signedIn, onOpenAuth }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [comingSoonOpen, setComingSoonOpen] = useState(false);
   const linksRef = useRef(null);
 
   useEffect(() => {
@@ -14,7 +15,10 @@ export default function Header({ accountPage, pricingPage, servicesPage, signedI
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setComingSoonOpen(false);
+      }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -26,6 +30,7 @@ export default function Header({ accountPage, pricingPage, servicesPage, signedI
   const hash = (id) => (innerPage ? '/#' + id : '#' + id);
 
   return (
+    <>
     <header className={'site-header' + (scrolled ? ' scrolled' : '')} id="site-header">
       <nav className="nav" aria-label="Main navigation">
         <a className="brand" href={hash('top')} aria-label="Heck Media home" onClick={closeMenu}>
@@ -38,6 +43,7 @@ export default function Header({ accountPage, pricingPage, servicesPage, signedI
             <a href="/services" onClick={closeMenu}>Services</a>
             <ul className="nav-sub">
               <li><a href="/pricing" onClick={closeMenu}>Pricing</a></li>
+              <li><button className="btn btn-outline btn-sm" type="button" onClick={() => { closeMenu(); setComingSoonOpen(true); }}>Start campaign</button></li>
             </ul>
           </li>
           <li><a href="/account" onClick={closeMenu}>{signedIn ? 'My Account' : 'Account / Login'}</a></li>
@@ -77,5 +83,16 @@ export default function Header({ accountPage, pricingPage, servicesPage, signedI
         </div>
       </nav>
     </header>
+    {comingSoonOpen && (
+      <div className="coming-soon-modal" id="coming-soon-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title">
+        <div className="coming-soon-backdrop" onClick={() => setComingSoonOpen(false)}></div>
+        <div className="coming-soon-dialog">
+          <h2 id="coming-soon-title">Coming soon</h2>
+          <p>We're building this for you. Our team will reach out on WhatsApp/email meanwhile.</p>
+          <button className="btn btn-dark" id="coming-soon-close" type="button" onClick={() => setComingSoonOpen(false)}>Close</button>
+        </div>
+      </div>
+    )}
+    </>
   );
 }

@@ -178,7 +178,6 @@ export default function Account() {
   const [view, setView] = useState('form'); // form | details
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({ handle: '', niche: '', businessType: '', privacy: '', businessName: '', businessCategory: '', state: '', city: '', contactEmail: '', whatsapp: '' });
-  const [comingSoonOpen, setComingSoonOpen] = useState(false);
   const [saveColumnMissing, setSaveColumnMissing] = useState(false);
   const [saveLabel, setSaveLabel] = useState('');
   const [busy, setBusy] = useState(false);
@@ -879,11 +878,6 @@ export default function Account() {
             <div className="section-head">
               <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Your account</p>
               <h1 className="account-title" id="account-page-title">My Account</h1>
-              <p className="lead">{!hasSubmittedProfile(profile, currentRole)
-                ? 'Submit your details below — after submission, your one-time free report will be sent to your Instagram DM.'
-                : profile && profile.report_status === 'report_sent'
-                  ? 'Your free analytics report has been sent to your Instagram DM. One free report per account.'
-                  : 'Your details are submitted. Your free report will be sent to your Instagram DM.'}</p>
             </div>
 
             {phase === 'loading' && <p className="account-loading" id="account-loading">Checking your login…</p>}
@@ -1318,16 +1312,11 @@ export default function Account() {
                     </div>
                   )}
 
-                  {profile && profile.report_status === 'report_sent' ? (
-                    <div className="account-report-note" id="account-report-sent">
-                      <p>✅ Free analytics report received — your one free report has been sent to your Instagram DM. One free report per account.</p>
-                      <a className="btn btn-dark" href="/pricing">See analytics plans</a>
-                    </div>
-                  ) : (!privateNotice && (
+                  {!privateNotice && !(profile && profile.report_status === 'report_sent') && (
                     <div className="account-report-note" id="account-report-preparing">
                       <p>Your one-time free analytics report is being prepared and will arrive in your Instagram DM.</p>
                     </div>
-                  ))}
+                  )}
 
                   <div className="account-private-notice" id="account-private-notice" hidden={!privateNotice}>
                     <p className="private-notice-title">Your Instagram account is private 🔒</p>
@@ -1342,13 +1331,6 @@ export default function Account() {
                     <p className="private-notice-follow">Follow @heck_media so we can reply to your DM.</p>
                     <a className="btn btn-dark private-notice-btn" href="https://ig.me/m/heck_media" target="_blank" rel="noopener noreferrer">Send screenshots in Instagram DM</a>
                   </div>
-
-                  {currentRole === 'business' && (
-                    <div className="account-actions" id="business-promote-actions" style={{ marginBottom: '0.8rem' }}>
-                      <button className="btn btn-dark" id="want-to-promote" type="button" onClick={() => setComingSoonOpen(true)}>Want to promote</button>
-                      <button className="btn btn-outline" id="start-campaign" type="button" onClick={() => setComingSoonOpen(true)}>Start campaign</button>
-                    </div>
-                  )}
 
                   {saveColumnMissing && (
                     <p className="micro-note" id="save-column-missing-note">Some fields may not be stored yet. They will activate shortly.</p>
@@ -1370,17 +1352,6 @@ export default function Account() {
 
       <Footer />
       <ChatBot />
-
-      {comingSoonOpen && (
-        <div className="coming-soon-modal" id="coming-soon-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title">
-          <div className="coming-soon-backdrop" onClick={() => setComingSoonOpen(false)}></div>
-          <div className="coming-soon-dialog">
-            <h2 id="coming-soon-title">Coming soon</h2>
-            <p>We're building this for you. Our team will reach out on WhatsApp/email meanwhile.</p>
-            <button className="btn btn-dark" id="coming-soon-close" type="button" onClick={() => setComingSoonOpen(false)}>Close</button>
-          </div>
-        </div>
-      )}
     </>
   );
 }
