@@ -14,7 +14,7 @@ export default function Footer() {
         </div>
         <div className="footer-col footer-contact">
           <a className="footer-link" href="mailto:adi.personal.works27@gmail.com">adi.personal.works27@gmail.com</a>
-          <a className="footer-link" href="tel:+917827813368">7827813368</a>
+          <a className="footer-link" href="tel:+917827813368">+91 7827813368</a>
           <a className="footer-link" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">Instagram · @heck_media</a>
         </div>
         <nav className="footer-col footer-links" aria-label="Footer">

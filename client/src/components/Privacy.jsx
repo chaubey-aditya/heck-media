@@ -20,7 +20,7 @@ export default function Privacy() {
             </div>
             <div className="about-card">
               <h3>Who we are</h3>
-              <p>Heck Media is an AI Creative Influencer Management Agency in India. Legal name: Heck Media. Support and grievance contact: Aditya Chaubey (Founder), adi.personal.works27@gmail.com, 7827813368.</p>
+              <p>Heck Media is an AI Creative Influencer Management Agency in India. Legal name: Heck Media. Support and grievance contact: Aditya Chaubey (Founder), adi.personal.works27@gmail.com, +91 7827813368.</p>
 
               <h3>Data we collect</h3>
               <ul className="tick-list">
@@ -49,7 +49,7 @@ export default function Privacy() {
               <p>Account and form data are kept until you ask for deletion, or for 24 months after last activity, then deleted. Analytics follow Google's default retention.</p>
 
               <h3>Your rights</h3>
-              <p>You can ask to access, correct or delete your data by email. Grievance officer: Aditya Chaubey, Founder, adi.personal.works27@gmail.com, 7827813368. We acknowledge within 48 hours and resolve within 30 days.</p>
+              <p>You can ask to access, correct or delete your data by email. Grievance officer: Aditya Chaubey, Founder, adi.personal.works27@gmail.com, +91 7827813368. We acknowledge within 48 hours and resolve within 30 days.</p>
 
               <h3>Cookies</h3>
               <p>We use cookies only for analytics, and only after you accept. Your choice is saved on your device. To change it, clear this site's cookies or browser storage and reload. Rejecting cookies keeps the full site working with no analytics.</p>

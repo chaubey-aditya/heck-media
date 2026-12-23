@@ -22,7 +22,7 @@ export default function About() {
               <p>Model: influencers pay a 20% commission only on deals Heck Media brings; brands pay a 25% management fee shown separately. Written terms first. Influencers paid within 7 days after content approval and brand payment received. Non-exclusive.</p>
               <p>Founder: Aditya Chaubey.</p>
               <p>Honest early-stage note: Heck Media is in a pilot stage and is onboarding its first pilot influencers and brands. Real case studies will be published with permission after first campaigns.</p>
-              <p>Contact: <a href="mailto:adi.personal.works27@gmail.com">adi.personal.works27@gmail.com</a>, 7827813368, <a href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">@heck_media on Instagram</a>.</p>
+              <p>Contact: <a href="mailto:adi.personal.works27@gmail.com">adi.personal.works27@gmail.com</a>, +91 7827813368, <a href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">@heck_media on Instagram</a>.</p>
             </div>
           </div>
         </section>

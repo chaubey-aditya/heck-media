@@ -19,10 +19,10 @@ export default function Contact() {
             </div>
             <div className="about-card">
               <p><strong>Email:</strong> <a href="mailto:adi.personal.works27@gmail.com">adi.personal.works27@gmail.com</a></p>
-              <p><strong>Phone:</strong> 7827813368</p>
+              <p><strong>Phone:</strong> +91 7827813368</p>
               <p><strong>Instagram:</strong> <a href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">@heck_media</a></p>
               <h3>Grievance officer</h3>
-              <p>Aditya Chaubey, Founder. Email: adi.personal.works27@gmail.com. Phone: 7827813368. Response within 48 hours; resolution within 30 days.</p>
+              <p>Aditya Chaubey, Founder. Email: adi.personal.works27@gmail.com. Phone: +91 7827813368. Response within 48 hours; resolution within 30 days.</p>
               <p className="micro-note">We reply on Instagram DM and email. No postal address.</p>
             </div>
           </div>
