@@ -49,14 +49,6 @@ export default function Header({ accountPage, pricingPage, servicesPage, innerPa
           <li><a href="/account" onClick={closeMenu}>{signedIn ? 'My Account' : 'Account / Login'}</a></li>
           <li><a href="/about" onClick={closeMenu}>About</a></li>
           <li><a href="/contact" onClick={closeMenu}>Contact</a></li>
-          <li>
-            <span className="nav-group-label">Legal</span>
-            <ul className="nav-sub">
-              <li><a href="/privacy" onClick={closeMenu}>Privacy</a></li>
-              <li><a href="/terms" onClick={closeMenu}>Terms</a></li>
-              <li><a href="/refunds" onClick={closeMenu}>Refunds</a></li>
-            </ul>
-          </li>
         </ul>
         <div className="nav-actions">
           {inner ? (

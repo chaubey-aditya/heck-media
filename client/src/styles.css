@@ -709,9 +709,13 @@ a { color: inherit; }
 .site-footer { background: var(--bg); border-top: 1px solid var(--line); padding: 2rem 0; }
 .footer-inner {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 1.6rem;
   align-items: start;
+}
+.footer-brand,
+.footer-contact {
+  grid-column: 1 / -1;
 }
 .footer-col { display: flex; flex-direction: column; gap: 0.4rem; }
 .footer-brand { display: flex; align-items: center; gap: 0.7rem; }
@@ -749,6 +753,19 @@ a { color: inherit; }
 }
 .footer-links a:hover,
 .footer-link-btn:hover { color: #7d6223; }
+.footer-heading {
+  margin: 0 0 0.35rem;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.footer-link,
+.footer-links a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .footer-copy { margin: 0; font-size: 0.82rem; color: var(--muted); grid-column: 1 / -1; }
 
 /* Scroll reveal */
@@ -772,6 +789,8 @@ a { color: inherit; }
   .niche-grid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .footer-inner { grid-template-columns: repeat(2, 1fr); }
+  .footer-brand,
+  .footer-contact { grid-column: auto; }
   .footer-copy { grid-column: 1 / -1; }
 }
 
@@ -797,7 +816,7 @@ a { color: inherit; }
   .section { padding: 5.5rem 0; }
   .niche-grid { grid-template-columns: repeat(4, 1fr); }
   .price-grid { grid-template-columns: repeat(3, 1fr); }
-  .footer-inner { grid-template-columns: repeat(3, 1fr); }
+  .footer-inner { grid-template-columns: repeat(4, 1fr); }
   .price-card.example { grid-column: auto; }
 }
 
