@@ -129,10 +129,6 @@ export default function Pricing() {
   const [helpOpen, setHelpOpen] = useState(null);
 
   useEffect(() => {
-    document.title = 'Analytics Plans — Heck Media';
-  }, []);
-
-  useEffect(() => {
     if (!configured) return;
     let active = true;
     let subscription = null;

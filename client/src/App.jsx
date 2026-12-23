@@ -9,6 +9,7 @@ import Refunds from './components/Refunds.jsx';
 import About from './components/About.jsx';
 import Contact from './components/Contact.jsx';
 import CookieBanner from './components/CookieBanner.jsx';
+import { applySeo } from './lib/seo.js';
 
 function currentPath() {
   return window.location.pathname.replace(/\/+$/, '') || '/';
@@ -50,6 +51,10 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, [path]);
+
+  useEffect(() => {
+    applySeo(path);
   }, [path]);
 
   useEffect(() => {

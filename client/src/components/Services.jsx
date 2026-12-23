@@ -10,10 +10,6 @@ export default function Services() {
   const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
-    document.title = 'Services — Heck Media';
-  }, []);
-
-  useEffect(() => {
     if (!configured) return;
     let active = true;
     let subscription = null;

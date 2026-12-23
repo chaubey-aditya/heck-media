@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import ChatBot from './ChatBot.jsx';
 
 export default function Privacy() {
   const [signedIn, setSignedIn] = useState(false);
-  useEffect(() => { document.title = 'Privacy Policy — Heck Media'; }, []);
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
