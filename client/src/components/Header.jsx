@@ -70,7 +70,6 @@ export default function Header({ accountPage, pricingPage, servicesPage, innerPa
               )}
             </>
           )}
-          <a className="btn btn-outline btn-sm nav-instagram" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer" aria-label="Heck Media on Instagram (opens in a new tab)">Instagram</a>
           <button
             className="menu-toggle"
             id="menu-toggle"

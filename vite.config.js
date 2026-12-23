@@ -5,16 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   root: 'client',
   plugins: [
-    react(),
-    {
-      name: 'async-css',
-      transformIndexHtml(html) {
-        return html.replace(
-          /<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/,
-          '<link rel="preload" href="$1" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" crossorigin>\n  <noscript><link rel="stylesheet" href="$1" crossorigin></noscript>'
-        );
-      }
-    }
+    react()
   ],
   publicDir: 'public',
   server: {
