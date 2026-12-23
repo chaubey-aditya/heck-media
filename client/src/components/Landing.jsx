@@ -219,7 +219,7 @@ function HeroVisual() {
         <div className="hero-copy reveal" ref={copyRef}>
           <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Influencer Management · India</p>
           <p className="hero-tagline">AI-Powered Creative Influencer Management Agency</p>
-          <h1 id="hero-title">Nano &amp; Micro Creator Marketing Agency in India</h1>
+          <h1 id="hero-title">Target a city.<br /><em>We bring its creators.</em></h1>
           <p className="hero-slogan">Regional creators.<br /><em>Transparent deals.</em></p>
           <p className="lead">Managed nano and micro creator packages with transparent fees, written terms and creators paid within 7 days.</p>
           <div className="cta-row">
