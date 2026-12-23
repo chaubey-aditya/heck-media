@@ -71,7 +71,13 @@ app.get('*', (req, res) => {
 
 /* JSON error handler: no stack or internal detail. */
 app.use(function (err, req, res, next) {
-  res.status(500).json({ error: 'Server error' });
+  if (err && (err.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400))) {
+    return res.status(400).json({ error: 'Invalid request' });
+  }
+  if (err && err.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Request too large' });
+  }
+  return res.status(500).json({ error: 'Server error' });
 });
 
 module.exports = app;
