@@ -281,7 +281,7 @@ export default function Account() {
     setProfile(p);
     setRoleLocked(!!locked);
     if (locked && preferredRole && preferredRole !== r) {
-      const label = r === 'business' ? 'Business' : 'Influencer';
+      const label = r === 'business' ? 'Business' : 'Creator';
       setRoleNotice('This Google account is registered as an ' + label + ' account. One account, one category — it cannot be changed. Use a different Google account for the other category.');
     } else {
       setRoleNotice('');
@@ -694,7 +694,7 @@ export default function Account() {
       setSaveLabel('');
       setSuccess('');
       if (err && err.message === 'ROLE_LOCKED') {
-        const label = err.lockedRole === 'business' ? 'Business' : 'Influencer';
+        const label = err.lockedRole === 'business' ? 'Business' : 'Creator';
         const msg = 'This Google account is registered as an ' + label + ' account. One account, one category — it cannot be changed. Use a different Google account for the other category.';
         setRoleNotice(msg);
         setAccountStatus(msg, true);
@@ -913,8 +913,8 @@ export default function Account() {
                     <div>
                       <h2 id="account-title">Hello, <span id="account-name">{formName}</span></h2>
                       <p className="account-role" id="account-role">{roleLocked
-                        ? (currentRole === 'business' ? 'Business account — category locked' : 'Influencer account — category locked')
-                        : (currentRole === 'business' ? 'Business account' : 'Influencer account')}</p>
+                        ? (currentRole === 'business' ? 'Business account — category locked' : 'Creator account — category locked')
+                        : (currentRole === 'business' ? 'Business account' : 'Creator account')}</p>
                     </div>
                   </div>
                   <p className="account-email" id="account-email">{profile ? (profile.email || '') : ''}</p>
@@ -1157,7 +1157,7 @@ export default function Account() {
                     )}
                     <div className="details-hero-text">
                       <h2 id="details-name">{detailsName}</h2>
-                      <p className="account-role" id="details-role">{currentRole === 'business' ? 'Business account' : 'Influencer account'}{roleLocked ? ' — category locked' : ''}</p>
+                      <p className="account-role" id="details-role">{currentRole === 'business' ? 'Business account' : 'Creator account'}{roleLocked ? ' — category locked' : ''}</p>
                       <p className="details-handle">
                         <a
                           id="details-handle-link"
@@ -1298,7 +1298,7 @@ export default function Account() {
                             ) : (
                               <p>Enter your follower count to see a suggested reel range.</p>
                             )}
-                            <p className="micro-note">Usage and whitelisting typically add +30–100%. Price by median reel views, not followers. Keep influencer, agency and usage fees separate. Ranges are a guide, not guaranteed income.</p>
+                            <p className="micro-note">Usage and whitelisting typically add +30–100%. Price by median reel views, not followers. Keep creator, agency and usage fees separate. Ranges are a guide, not guaranteed income.</p>
                           </div>
 
                           <div className="field" style={{ gridColumn: '1 / -1' }}>

@@ -6,6 +6,7 @@ import Services from './components/Services.jsx';
 import Privacy from './components/Privacy.jsx';
 import Terms from './components/Terms.jsx';
 import Refunds from './components/Refunds.jsx';
+import CookiePolicy from './components/CookiePolicy.jsx';
 import About from './components/About.jsx';
 import Contact from './components/Contact.jsx';
 import CookieBanner from './components/CookieBanner.jsx';
@@ -32,6 +33,9 @@ function isTermsPath(path) {
 }
 function isRefundsPath(path) {
   return path === '/refunds' || path === '/refunds.html';
+}
+function isCookiePolicyPath(path) {
+  return path === '/cookie-policy' || path === '/cookie-policy.html';
 }
 function isAboutPath(path) {
   return path === '/about' || path === '/about.html';
@@ -74,6 +78,7 @@ export default function App() {
   else if (isPrivacyPath(path)) page = <Privacy />;
   else if (isTermsPath(path)) page = <Terms />;
   else if (isRefundsPath(path)) page = <Refunds />;
+  else if (isCookiePolicyPath(path)) page = <CookiePolicy />;
   else if (isAboutPath(path)) page = <About />;
   else if (isContactPath(path)) page = <Contact />;
 

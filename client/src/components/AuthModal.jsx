@@ -57,8 +57,8 @@ export function RoleChoices({ role, onChange, prefix }) {
   return (
     <div className="role-choices" id={prefix ? prefix + 'role-choices' : 'role-choices'} role="group" aria-label="Choose your account type">
       <button className="role-btn" type="button" data-role="influencer" aria-pressed={role === 'influencer' ? 'true' : 'false'} onClick={() => onChange(setRole('influencer'))}>
-        <span className="role-name">Influencer</span>
-        <span className="role-desc">For influencers. Brand deals and clear terms.</span>
+        <span className="role-name">Creator</span>
+        <span className="role-desc">For creators. Brand deals and clear terms.</span>
       </button>
       <button className="role-btn" type="button" data-role="business" aria-pressed={role === 'business' ? 'true' : 'false'} onClick={() => onChange(setRole('business'))}>
         <span className="role-name">Business</span>

@@ -19,12 +19,12 @@ export default function Privacy() {
             </div>
             <div className="about-card">
               <h3>Who we are</h3>
-              <p>Heck Media is an AI Creative Influencer Management Agency in India. Legal name: Heck Media. Support and grievance contact: Aditya Chaubey (Founder), adi.personal.works27@gmail.com, +91 7827813368.</p>
+              <p>Heck Media is an AI Creative Creator Management Agency in India. Legal name: Heck Media. Support and grievance contact: Aditya Chaubey (Founder), adi.personal.works27@gmail.com, +91 7827813368.</p>
 
               <h3>Data we collect</h3>
               <ul className="tick-list">
                 <li><strong>Google account data via Supabase Auth:</strong> your name, email and profile photo when you sign in with Google.</li>
-                <li><strong>Influencer form fields:</strong> Instagram handle, niche, city, public/private status.</li>
+                <li><strong>Creator form fields:</strong> Instagram handle, niche, city, public/private status.</li>
                 <li><strong>Business form fields:</strong> business name, category, state, city, contact email, WhatsApp number, Instagram handle.</li>
                 <li><strong>Rate card:</strong> your rates and notes if you add them.</li>
                 <li><strong>Instagram handle and Insights screenshots:</strong> sent by you in DM when your account is private.</li>

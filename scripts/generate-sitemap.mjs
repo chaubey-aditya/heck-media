@@ -23,6 +23,7 @@ const ROUTES = [
   { path: '/privacy', changefreq: 'monthly', priority: '0.5' },
   { path: '/terms', changefreq: 'monthly', priority: '0.5' },
   { path: '/refunds', changefreq: 'monthly', priority: '0.5' },
+  { path: '/cookie-policy', changefreq: 'monthly', priority: '0.5' },
 ];
 
 const lastmod = new Date().toISOString().slice(0, 10);

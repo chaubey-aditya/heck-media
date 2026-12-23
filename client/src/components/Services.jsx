@@ -44,21 +44,21 @@ export default function Services() {
             <div className="section-head center">
               <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Services</p>
               <h1 id="services-title">What Heck Media does.</h1>
-              <p className="lead">We manage regional nano and micro influencers and run influencer campaigns for brands. Clear terms, written agreements, honest reports.</p>
+              <p className="lead">We manage regional nano and micro creators and run creator campaigns for brands. Clear terms, written agreements, honest reports.</p>
             </div>
 
             <div className="feature-grid">
               <article className="feature reveal">
-                <h3>Influencer campaigns</h3>
-                <p>Reviewed regional influencers matched to your brief, with one contract and one invoice for the whole package.</p>
+                <h3>Creator campaigns</h3>
+                <p>Reviewed regional creators matched to your brief, with one contract and one invoice for the whole package.</p>
               </article>
               <article className="feature reveal">
                 <h3>Free 1:1 consultancy</h3>
-                <p>Brands can book a free one-to-one consultancy. We suggest the right influencer mix and package type. No pressure, no rush.</p>
+                <p>Brands can book a free one-to-one consultancy. We suggest the right creator mix and package type. No pressure, no rush.</p>
               </article>
               <article className="feature reveal">
                 <h3>Free analytics report</h3>
-                <p>Influencers can request a one-time free analytics report for their profile, with honest next steps.</p>
+                <p>Creators can request a one-time free analytics report for their profile, with honest next steps.</p>
               </article>
               <article className="feature reveal">
                 <h3>Collab management</h3>

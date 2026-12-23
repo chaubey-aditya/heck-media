@@ -19,9 +19,9 @@ export default function Terms() {
             </div>
             <div className="about-card">
               <h3>Services</h3>
-              <p>Heck Media manages regional nano and micro influencers and runs influencer campaigns for brands. Services include influencer matching, brief and approval support, ASCI disclosure checks, and honest outcome reports.</p>
+              <p>Heck Media manages regional nano and micro creators and runs creator campaigns for brands. Services include creator matching, brief and approval support, ASCI disclosure checks, and honest outcome reports.</p>
 
-              <h3>Influencers</h3>
+              <h3>Creators</h3>
               <ul className="tick-list">
                 <li>20% commission only on deals Heck Media brings. Zero upfront fee.</li>
                 <li>Non-exclusive: you can work with other brands.</li>
@@ -33,20 +33,20 @@ export default function Terms() {
 
               <h3>Brands</h3>
               <ul className="tick-list">
-                <li>25% management fee, shown separately from influencer spend.</li>
+                <li>25% management fee, shown separately from creator spend.</li>
                 <li>50–100% advance.</li>
                 <li>Usage rights and whitelisting are extra and agreed in writing.</li>
                 <li>One free page audit per account.</li>
               </ul>
 
               <h3>No guarantees</h3>
-              <p>We do not guarantee views, sales or income. We commit to a clear process. Earnings depend on influencer performance, profile, niche, views and brand deals, and are not guaranteed.</p>
+              <p>We do not guarantee views, sales or income. We commit to a clear process. Earnings depend on creator performance, profile, niche, views and brand deals, and are not guaranteed.</p>
 
               <h3>Disclosure</h3>
-              <p>Influencers must follow ASCI paid-partnership disclosure rules. You must provide true information.</p>
+              <p>Creators must follow ASCI paid-partnership disclosure rules. You must provide true information.</p>
 
               <h3>Content and IP</h3>
-              <p>Content IP stays with the influencer. Brand usage is only as agreed in writing.</p>
+              <p>Content IP stays with the creator. Brand usage is only as agreed in writing.</p>
 
               <h3>Liability</h3>
               <p>Liability is limited to the fees paid for that service.</p>

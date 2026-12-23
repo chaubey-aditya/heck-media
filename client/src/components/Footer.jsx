@@ -8,8 +8,8 @@ export default function Footer() {
           <img src="/assets/logo.jpg" alt="Heck Media logo" width="32" height="32" loading="lazy" decoding="async" />
           <div>
             <p className="footer-name">Heck Media</p>
-            <p className="footer-tagline">AI Creative Influencer Management Agency</p>
-            <p className="footer-tag">Regional influencers. Transparent deals.</p>
+            <p className="footer-tagline">AI Creative Creator Management Agency</p>
+            <p className="footer-tag">Regional creators. Transparent deals.</p>
           </div>
         </div>
         <div className="footer-col footer-contact">
@@ -27,7 +27,7 @@ export default function Footer() {
           <h3 className="footer-heading">Company</h3>
           <a href="/about">About</a>
           <a href="/contact">Contact</a>
-          <a href="/pricing">Pricing</a>
+          <a href="/cookie-policy">Cookie Policy</a>
         </nav>
         <p className="footer-copy">© 2026 Heck Media</p>
       </div>
