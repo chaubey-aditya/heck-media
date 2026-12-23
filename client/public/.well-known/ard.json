@@ -1,0 +1,64 @@
+{
+  "name": "Heck Media",
+  "description": "AI Creative Creator Management Agency. Manages regional nano and micro creators in beauty, fashion, lifestyle and food, and connects them with brands and local businesses.",
+  "url": "https://heckmedia.in",
+  "pages": [
+    {
+      "name": "Home",
+      "url": "https://heckmedia.in/",
+      "description": "Heck Media home page."
+    },
+    {
+      "name": "Services",
+      "url": "https://heckmedia.in/services",
+      "description": "Creator management and creator marketing services."
+    },
+    {
+      "name": "Pricing",
+      "url": "https://heckmedia.in/pricing",
+      "description": "Commission, management fee and package facts."
+    },
+    {
+      "name": "About",
+      "url": "https://heckmedia.in/about",
+      "description": "About Heck Media."
+    },
+    {
+      "name": "Contact",
+      "url": "https://heckmedia.in/contact",
+      "description": "Contact Heck Media."
+    },
+    {
+      "name": "Privacy",
+      "url": "https://heckmedia.in/privacy",
+      "description": "Privacy policy."
+    },
+    {
+      "name": "Terms",
+      "url": "https://heckmedia.in/terms",
+      "description": "Terms of service."
+    },
+    {
+      "name": "Refunds",
+      "url": "https://heckmedia.in/refunds",
+      "description": "Refund policy."
+    },
+    {
+      "name": "Cookie Policy",
+      "url": "https://heckmedia.in/cookie-policy",
+      "description": "Cookie policy."
+    }
+  ],
+  "resources": [
+    {
+      "name": "llms.txt",
+      "url": "https://heckmedia.in/llms.txt",
+      "description": "LLM-readable summary of Heck Media."
+    },
+    {
+      "name": "sitemap.xml",
+      "url": "https://heckmedia.in/sitemap.xml",
+      "description": "Sitemap of public pages."
+    }
+  ]
+}
