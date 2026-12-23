@@ -151,7 +151,7 @@ export default function ChatBot() {
           <div className="chat-id">
             <span className="chat-avatar" aria-hidden="true">HM</span>
             <div>
-              <h2 className="chat-title">Heck Media Assistant</h2>
+              <p className="chat-title">Heck Media Assistant</p>
               <p className="chat-sub">Guided answers from this website</p>
             </div>
           </div>

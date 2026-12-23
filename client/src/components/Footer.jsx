@@ -18,13 +18,13 @@ export default function Footer() {
           <a className="footer-link" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">Instagram · @heck_media</a>
         </div>
         <nav className="footer-col footer-links" aria-label="Legal">
-          <h3 className="footer-heading">Legal</h3>
+          <p className="footer-heading">Legal</p>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/refunds">Refunds</a>
         </nav>
         <nav className="footer-col footer-links" aria-label="Company">
-          <h3 className="footer-heading">Company</h3>
+          <p className="footer-heading">Company</p>
           <a href="/about">About</a>
           <a href="/contact">Contact</a>
           <a href="/cookie-policy">Cookie Policy</a>

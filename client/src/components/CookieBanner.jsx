@@ -75,7 +75,7 @@ export default function CookieBanner() {
     <div className="cookie-overlay" role="dialog" aria-modal="true" aria-label="Cookie consent">
       <div className="cookie-backdrop" aria-hidden="true" />
       <div className="cookie-card">
-        <h2 className="cookie-card-title">We use cookies</h2>
+        <p className="cookie-card-title">We use cookies</p>
         <p className="cookie-card-text">
           We use cookies for analytics to improve the site. You can accept or reject. Read our <a href="/privacy">Privacy Policy</a>.
         </p>

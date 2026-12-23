@@ -43,25 +43,25 @@ export default function Services() {
           <div className="container">
             <div className="section-head center">
               <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Services</p>
-              <h1 id="services-title">What Heck Media does.</h1>
+              <h1 id="services-title">Creator Campaign &amp; Management Services</h1>
               <p className="lead">We manage regional nano and micro creators and run creator campaigns for brands. Clear terms, written agreements, honest reports.</p>
             </div>
 
             <div className="feature-grid">
               <article className="feature reveal">
-                <h3>Creator campaigns</h3>
+                <h2>Creator campaigns</h2>
                 <p>Reviewed regional creators matched to your brief, with one contract and one invoice for the whole package.</p>
               </article>
               <article className="feature reveal">
-                <h3>Free 1:1 consultancy</h3>
+                <h2>Free 1:1 consultancy</h2>
                 <p>Brands can book a free one-to-one consultancy. We suggest the right creator mix and package type. No pressure, no rush.</p>
               </article>
               <article className="feature reveal">
-                <h3>Free analytics report</h3>
+                <h2>Free analytics report</h2>
                 <p>Creators can request a one-time free analytics report for their profile, with honest next steps.</p>
               </article>
               <article className="feature reveal">
-                <h3>Collab management</h3>
+                <h2>Collab management</h2>
                 <p>We handle briefs, drafts, approval, ASCI disclosure checks and payment within 7 days after approval.</p>
               </article>
             </div>

@@ -43,6 +43,7 @@ h1 { font-size: clamp(2.35rem, 7.5vw, 4.4rem); }
 h2 { font-size: clamp(1.85rem, 4.6vw, 3rem); }
 h3 { font-size: 1.18rem; }
 h1 em { font-style: italic; color: var(--gold); }
+.legal-h { font-size: 1.18rem; font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0 0 0.5em; }
 
 p { margin: 0 0 1em; }
 a { color: inherit; }
@@ -333,6 +334,15 @@ a { color: inherit; }
   letter-spacing: 0.01em;
   color: #8a6a1f;
 }
+.hero-slogan {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 4.2vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.hero-slogan em { font-style: italic; color: var(--gold); }
 
 /* 3D scene */
 .hero-visual {
@@ -482,6 +492,7 @@ a { color: inherit; }
 }
 .feature:hover { transform: translateY(-3px); border-color: var(--gold-soft); box-shadow: 0 10px 24px rgba(17, 17, 17, 0.06); }
 .feature h3 { margin-bottom: 0.3rem; font-size: 1.08rem; }
+.feature h2 { margin-bottom: 0.3rem; font-size: 1.08rem; font-family: var(--serif); font-weight: 400; line-height: 1.12; }
 .feature p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
 /* Steps */
@@ -531,6 +542,7 @@ a { color: inherit; }
 .price-card.dark .tick-list li { border-color: rgba(255, 255, 255, 0.16); color: #ece5d6; }
 .price-tag {
   margin: 0 0 0.6rem;
+  font-family: var(--sans);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1047,6 +1059,7 @@ body.auth-open { overflow: hidden; }
   padding: 1.5rem 1.15rem 1.6rem;
 }
 .auth-dialog h2 { font-size: 1.6rem; margin: 0 0 0.35rem; }
+.auth-dialog #auth-title { font-size: 1.6rem; margin: 0 0 0.35rem; font-family: var(--serif); font-weight: 400; line-height: 1.12; }
 .auth-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0 1rem; }
 .auth-close {
   position: absolute;
@@ -1368,6 +1381,7 @@ body.auth-open { overflow: hidden; }
   text-align: center;
 }
 .coming-soon-dialog h2 { margin: 0 0 0.5rem; }
+.coming-soon-dialog .coming-soon-title { font-size: clamp(1.85rem, 4.6vw, 3rem); margin: 0 0 0.5rem; font-family: var(--serif); font-weight: 400; line-height: 1.12; }
 .coming-soon-dialog p { color: var(--muted); margin: 0 0 1.1rem; }
 
 /* Cookie consent overlay */
@@ -1450,6 +1464,7 @@ body.auth-open { overflow: hidden; }
   box-shadow: 0 10px 26px rgba(17, 17, 17, 0.06);
 }
 .swipe-card h3 { font-size: clamp(1.5rem, 5vw, 1.95rem); margin-bottom: 0.55rem; }
+.swipe-card .swipe-card-title { font-size: clamp(1.5rem, 5vw, 1.95rem); margin: 0 0 0.55rem; font-family: var(--serif); font-weight: 400; line-height: 1.12; }
 .swipe-card .tick-list { margin-top: 0.6rem; }
 .swipe-card .cta-row { margin-top: 1.2rem; }
 .swipe-card-main { background: var(--ink); color: var(--bg); border-color: var(--ink); }

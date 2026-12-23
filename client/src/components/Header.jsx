@@ -89,7 +89,7 @@ export default function Header({ accountPage, pricingPage, servicesPage, innerPa
       <div className="coming-soon-modal" id="coming-soon-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title">
         <div className="coming-soon-backdrop" onClick={() => setComingSoonOpen(false)}></div>
         <div className="coming-soon-dialog">
-          <h2 id="coming-soon-title">Coming soon</h2>
+          <p className="coming-soon-title" id="coming-soon-title">Coming soon</p>
           <p>We're building this for you. Our team will reach out on WhatsApp/email meanwhile.</p>
           <button className="btn btn-dark" id="coming-soon-close" type="button" onClick={() => setComingSoonOpen(false)}>Close</button>
         </div>

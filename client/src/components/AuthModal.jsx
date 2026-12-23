@@ -172,7 +172,7 @@ export default function AuthModal({ open, mode, onClose, initialMessage, initial
         <button className="auth-close" id="auth-close" type="button" aria-label="Close login window" onClick={onClose} ref={closeRef}>×</button>
 
         <p className="eyebrow"><span className="dot" aria-hidden="true"></span><span id="auth-mode-label">{mode === 'signup' ? 'Sign up' : 'Log in'}</span></p>
-        <h2 id="auth-title">{mode === 'signup' ? 'Create your account' : 'Log in to Heck Media'}</h2>
+        <p id="auth-title">{mode === 'signup' ? 'Create your account' : 'Log in to Heck Media'}</p>
         <p className="auth-sub" id="auth-sub">
           {mode === 'signup'
             ? 'Pick your account type first. We make your profile from your Google account.'

@@ -18,16 +18,16 @@ export default function CookiePolicy() {
               <p className="micro-note">Last updated 24 December 2026.</p>
             </div>
             <div className="about-card">
-              <h3>1. Intro</h3>
+              <h2 className="legal-h">1. Intro</h2>
               <p>Heck Media ("we") uses cookies and similar browser storage on https://heckmedia.in. This page explains what they are, which ones we use, and how you can control them.</p>
 
-              <h3>2. What are cookies?</h3>
+              <h2 className="legal-h">2. What are cookies?</h2>
               <p>Cookies are small text files a website saves in your browser. We also use local storage, which works in a similar way.</p>
 
-              <h3>3. Why we use them</h3>
+              <h2 className="legal-h">3. Why we use them</h2>
               <p>We use them to keep you signed in, to remember your cookie choice, and — only if you accept — to understand how visitors use the site so we can improve it.</p>
 
-              <h3>4. Types of cookies and storage we use</h3>
+              <h2 className="legal-h">4. Types of cookies and storage we use</h2>
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
                   <thead>
@@ -61,17 +61,17 @@ export default function CookiePolicy() {
                 </table>
               </div>
 
-              <h3>5. How you can control cookies</h3>
+              <h2 className="legal-h">5. How you can control cookies</h2>
               <ul className="tick-list">
                 <li><strong>Our banner:</strong> analytics loads only after you tap Accept. If you tap Reject, analytics is not loaded, and you can still use the full site.</li>
                 <li><strong>Browser settings:</strong> you can block or delete cookies in your browser (Chrome, Safari, Firefox, Edge). Check your browser's help or settings for how to do this.</li>
                 <li><strong>Clearing browser data:</strong> clearing this site's cookies or browser storage resets your choice, and the banner shows again.</li>
               </ul>
 
-              <h3>6. Changes to this policy</h3>
+              <h2 className="legal-h">6. Changes to this policy</h2>
               <p>We may update this policy from time to time. When we do, the date at the top of this page changes.</p>
 
-              <h3>7. Contact</h3>
+              <h2 className="legal-h">7. Contact</h2>
               <p>Email: adi.personal.works27@gmail.com. Phone: +91 7827813368.</p>
               <p>Grievance Officer: Aditya Chaubey (Founder), adi.personal.works27@gmail.com, +91 7827813368.</p>
               <p>See also our <a href="/privacy">Privacy Policy</a>.</p>

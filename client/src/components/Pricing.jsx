@@ -188,15 +188,15 @@ export default function Pricing() {
         <section className="section pricing-page" id="pricing-plans" aria-labelledby="pricing-page-title">
           <div className="container">
             <div className="section-head center">
-              <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Analytics plans</p>
-              <h1 id="pricing-page-title">Analytics plans</h1>
+              <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Pricing</p>
+              <h1 id="pricing-page-title">Instagram Creator Analytics Report &amp; Monitoring Pricing</h1>
               <p className="lead">Start with your one free report. Upgrade to full suggestions or regular monitoring when you are ready. Payments are on UPI after DM confirmation.</p>
             </div>
 
             <p className="pricing-note">Prices shown are final payable amounts; taxes, if applicable, will be shown before payment confirmation. <a href="/refunds">Refund policy</a>.</p>
             <div className="price-grid pricing-plans pricing-top-row">
               <article className="price-card pricing-card reveal">
-                <p className="price-tag">Free Analytics Report</p>
+                <h2 className="price-tag">Free Analytics Report</h2>
                 <p className="price-big">₹0</p>
                 <p className="price-sub">One-time per account</p>
                 <ul className="tick-list">
@@ -215,7 +215,7 @@ export default function Pricing() {
               </article>
 
               <article className="price-card dark pricing-card reveal">
-                <p className="price-tag">Analytics Report + Suggestions</p>
+                <h2 className="price-tag">Analytics Report + Suggestions</h2>
                 <p className="price-big">₹37</p>
                 <p className="price-sub">One-time</p>
                 <ul className="tick-list">
@@ -254,7 +254,7 @@ export default function Pricing() {
                   <div className="monitor-head">
                     {plan.badge && <span className="monitor-badge">{plan.badge}</span>}
                     {plan.popular && <span className="monitor-badge popular">Most popular</span>}
-                    <p className="monitor-name" id={'monitor-' + plan.id + '-title'}>{plan.name}</p>
+                    <h3 className="monitor-name" id={'monitor-' + plan.id + '-title'}>{plan.name}</h3>
                     <p className="monitor-price">{plan.price}<span className="price-sub-inline">{plan.per}</span></p>
                     <p className="monitor-total">{plan.total}</p>
                   </div>

@@ -18,10 +18,10 @@ export default function Terms() {
               <p className="micro-note">Effective date: 23 Dec 2026. Changes are announced on this page.</p>
             </div>
             <div className="about-card">
-              <h3>Services</h3>
+              <h2 className="legal-h">Services</h2>
               <p>Heck Media manages regional nano and micro creators and runs creator campaigns for brands. Services include creator matching, brief and approval support, ASCI disclosure checks, and honest outcome reports.</p>
 
-              <h3>Creators</h3>
+              <h2 className="legal-h">Creators</h2>
               <ul className="tick-list">
                 <li>20% commission only on deals Heck Media brings. Zero upfront fee.</li>
                 <li>Non-exclusive: you can work with other brands.</li>
@@ -31,7 +31,7 @@ export default function Terms() {
                 <li>Rs37 for monitoring if work not started or report not delivered (see Refunds).</li>
               </ul>
 
-              <h3>Brands</h3>
+              <h2 className="legal-h">Brands</h2>
               <ul className="tick-list">
                 <li>25% management fee, shown separately from creator spend.</li>
                 <li>50–100% advance.</li>
@@ -39,22 +39,22 @@ export default function Terms() {
                 <li>One free page audit per account.</li>
               </ul>
 
-              <h3>No guarantees</h3>
+              <h2 className="legal-h">No guarantees</h2>
               <p>We do not guarantee views, sales or income. We commit to a clear process. Earnings depend on creator performance, profile, niche, views and brand deals, and are not guaranteed.</p>
 
-              <h3>Disclosure</h3>
+              <h2 className="legal-h">Disclosure</h2>
               <p>Creators must follow ASCI paid-partnership disclosure rules. You must provide true information.</p>
 
-              <h3>Content and IP</h3>
+              <h2 className="legal-h">Content and IP</h2>
               <p>Content IP stays with the creator. Brand usage is only as agreed in writing.</p>
 
-              <h3>Liability</h3>
+              <h2 className="legal-h">Liability</h2>
               <p>Liability is limited to the fees paid for that service.</p>
 
-              <h3>Pricing and taxes</h3>
+              <h2 className="legal-h">Pricing and taxes</h2>
               <p>Prices shown are final payable amounts; taxes, if applicable, will be shown before payment confirmation.</p>
 
-              <h3>Law and disputes</h3>
+              <h2 className="legal-h">Law and disputes</h2>
               <p>Indian law applies. Disputes are first discussed by email.</p>
             </div>
           </div>

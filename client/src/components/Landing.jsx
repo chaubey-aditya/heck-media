@@ -219,7 +219,8 @@ function HeroVisual() {
         <div className="hero-copy reveal" ref={copyRef}>
           <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Creator Management · India</p>
           <p className="hero-tagline">AI Creative Creator Management Agency</p>
-          <h1 id="hero-title">Regional creators.<br /><em>Transparent deals.</em></h1>
+          <h1 id="hero-title">Nano &amp; Micro Creator Marketing Agency in India</h1>
+          <p className="hero-slogan">Regional creators.<br /><em>Transparent deals.</em></p>
           <p className="lead">Managed nano and micro creator packages with transparent fees, written terms and creators paid within 7 days.</p>
           <div className="cta-row">
             <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a creator (opens in a new tab)">DM JOIN on Instagram</a>
@@ -370,7 +371,7 @@ function SwipeDeck() {
               inert={active ? undefined : ''}
             >
               <p className="price-tag">{card.tag}</p>
-              <h3>{card.heading}</h3>
+              <p className="swipe-card-title">{card.heading}</p>
               {card.chips && (
                 <ul className="swipe-chips" aria-label="Creator payment facts">
                   {card.chips.map((c) => <li key={c}>{c}</li>)}

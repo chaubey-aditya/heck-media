@@ -18,10 +18,10 @@ export default function Privacy() {
               <p className="micro-note">Effective date: 23 Dec 2026. Changes are announced on this page.</p>
             </div>
             <div className="about-card">
-              <h3>Who we are</h3>
+              <h2 className="legal-h">Who we are</h2>
               <p>Heck Media is an AI Creative Creator Management Agency in India. Legal name: Heck Media. Support and grievance contact: Aditya Chaubey (Founder), adi.personal.works27@gmail.com, +91 7827813368.</p>
 
-              <h3>Data we collect</h3>
+              <h2 className="legal-h">Data we collect</h2>
               <ul className="tick-list">
                 <li><strong>Google account data via Supabase Auth:</strong> your name, email and profile photo when you sign in with Google.</li>
                 <li><strong>Creator form fields:</strong> Instagram handle, niche, city, public/private status.</li>
@@ -32,10 +32,10 @@ export default function Privacy() {
               </ul>
               <p>We do not collect passwords, OTPs, bank details or payment credentials. Google is the only sign-in.</p>
 
-              <h3>Why we collect it</h3>
+              <h2 className="legal-h">Why we collect it</h2>
               <p>To prepare your free analytics report or page audit, to contact you about campaigns and reports, to share your rate card with brands for deals, and to run the site.</p>
 
-              <h3>Sharing</h3>
+              <h2 className="legal-h">Sharing</h2>
               <ul className="tick-list">
                 <li>Supabase for storage and authentication.</li>
                 <li>Google OAuth plus GA4/GTM only after cookie consent.</li>
@@ -44,16 +44,16 @@ export default function Privacy() {
                 <li>The chatbot is prewritten in the browser and stores nothing.</li>
               </ul>
 
-              <h3>Retention</h3>
+              <h2 className="legal-h">Retention</h2>
               <p>Account and form data are kept until you ask for deletion, or for 24 months after last activity, then deleted. Analytics follow Google's default retention.</p>
 
-              <h3>Your rights</h3>
+              <h2 className="legal-h">Your rights</h2>
               <p>You can ask to access, correct or delete your data by email. Grievance officer: Aditya Chaubey, Founder, adi.personal.works27@gmail.com, +91 7827813368. We acknowledge within 48 hours and resolve within 30 days.</p>
 
-              <h3>Cookies</h3>
+              <h2 className="legal-h">Cookies</h2>
               <p>We use cookies only for analytics, and only after you accept. Your choice is saved on your device. To change it, clear this site's cookies or browser storage and reload. Rejecting cookies keeps the full site working with no analytics.</p>
 
-              <h3>Age</h3>
+              <h2 className="legal-h">Age</h2>
               <p>This service is for people aged 18 and above.</p>
             </div>
           </div>
