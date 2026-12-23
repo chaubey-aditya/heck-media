@@ -1,4 +1,4 @@
-# Heck Media — MERN conversion
+# Heck Media — Ai Powered influencer Management Agency
 
 Heck Media website rebuilt as a React + Vite front end with an Express API, deployed to Vercel. Content, design, pricing, links, chatbot answers, and SEO metadata match the live site. Supabase login and profile tables stay the same.
 
