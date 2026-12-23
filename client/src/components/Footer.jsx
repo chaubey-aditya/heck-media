@@ -8,7 +8,7 @@ export default function Footer() {
           <img src="/assets/logo-144.webp" alt="Heck Media logo" width="32" height="32" loading="lazy" decoding="async" />
           <div>
             <p className="footer-name">Heck Media</p>
-            <p className="footer-tagline">AI Creative Creator Management Agency</p>
+            <p className="footer-tagline">AI-Powered Creative Influencer Management Agency</p>
             <p className="footer-tag">Regional creators. Transparent deals.</p>
           </div>
         </div>

@@ -217,8 +217,8 @@ function HeroVisual() {
       <canvas className="dust" id="dust" aria-hidden="true" ref={canvasRef}></canvas>
       <div className="container hero-grid">
         <div className="hero-copy reveal" ref={copyRef}>
-          <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Creator Management · India</p>
-          <p className="hero-tagline">AI Creative Creator Management Agency</p>
+          <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Influencer Management · India</p>
+          <p className="hero-tagline">AI-Powered Creative Influencer Management Agency</p>
           <h1 id="hero-title">Nano &amp; Micro Creator Marketing Agency in India</h1>
           <p className="hero-slogan">Regional creators.<br /><em>Transparent deals.</em></p>
           <p className="lead">Managed nano and micro creator packages with transparent fees, written terms and creators paid within 7 days.</p>
@@ -746,7 +746,7 @@ export default function Landing() {
         {/* FINAL CTA */}
         <section className="final reveal" aria-labelledby="final-title">
           <div className="container narrow center">
-            <p className="eyebrow light"><span className="dot gold-dot" aria-hidden="true"></span>Creator Management · India</p>
+            <p className="eyebrow light"><span className="dot gold-dot" aria-hidden="true"></span>Influencer Management · India</p>
             <h2 id="final-title">Ready to work with clear terms?</h2>
             <p className="lead light">Creators send JOIN. Brands send BRAND. We reply on Instagram.</p>
             <div className="cta-row center-row">
