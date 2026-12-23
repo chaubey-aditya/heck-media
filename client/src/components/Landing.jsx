@@ -702,7 +702,7 @@ export default function Landing() {
                 <li><strong>For brands:</strong> vetted regional creators, one contract and one invoice, brief and approval support, ASCI disclosure checks, honest outcome reports, and a 25% management fee shown separately from creator spend.</li>
                 <li><strong>Package types:</strong> Starter creator bundle, Growth bundle and Launch bundle. Each is described by what it includes. Price is decided with you after we understand your goal — no rush.</li>
                 <li><strong>Free ways to start:</strong> a 1:1 free consultancy for brands and a one-time free analytics report for creators.</li>
-                <li><strong>How to start:</strong> send <strong>JOIN</strong> (creators) or <strong>BRAND</strong> (brands) in an Instagram DM to <a className="link-gold" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">@heck_media on Instagram (opens in a new tab)</a>, or visit <a className="link-gold" href="https://heck-media.vercel.app/">heck-media.vercel.app</a>.</li>
+                <li><strong>How to start:</strong> send <strong>JOIN</strong> (creators) or <strong>BRAND</strong> (brands) in an Instagram DM to <a className="link-gold" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">@heck_media on Instagram (opens in a new tab)</a>, or visit <a className="link-gold" href="https://heckmedia.in/">heckmedia.in</a>.</li>
               </ul>
               <p className="micro-note">Ask about services, package types, percentages, free consultancy, the free analytics report or how to join. No internal or private details are shared.</p>
             </div>
