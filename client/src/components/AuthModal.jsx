@@ -58,7 +58,7 @@ export function RoleChoices({ role, onChange, prefix }) {
     <div className="role-choices" id={prefix ? prefix + 'role-choices' : 'role-choices'} role="group" aria-label="Choose your account type">
       <button className="role-btn" type="button" data-role="influencer" aria-pressed={role === 'influencer' ? 'true' : 'false'} onClick={() => onChange(setRole('influencer'))}>
         <span className="role-name">Influencer</span>
-        <span className="role-desc">For creators. Brand deals and clear terms.</span>
+        <span className="role-desc">For influencers. Brand deals and clear terms.</span>
       </button>
       <button className="role-btn" type="button" data-role="business" aria-pressed={role === 'business' ? 'true' : 'false'} onClick={() => onChange(setRole('business'))}>
         <span className="role-name">Business</span>
@@ -181,7 +181,9 @@ export default function AuthModal({ open, mode, onClose, initialMessage, initial
 
         <SetupNote />
 
-        <RoleChoices role={role} onChange={setRoleState} />
+        {mode === 'signup' && <RoleChoices role={role} onChange={setRoleState} />}
+
+        <p className="micro-note auth-micro">By continuing you agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
 
         <button className="btn auth-google" id="auth-google" type="button" onClick={startGoogle} disabled={busy}>
           <GoogleIcon />

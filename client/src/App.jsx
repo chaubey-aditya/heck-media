@@ -3,24 +3,40 @@ import Landing from './components/Landing.jsx';
 import Account from './components/Account.jsx';
 import Pricing from './components/Pricing.jsx';
 import Services from './components/Services.jsx';
+import Privacy from './components/Privacy.jsx';
+import Terms from './components/Terms.jsx';
+import Refunds from './components/Refunds.jsx';
+import About from './components/About.jsx';
+import Contact from './components/Contact.jsx';
+import CookieBanner from './components/CookieBanner.jsx';
 
 function currentPath() {
   return window.location.pathname.replace(/\/+$/, '') || '/';
 }
 
-/* Both /account and the old /account.html are the account page. */
 function isAccountPath(path) {
   return path === '/account' || path === '/account.html';
 }
-
-/* Both /pricing and /pricing.html are the pricing page. */
 function isPricingPath(path) {
   return path === '/pricing' || path === '/pricing.html';
 }
-
-/* Both /services and /services.html are the services page. */
 function isServicesPath(path) {
   return path === '/services' || path === '/services.html';
+}
+function isPrivacyPath(path) {
+  return path === '/privacy' || path === '/privacy.html';
+}
+function isTermsPath(path) {
+  return path === '/terms' || path === '/terms.html';
+}
+function isRefundsPath(path) {
+  return path === '/refunds' || path === '/refunds.html';
+}
+function isAboutPath(path) {
+  return path === '/about' || path === '/about.html';
+}
+function isContactPath(path) {
+  return path === '/contact' || path === '/contact.html';
 }
 
 export default function App() {
@@ -46,8 +62,20 @@ export default function App() {
     }
   }, [path]);
 
-  if (isAccountPath(path)) return <Account />;
-  if (isPricingPath(path)) return <Pricing />;
-  if (isServicesPath(path)) return <Services />;
-  return <Landing />;
+  let page = <Landing />;
+  if (isAccountPath(path)) page = <Account />;
+  else if (isPricingPath(path)) page = <Pricing />;
+  else if (isServicesPath(path)) page = <Services />;
+  else if (isPrivacyPath(path)) page = <Privacy />;
+  else if (isTermsPath(path)) page = <Terms />;
+  else if (isRefundsPath(path)) page = <Refunds />;
+  else if (isAboutPath(path)) page = <About />;
+  else if (isContactPath(path)) page = <Contact />;
+
+  return (
+    <>
+      {page}
+      <CookieBanner />
+    </>
+  );
 }

@@ -1,27 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import Header from './Header.jsx';
+import Footer from './Footer.jsx';
 import ChatBot from './ChatBot.jsx';
 import { useReveal } from '../lib/useReveal.js';
 import { configured, getClient, TABLES } from '../lib/supabase.js';
-
-function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="container footer-inner">
-        <div className="footer-brand">
-          <img src="/assets/logo.jpg" alt="" width="32" height="32" loading="lazy" decoding="async" />
-          <div>
-            <p className="footer-name">Heck Media</p>
-            <p className="footer-tagline">AI-Powered Creative Marketing Agency</p>
-            <p className="footer-tag">Regional creators. Transparent deals.</p>
-          </div>
-        </div>
-        <a className="footer-link" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">Instagram · @heck_media</a>
-        <p className="footer-copy">© 2026 Heck Media</p>
-      </div>
-    </footer>
-  );
-}
 
 const MONITOR_PLANS = [
   {
@@ -212,9 +194,10 @@ export default function Pricing() {
             <div className="section-head center">
               <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Analytics plans</p>
               <h1 id="pricing-page-title">Analytics plans</h1>
-              <p className="lead">Start with your one free report. Upgrade to full suggestions or 24/7 monitoring when you are ready. Payments are on UPI after DM confirmation.</p>
+              <p className="lead">Start with your one free report. Upgrade to full suggestions or regular monitoring when you are ready. Payments are on UPI after DM confirmation.</p>
             </div>
 
+            <p className="pricing-note">Prices shown are final payable amounts; taxes, if applicable, will be shown before payment confirmation. <a href="/refunds">Refund policy</a>.</p>
             <div className="price-grid pricing-plans pricing-top-row">
               <article className="price-card pricing-card reveal">
                 <p className="price-tag">Free Analytics Report</p>
@@ -262,7 +245,7 @@ export default function Pricing() {
             <div className="section-head center">
               <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Handle Monitoring Plans</p>
               <h2 id="monitoring-title">Handle Monitoring Plans</h2>
-              <p className="lead">24/7 monitoring of your Instagram handle. Pick a billing cycle. Enroll by DM.</p>
+              <p className="lead">Regular monitoring of your Instagram handle. Pick a billing cycle. Enroll by DM.</p>
             </div>
 
             <div className="monitor-grid">

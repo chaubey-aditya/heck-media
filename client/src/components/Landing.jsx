@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Header from './Header.jsx';
+import Footer from './Footer.jsx';
 import AuthModal from './AuthModal.jsx';
 import ChatBot from './ChatBot.jsx';
 import { useReveal } from '../lib/useReveal.js';
@@ -218,14 +219,14 @@ function HeroVisual() {
       <div className="container hero-grid">
         <div className="hero-copy reveal" ref={copyRef}>
           <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Influencer Management · India</p>
-          <p className="hero-tagline">AI-Powered Creative Marketing Agency</p>
-          <h1 id="hero-title">Regional creators.<br /><em>Transparent deals.</em></h1>
-          <p className="lead">Managed micro-creator packages with transparent fees, written terms and creators paid within 7 days.</p>
+          <p className="hero-tagline">AI Creative Influencer Management Agency</p>
+          <h1 id="hero-title">Regional influencers.<br /><em>Transparent deals.</em></h1>
+          <p className="lead">Managed nano and micro influencer packages with transparent fees, written terms and influencers paid within 7 days.</p>
           <div className="cta-row">
-            <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a creator (opens in a new tab)">DM JOIN on Instagram</a>
+            <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a influencer (opens in a new tab)">DM JOIN on Instagram</a>
             <a className="btn btn-outline" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM for a brand campaign (opens in a new tab)">DM BRAND on Instagram</a>
           </div>
-          <p className="micro-note">No upfront fee for creators. No invented numbers. Just clear terms.</p>
+          <p className="micro-note">No upfront fee for influencers. No invented numbers. Just clear terms.</p>
           <p className="micro-note">Tap JOIN or BRAND — it opens our Instagram DM.</p>
         </div>
 
@@ -233,7 +234,7 @@ function HeroVisual() {
           <div className="scene" id="scene" ref={sceneRef}>
             <div className="layer layer-back card" data-depth="14">
               <div className="card-top"><span className="chip">Brand package</span></div>
-              <p className="card-title">5 creators</p>
+              <p className="card-title">5 influencers</p>
               <ul className="mini-list">
                 <li>Beauty</li><li>Fashion</li><li>Lifestyle</li><li>Food</li>
               </ul>
@@ -242,7 +243,7 @@ function HeroVisual() {
 
             <div className="layer layer-main card" data-depth="26">
               <img className="layer-logo" src="/assets/logo.jpg" alt="" width="72" height="72" decoding="async" />
-              <p className="card-kicker">Creator card</p>
+              <p className="card-kicker">Influencer card</p>
               <p className="card-title">Onboarded</p>
               <ul className="mini-list">
                 <li>Written terms</li>
@@ -254,7 +255,7 @@ function HeroVisual() {
 
             <div className="layer layer-top card" data-depth="38">
               <div className="card-top"><span className="chip gold-chip">Payment</span></div>
-              <p className="card-title"><span className="gold">₹</span> Paid in 7 days</p>
+              <p className="card-title"><span className="gold">₹</span> Paid within 7 days after content approval and brand payment received</p>
               <p className="card-foot">After campaign sign-off</p>
             </div>
           </div>
@@ -271,46 +272,46 @@ const SWIPE_CARDS = [
     title: 'Free 1:1 consultancy',
     tag: 'For brands',
     heading: 'Book a 1:1 free consultancy',
-    text: 'Talk to us one to one about your brand goal. We will suggest the right creator mix, package type and next step. No pressure and no rush.',
-    ticks: ['Free 1:1 meeting for brands', 'Clear advice on creators and package type', 'Decide only when it feels right'],
+    text: 'Talk to us one to one about your brand goal. We will suggest the right influencer mix, package type and next step. No pressure and no rush.',
+    ticks: ['Free 1:1 meeting for brands', 'Clear advice on influencers and package type', 'Decide only when it feels right'],
     cta: { href: 'https://ig.me/m/heck_media?text=BRAND', label: 'Book free consultancy', aria: 'Book a free 1:1 consultancy by opening a Heck Media Instagram DM for brands (opens in a new tab)' }
   },
   {
     key: 'analytics',
     className: 'swipe-card swipe-card-gold',
     title: 'Free analytics report',
-    tag: 'For creators',
+    tag: 'For influencers',
     heading: 'Get a one-time free analytics report',
-    text: 'Send JOIN and we will look at your creator profile. You get a one-time free analytics report with clear, honest next steps for your content and rates.',
-    ticks: ['One-time free report for creators', 'Simple notes on views, content and rates', 'No upfront fee and no obligation'],
-    cta: { href: 'https://ig.me/m/heck_media?text=JOIN', label: 'Get free analytics report', aria: 'Request a free analytics report by opening a Heck Media Instagram DM for creators (opens in a new tab)' }
+    text: 'Send JOIN and we will look at your influencer profile. You get a one-time free analytics report with clear, honest next steps for your content and rates.',
+    ticks: ['One-time free report for influencers', 'Simple notes on views, content and rates', 'No upfront fee and no obligation'],
+    cta: { href: 'https://ig.me/m/heck_media?text=JOIN', label: 'Get free analytics report', aria: 'Request a free analytics report by opening a Heck Media Instagram DM for influencers (opens in a new tab)' }
   },
   {
     key: 'earn',
     className: 'swipe-card swipe-card-earn',
-    title: 'What creators can earn',
-    tag: 'For creators',
-    heading: 'What creators can earn — Up to Rs30,000 a month*',
+    title: 'What influencers can earn',
+    tag: 'For influencers',
+    heading: 'Earn from brand deals — illustrative maths*',
     chips: ['Paid for every collab', 'Payouts to UPI or bank'],
     text: 'Join free. You keep 80% of every deal Heck Media brings you, and you pay 20% commission only on those deals. No upfront fee.',
-    footnote: '*Earnings depend on creator performance, profile, niche, views and brand deals. Not guaranteed.',
-    cta: { href: 'https://ig.me/m/heck_media?text=JOIN', label: 'DM JOIN on Instagram', aria: 'Join Heck Media as a creator by opening an Instagram DM (opens in a new tab)' }
+    footnote: '*Illustrative example only, not a client result or a promise. Earnings depend on influencer performance, profile, niche, views and brand deals. Not guaranteed.',
+    cta: { href: 'https://ig.me/m/heck_media?text=JOIN', label: 'DM JOIN on Instagram', aria: 'Join Heck Media as a influencer by opening an Instagram DM (opens in a new tab)' }
   },
   {
     key: 'managed',
     className: 'swipe-card swipe-card-managed',
     title: 'We manage your collabs',
-    tag: 'For creators',
+    tag: 'For influencers',
     heading: 'We manage your collabs — and get you paid',
     text: 'Heck Media manages your brand collabs end to end, so you can focus on making content.',
     ticks: [
       'Negotiation handled for you',
       'Written terms before you shoot',
-      'Payment within 7 days after approval',
+      'Payment within 7 days after content approval and brand payment received',
       'Zero upfront fee and non-exclusive',
       '20% commission only on deals we bring'
     ],
-    cta: { href: 'https://ig.me/m/heck_media?text=JOIN', label: 'DM JOIN on Instagram', aria: 'Join Heck Media as a creator by opening an Instagram DM (opens in a new tab)' }
+    cta: { href: 'https://ig.me/m/heck_media?text=JOIN', label: 'DM JOIN on Instagram', aria: 'Join Heck Media as a influencer by opening an Instagram DM (opens in a new tab)' }
   }
 ];
 
@@ -372,7 +373,7 @@ function SwipeDeck() {
               <p className="price-tag">{card.tag}</p>
               <h3>{card.heading}</h3>
               {card.chips && (
-                <ul className="swipe-chips" aria-label="Creator payment facts">
+                <ul className="swipe-chips" aria-label="Influencer payment facts">
                   {card.chips.map((c) => <li key={c}>{c}</li>)}
                 </ul>
               )}
@@ -417,41 +418,22 @@ function SwipeDeck() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="container footer-inner">
-        <div className="footer-brand">
-          <img src="/assets/logo.jpg" alt="" width="32" height="32" loading="lazy" decoding="async" />
-          <div>
-            <p className="footer-name">Heck Media</p>
-            <p className="footer-tagline">AI-Powered Creative Marketing Agency</p>
-            <p className="footer-tag">Regional creators. Transparent deals.</p>
-          </div>
-        </div>
-        <a className="footer-link" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">Instagram · @heck_media</a>
-        <p className="footer-copy">© 2026 Heck Media</p>
-      </div>
-    </footer>
-  );
-}
-
 const FAQS = [
   {
-    q: 'What does it cost creators?',
+    q: 'What does it cost influencers?',
     a: 'Nothing upfront. Heck Media takes a 20% commission only on deals we bring you, so you keep 80%. There is no joining fee.'
   },
   {
     q: 'Is it exclusive?',
-    a: 'No. Creators stay non-exclusive and can work with other brands. Exclusivity is only ever extra, paid for by a brand and time-bound in writing.'
+    a: 'No. Influencers stay non-exclusive and can work with other brands. Exclusivity is only ever extra, paid for by a brand and time-bound in writing.'
   },
   {
-    q: 'How fast do creators get paid?',
+    q: 'How fast do influencers get paid?',
     a: 'Within 7 days after the campaign is approved and the brand pays on the agreed terms. Payment timing is stated in the written terms before shooting.'
   },
   {
     q: 'What is the minimum brand budget?',
-    a: 'There is no fixed package price list. Tell us your goal and we suggest the right package and price. Decide only when it feels right. Creator spend is separate, with a 25% management fee shown separately. Usage rights or exclusivity are extra and time-bound.'
+    a: 'There is no fixed package price list. Tell us your goal and we suggest the right package and price. Decide only when it feels right. Influencer spend is separate, with a 25% management fee shown separately. Usage rights or exclusivity are extra and time-bound.'
   },
   {
     q: 'Are the example numbers real?',
@@ -459,11 +441,11 @@ const FAQS = [
   },
   {
     q: 'Do you guarantee views or sales?',
-    a: 'No. No one can honestly guarantee views or sales. We guarantee the process: vetted creators, written terms, disclosure checks and an honest outcome report.'
+    a: 'No. No one can honestly guarantee views or sales. We commit to a clear process: reviewed influencers, written terms, disclosure checks and an honest outcome report.'
   },
   {
     q: 'Do you offer free consultancy or a free analytics report?',
-    a: 'Yes. Brands can book a 1:1 free consultancy by sending BRAND on Instagram. Creators can get a one-time free analytics report by sending JOIN on Instagram. No rush. Reach out when you are ready.'
+    a: 'Yes. Brands can book a 1:1 free consultancy by sending BRAND on Instagram. Influencers can get a one-time free analytics report by sending JOIN on Instagram. No rush. Reach out when you are ready.'
   }
 ];
 
@@ -517,7 +499,7 @@ export default function Landing() {
             <ul className="trust-list">
               <li>Transparent fees</li>
               <li>Written terms</li>
-              <li>Paid in 7 days</li>
+              <li>Paid within 7 days after content approval and brand payment received</li>
               <li>Disclosure-checked</li>
             </ul>
           </div>
@@ -536,13 +518,13 @@ export default function Landing() {
         </section>
 
         {/* CREATORS */}
-        <section className="section reveal" id="creators" aria-labelledby="creators-title">
+        <section className="section reveal" id="influencers" aria-labelledby="influencers-title">
           <div className="container split">
             <div className="section-head">
-              <p className="eyebrow">For Creators</p>
-              <h2 id="creators-title">You keep more. We bring the deals.</h2>
-              <p className="lead">For regional nano and micro creators who want brand work without confusing contracts or late payments.</p>
-              <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a creator (opens in a new tab)">DM JOIN on Instagram</a>
+              <p className="eyebrow">For Influencers</p>
+              <h2 id="influencers-title">You keep more. We bring the deals.</h2>
+              <p className="lead">For regional nano and micro influencers who want brand work without confusing contracts or late payments.</p>
+              <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a influencer (opens in a new tab)">DM JOIN on Instagram</a>
             </div>
             <ul className="feature-grid">
               <li className="feature"><h3>Zero upfront fee</h3><p>You pay nothing to join or to be matched.</p></li>
@@ -550,7 +532,7 @@ export default function Landing() {
               <li className="feature"><h3>Non-exclusive</h3><p>You stay free to work with other brands and platforms.</p></li>
               <li className="feature"><h3>Rate guidance</h3><p>Rate advice based on your median views, not follower hype.</p></li>
               <li className="feature"><h3>Written terms first</h3><p>You see scope, deliverables and pay before you shoot.</p></li>
-              <li className="feature"><h3>Paid in 7 days</h3><p>Payment within 7 days after the campaign is approved.</p></li>
+              <li className="feature"><h3>Paid within 7 days after content approval and brand payment received</h3><p>Payment within 7 days after content approval and brand payment received.</p></li>
               <li className="feature"><h3>Media kit help</h3><p>We help you build a simple media kit and rate card.</p></li>
             </ul>
           </div>
@@ -562,16 +544,16 @@ export default function Landing() {
             <div className="section-head">
               <p className="eyebrow">For Brands</p>
               <h2 id="brands-title">Regional reach, handled end to end.</h2>
-              <p className="lead">One contract and one invoice for a package of vetted regional creators.</p>
+              <p className="lead">One contract and one invoice for a package of reviewed regional influencers.</p>
               <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM for a brand campaign (opens in a new tab)">DM BRAND on Instagram</a>
             </div>
             <ul className="feature-grid two">
-              <li className="feature"><h3>One contract, one invoice</h3><p>We handle creator coordination so your team talks to one partner.</p></li>
-              <li className="feature"><h3>Vetted creators</h3><p>Regional nano and micro creators reviewed before we pitch them.</p></li>
-              <li className="feature"><h3>Brief to approval</h3><p>We manage briefs, drafts and approval steps with each creator.</p></li>
+              <li className="feature"><h3>One contract, one invoice</h3><p>We handle influencer coordination so your team talks to one partner.</p></li>
+              <li className="feature"><h3>Reviewed influencers</h3><p>Regional nano and micro influencers reviewed before we pitch them.</p></li>
+              <li className="feature"><h3>Brief to approval</h3><p>We manage briefs, drafts and approval steps with each influencer.</p></li>
               <li className="feature"><h3>ASCI disclosure checks</h3><p>We check that ads carry clear, correct disclosure before they go live.</p></li>
               <li className="feature"><h3>Outcome report</h3><p>You get a report of what ran and what happened, stated honestly.</p></li>
-              <li className="feature"><h3>Fees shown separately</h3><p>Creator spend and management fee are split on the invoice.</p></li>
+              <li className="feature"><h3>Fees shown separately</h3><p>Influencer spend and management fee are split on the invoice.</p></li>
               <li className="feature"><h3>Start small</h3><p>Begin with one package, then add more if it fits your goals.</p></li>
             </ul>
           </div>
@@ -588,17 +570,17 @@ export default function Landing() {
               <li className="step reveal">
                 <span className="step-no">01</span>
                 <h3>Match</h3>
-                <p><strong>Creators:</strong> DM JOIN and share your niche and rates. <strong>Brands:</strong> DM BRAND and share your brief, budget and goal. We match creators to the brief.</p>
+                <p><strong>Influencers:</strong> DM JOIN and share your niche and rates. <strong>Brands:</strong> DM BRAND and share your brief, budget and goal. We match influencers to the brief.</p>
               </li>
               <li className="step reveal">
                 <span className="step-no">02</span>
                 <h3>Create</h3>
-                <p>We share written terms with scope and pay. Creators make the content. We check drafts, approval and ASCI disclosure.</p>
+                <p>We share written terms with scope and pay. Influencers make the content. We check drafts, approval and ASCI disclosure.</p>
               </li>
               <li className="step reveal">
                 <span className="step-no">03</span>
                 <h3>Report &amp; pay</h3>
-                <p>Content goes live. Brands get an honest outcome report. Creators are paid within 7 days after approval.</p>
+                <p>Content goes live. Brands get an honest outcome report. Influencers are paid within 7 days after content approval and brand payment received.</p>
               </li>
             </ol>
           </div>
@@ -617,9 +599,9 @@ export default function Landing() {
               <article className="proof-card">
                 <p className="example-tag">Illustrative example — not a client result</p>
                 <h3>Cafe package maths</h3>
-                <p className="proof-sub">5 creators. Example fees:</p>
+                <p className="proof-sub">5 influencers. Example fees:</p>
                 <dl className="maths">
-                  <div><dt>Creator fees</dt><dd>₹20,000</dd></div>
+                  <div><dt>Influencer fees</dt><dd>₹20,000</dd></div>
                   <div><dt>Management fee (25%)</dt><dd>₹5,000</dd></div>
                   <div className="total"><dt>Total</dt><dd>₹25,000</dd></div>
                 </dl>
@@ -628,24 +610,24 @@ export default function Landing() {
 
               <article className="proof-card">
                 <p className="example-tag">Illustrative example — not a client result</p>
-                <h3>Creator reel deal</h3>
+                <h3>Influencer reel deal</h3>
                 <p className="proof-sub">One reel deal at ₹4,000:</p>
                 <dl className="maths">
-                  <div><dt>Creator keeps (80%)</dt><dd>₹3,200</dd></div>
+                  <div><dt>Influencer keeps (80%)</dt><dd>₹3,200</dd></div>
                   <div><dt>Heck Media (20%)</dt><dd>₹800</dd></div>
                   <div className="total"><dt>Deal value</dt><dd>₹4,000</dd></div>
                 </dl>
-                <p className="proof-sub">Paid within 7 days after approval.</p>
+                <p className="proof-sub">Paid within 7 days after content approval and brand payment received.</p>
               </article>
 
               <article className="proof-card">
                 <p className="example-tag">Illustrative example — not a client result</p>
                 <h3>Example package structure</h3>
                 <ul className="tick-list">
-                  <li><strong>Salon:</strong> 5 creators, one reel or post each, location tag, report after the campaign.</li>
-                  <li><strong>Real estate:</strong> 5 creators, walkthrough reel per property, approval before posting, report after the campaign.</li>
+                  <li><strong>Salon:</strong> 5 influencers, one reel or post each, location tag, report after the campaign.</li>
+                  <li><strong>Real estate:</strong> 5 influencers, walkthrough reel per property, approval before posting, report after the campaign.</li>
                 </ul>
-                <p className="proof-sub">In both: creator spend and 25% management fee are shown separately.</p>
+                <p className="proof-sub">In both: influencer spend and 25% management fee are shown separately.</p>
               </article>
             </div>
 
@@ -662,7 +644,7 @@ export default function Landing() {
 
             <div className="pilot">
               <p className="example-badge">Pilot stage</p>
-              <h3>We're onboarding our first pilot creators and brands.</h3>
+              <h3>We're onboarding our first pilot influencers and brands.</h3>
               <p>Real case studies will be published here with permission after our first campaigns.</p>
               <div className="cta-row center-row">
                 <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer">DM JOIN on Instagram</a>
@@ -677,7 +659,7 @@ export default function Landing() {
           <div className="container">
             <div className="section-head center">
               <p className="eyebrow">Niches</p>
-              <h2 id="niches-title">Where our creators create.</h2>
+              <h2 id="niches-title">Where our influencers create.</h2>
             </div>
             <ul className="niche-grid">
               <li className="niche reveal"><span className="niche-mark" aria-hidden="true">01</span><h3>Beauty &amp; grooming</h3><p>Skincare, makeup, hair and personal care.</p></li>
@@ -696,13 +678,13 @@ export default function Landing() {
               <h2 id="about-title">What Heck Media is</h2>
             </div>
             <div className="about-card">
-              <p><strong>Heck Media</strong> is an AI-Powered Creative Marketing Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle and food, and connects them with brands and local businesses.</p>
+              <p><strong>Heck Media</strong> is an AI Creative Influencer Management Agency in India. It manages regional nano and micro influencers in beauty, fashion, lifestyle and food, and connects them with brands and local businesses.</p>
               <ul className="tick-list">
-                <li><strong>For creators:</strong> free to join, 20% commission only on deals Heck Media brings, 80% kept, non-exclusive, written terms first, paid within 7 days after approval.</li>
-                <li><strong>For brands:</strong> vetted regional creators, one contract and one invoice, brief and approval support, ASCI disclosure checks, honest outcome reports, and a 25% management fee shown separately from creator spend.</li>
-                <li><strong>Package types:</strong> Starter creator bundle, Growth bundle and Launch bundle. Each is described by what it includes. Price is decided with you after we understand your goal — no rush.</li>
-                <li><strong>Free ways to start:</strong> a 1:1 free consultancy for brands and a one-time free analytics report for creators.</li>
-                <li><strong>How to start:</strong> send <strong>JOIN</strong> (creators) or <strong>BRAND</strong> (brands) in an Instagram DM to <a className="link-gold" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">@heck_media on Instagram (opens in a new tab)</a>, or visit <a className="link-gold" href="https://heckmedia.in/">heckmedia.in</a>.</li>
+                <li><strong>For influencers:</strong> free to join, 20% commission only on deals Heck Media brings, 80% kept, non-exclusive, written terms first, paid within 7 days after approval.</li>
+                <li><strong>For brands:</strong> reviewed regional influencers, one contract and one invoice, brief and approval support, ASCI disclosure checks, honest outcome reports, and a 25% management fee shown separately from influencer spend.</li>
+                <li><strong>Package types:</strong> Starter influencer bundle, Growth bundle and Launch bundle. Each is described by what it includes. Price is decided with you after we understand your goal — no rush.</li>
+                <li><strong>Free ways to start:</strong> a 1:1 free consultancy for brands and a one-time free analytics report for influencers.</li>
+                <li><strong>How to start:</strong> send <strong>JOIN</strong> (influencers) or <strong>BRAND</strong> (brands) in an Instagram DM to <a className="link-gold" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">@heck_media on Instagram (opens in a new tab)</a>, or visit <a className="link-gold" href="https://heckmedia.in/">heckmedia.in</a>.</li>
               </ul>
               <p className="micro-note">Ask about services, package types, percentages, free consultancy, the free analytics report or how to join. No internal or private details are shared.</p>
             </div>
@@ -724,7 +706,7 @@ export default function Landing() {
               </a>
               <a className="hub-btn reveal" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer">
                 <span className="hub-label">DM JOIN on Instagram</span>
-                <span className="hub-sub">For creators. Send the word JOIN.</span>
+                <span className="hub-sub">For influencers. Send the word JOIN.</span>
                 <span className="hub-arrow" aria-hidden="true">→</span>
               </a>
               <a className="hub-btn reveal" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer">
@@ -764,7 +746,7 @@ export default function Landing() {
           <div className="container narrow center">
             <p className="eyebrow light"><span className="dot gold-dot" aria-hidden="true"></span>Influencer Management · India</p>
             <h2 id="final-title">Ready to work with clear terms?</h2>
-            <p className="lead light">Creators send JOIN. Brands send BRAND. We reply on Instagram.</p>
+            <p className="lead light">Influencers send JOIN. Brands send BRAND. We reply on Instagram.</p>
             <div className="cta-row center-row">
               <a className="btn btn-gold" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer">DM JOIN on Instagram</a>
               <a className="btn btn-light" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer">DM BRAND on Instagram</a>

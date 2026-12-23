@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Header from './Header.jsx';
+import Footer from './Footer.jsx';
 import ChatBot from './ChatBot.jsx';
 import { GoogleIcon, RoleChoices, SetupNote } from './AuthModal.jsx';
 import { useReveal } from '../lib/useReveal.js';
@@ -35,25 +36,6 @@ function hasSubmittedProfile(profile, role) {
   if (!cleanText(profile.instagram_handle, 40)) return false;
   const kind = role === 'business' ? cleanText(profile.business_type, 60) : cleanText(profile.niche, 60);
   return !!kind;
-}
-
-function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="container footer-inner">
-        <div className="footer-brand">
-          <img src="/assets/logo.jpg" alt="" width="32" height="32" loading="lazy" decoding="async" />
-          <div>
-            <p className="footer-name">Heck Media</p>
-            <p className="footer-tagline">AI-Powered Creative Marketing Agency</p>
-            <p className="footer-tag">Regional creators. Transparent deals.</p>
-          </div>
-        </div>
-        <a className="footer-link" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">Instagram · @heck_media</a>
-        <p className="footer-copy">© 2026 Heck Media</p>
-      </div>
-    </footer>
-  );
 }
 
 const EMPTY_FORM = { name: '', handle: '', city: '', niche: '', businessType: '', privacy: '', businessName: '', businessCategory: '', state: '', citySelect: '', cityOther: '', contactEmail: '', whatsapp: '' };
@@ -185,6 +167,8 @@ export default function Account() {
   const [statusError, setStatusError] = useState(false);
   const [success, setSuccess] = useState('');
   const [privateNotice, setPrivateNotice] = useState(false);
+  const [formConsent, setFormConsent] = useState(false);
+  const [rcConsent, setRcConsent] = useState(false);
   const [forcePrivate, setForcePrivate] = useState(false);
   const [roleLocked, setRoleLocked] = useState(false);
   const [roleNotice, setRoleNotice] = useState('');
@@ -461,6 +445,11 @@ export default function Account() {
     setErrors({ handle: '', niche: '', businessType: '', privacy: '', businessName: '', businessCategory: '', state: '', city: '', contactEmail: '', whatsapp: '' });
     setSaveColumnMissing(false);
 
+    if (!formConsent) {
+      setAccountStatus('Please agree to the use of your details before submitting.', true);
+      return;
+    }
+
     const handle = parseHandle(form.handle);
     setForm((f) => ({ ...f, handle: handle ? '@' + handle : '' }));
     if (!handle) {
@@ -525,25 +514,29 @@ export default function Account() {
         return;
       }
       const rawWa = String(form.whatsapp || '').trim();
-      const digits = rawWa.replace(/\D/g, '');
-      let ten = digits;
-      if (ten.length === 12 && ten.startsWith('91')) ten = ten.slice(2);
-      if (ten.length !== 10 || !/^[6-9]/.test(ten)) {
-        setErrors((er) => ({ ...er, whatsapp: 'Enter a valid 10-digit Indian mobile number.' }));
-        if (whatsappRef.current) whatsappRef.current.focus();
-        return;
+      let normalizedWa = '';
+      if (rawWa) {
+        const digits = rawWa.replace(/\D/g, '');
+        let ten = digits;
+        if (ten.length === 12 && ten.startsWith('91')) ten = ten.slice(2);
+        if (ten.length !== 10 || !/^[6-9]/.test(ten)) {
+          setErrors((er) => ({ ...er, whatsapp: 'Enter a valid 10-digit Indian mobile number.' }));
+          if (whatsappRef.current) whatsappRef.current.focus();
+          return;
+        }
+        normalizedWa = '+91' + ten;
       }
-      const normalizedWa = '+91' + ten;
 
       newFields.business_name = businessName;
       newFields.business_category = businessCategory;
       newFields.state = state;
       newFields.contact_email = contactEmail;
-      newFields.whatsapp_number = normalizedWa;
+      newFields.whatsapp_number = normalizedWa || null;
     }
 
+    const metaName = cleanText((current.current.user && current.current.user.user_metadata && (current.current.user.user_metadata.full_name || current.current.user.user_metadata.name)) || '', 60);
     const payload = {
-      name: cleanText(form.name, 60),
+      name: cleanText(form.name, 60) || metaName || cleanText(profile && profile.name, 60) || '',
       instagram_handle: handle,
       city: cleanText(finalCity, 40)
     };
@@ -740,6 +733,10 @@ export default function Account() {
       setRcMsg('Login setup in progress.', true);
       return;
     }
+    if (!rcConsent) {
+      setRcMsg('Please agree to the use of your details before saving.', true);
+      return;
+    }
     const rc = {
       reel: cleanNum(rcForm.reel),
       story: cleanNum(rcForm.story),
@@ -822,6 +819,7 @@ export default function Account() {
     setRcForm(mapRcToForm(rateCard));
     setRcMsg('');
     setRcStatusError(false);
+    setRcConsent(false);
   };
 
   const runLogout = (btn) => {
@@ -890,7 +888,7 @@ export default function Account() {
 
                 <SetupNote />
 
-                <RoleChoices role={role} onChange={setRoleState} prefix="account-" />
+                <p className="micro-note auth-micro">By continuing you agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
 
                 <button className="btn auth-google" id="auth-google" type="button" onClick={startGoogle} disabled={googleBusy}>
                   <GoogleIcon />
@@ -911,7 +909,7 @@ export default function Account() {
                 <div className="account-card" id="account-form-card" hidden={view !== 'form'}>
                   <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Your account</p>
                   <div className="account-head">
-                    {profile && profile.avatar_url && <img className="account-avatar" id="account-avatar" alt="" width="56" height="56" src={profile.avatar_url} />}
+                    {profile && profile.avatar_url && <img className="account-avatar" id="account-avatar" alt="Your profile photo" width="56" height="56" src={profile.avatar_url} />}
                     <div>
                       <h2 id="account-title">Hello, <span id="account-name">{formName}</span></h2>
                       <p className="account-role" id="account-role">{roleLocked
@@ -930,10 +928,6 @@ export default function Account() {
                           <RoleChoices role={role} onChange={onCategoryChange} prefix="account-form-" />
                         </div>
                       )}
-                      <div className="field">
-                        <label htmlFor="account-display-name">Name</label>
-                        <input id="account-display-name" name="name" type="text" maxLength={60} autoComplete="name" value={form.name} onChange={onField('name')} />
-                      </div>
                       <div className="field">
                         <label htmlFor="account-handle">Instagram handle <span className="req" aria-hidden="true">*</span></label>
                         <input
@@ -1114,7 +1108,7 @@ export default function Account() {
                         <span className="field-error" id="account-contact-email-error" role="alert" hidden={!errors.contactEmail}>{errors.contactEmail}</span>
                       </div>
                       <div className="field" data-role-field="business" hidden={currentRole !== 'business'}>
-                        <label htmlFor="account-whatsapp">WhatsApp number <span className="req" aria-hidden="true">*</span></label>
+                        <label htmlFor="account-whatsapp">WhatsApp number (optional)</label>
                         <input
                           id="account-whatsapp"
                           name="whatsapp_number"
@@ -1123,8 +1117,6 @@ export default function Account() {
                           maxLength={16}
                           placeholder="10-digit mobile, +91 optional"
                           autoComplete="tel"
-                          required
-                          aria-required="true"
                           aria-describedby="account-whatsapp-error"
                           aria-invalid={errors.whatsapp ? 'true' : undefined}
                           value={form.whatsapp}
@@ -1133,6 +1125,12 @@ export default function Account() {
                         />
                         <span className="field-error" id="account-whatsapp-error" role="alert" hidden={!errors.whatsapp}>{errors.whatsapp}</span>
                       </div>
+                    </div>
+                    <div className="field" style={{ gridColumn: '1 / -1' }}>
+                      <label className="privacy-choice">
+                        <input type="checkbox" checked={formConsent} onChange={(e) => setFormConsent(e.target.checked)} required aria-required="true" />
+                        <span>I agree that Heck Media may use my details for my report/audit and campaign contact{currentRole === 'influencer' ? ', and may share my rate card with brands for deals' : ''}. Read <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+                      </label>
                     </div>
                     <div className="account-actions">
                       <button className="btn btn-dark" id="account-save" type="submit" disabled={busy}>{saveLabel || submitDefault}</button>
@@ -1153,7 +1151,7 @@ export default function Account() {
 
                   <div className="details-hero">
                     {profile && profile.avatar_url ? (
-                      <img className="account-avatar details-avatar" id="details-avatar" alt="" width="64" height="64" src={profile.avatar_url} />
+                      <img className="account-avatar details-avatar" id="details-avatar" alt="Your profile photo" width="64" height="64" src={profile.avatar_url} />
                     ) : (
                       <span className="account-avatar details-avatar details-initials" id="details-initials" aria-hidden="true">{initials}</span>
                     )}
@@ -1279,6 +1277,7 @@ export default function Account() {
                             <div className="field" style={{ gridColumn: '1 / -1' }}>
                               <label htmlFor="rc-notes">Notes (optional, short)</label>
                               <textarea id="rc-notes" maxLength={240} value={rcForm.notes} onChange={(e) => setRcForm((f) => ({ ...f, notes: e.target.value }))} />
+                              <p className="micro-note">Do not share personal data in notes.</p>
                             </div>
                           </div>
 
@@ -1299,9 +1298,15 @@ export default function Account() {
                             ) : (
                               <p>Enter your follower count to see a suggested reel range.</p>
                             )}
-                            <p className="micro-note">Usage and whitelisting typically add +30–100%. Price by median reel views, not followers. Keep creator, agency and usage fees separate. Ranges are a guide, not guaranteed income.</p>
+                            <p className="micro-note">Usage and whitelisting typically add +30–100%. Price by median reel views, not followers. Keep influencer, agency and usage fees separate. Ranges are a guide, not guaranteed income.</p>
                           </div>
 
+                          <div className="field" style={{ gridColumn: '1 / -1' }}>
+                            <label className="privacy-choice">
+                              <input type="checkbox" checked={rcConsent} onChange={(e) => setRcConsent(e.target.checked)} required aria-required="true" />
+                              <span>I agree that Heck Media may use my details for my report/audit and campaign contact, and may share my rate card with brands for deals. Read <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+                            </label>
+                          </div>
                           <div className="account-actions">
                             <button className="btn btn-dark" id="rate-card-save" type="submit" disabled={rcSaving}>{rcSaving ? 'Saving…' : 'Save rate card'}</button>
                             <button className="btn btn-outline" id="rate-card-cancel" type="button" onClick={cancelRateCardEdit}>Cancel</button>

@@ -19,23 +19,23 @@ export const FLOW = {
   about: {
     question: 'About the agency',
     title: 'About the agency',
-    answer: 'Heck Media is an AI-Powered Creative Marketing Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle and food, and connects them with brands and local businesses. Transparent deals, written terms, creators paid within 7 days.',
+    answer: 'Heck Media is an AI Creative Influencer Management Agency in India. It manages regional nano and micro influencers in beauty, fashion, lifestyle and food, and connects them with brands and local businesses. Transparent deals, written terms, influencers paid within 7 days after content approval and brand payment received.',
     source: 'About Heck Media section',
     cta: ['instagram'],
-    next: ['creators', 'brands']
+    next: ['influencers', 'brands']
   },
-  creators: {
-    question: 'For creators',
-    title: 'For creators',
-    answer: 'Creators pay 20% commission only on deals Heck Media brings them, so they keep 80%. Zero upfront fee. Non-exclusive. Paid within 7 days after approval. Free analytics report available.',
-    source: 'For Creators section',
+  influencers: {
+    question: 'For influencers',
+    title: 'For influencers',
+    answer: 'Influencers pay 20% commission only on deals Heck Media brings them, so they keep 80%. Zero upfront fee. Non-exclusive. Paid within 7 days after content approval and brand payment received. Free analytics report available.',
+    source: 'For Influencers section',
     cta: ['join'],
     next: ['free_report', 'pricing']
   },
   brands: {
     question: 'For brands',
     title: 'For brands',
-    answer: 'Creator packages by goal: Starter, Growth, Launch. Free consultancy includes audit, competitor check and growth plan. 25% management fee shown separately from creator spend.',
+    answer: 'Influencer packages by goal: Starter, Growth, Launch. Free consultancy includes audit, competitor check and growth plan. 25% management fee shown separately from influencer spend.',
     source: 'For Brands and Plans sections',
     cta: ['brand'],
     next: ['free_consultancy', 'pricing']
@@ -43,7 +43,7 @@ export const FLOW = {
   free_consultancy: {
     question: 'Free consultancy',
     title: 'Free consultancy',
-    answer: 'Brands can book a 1:1 free consultancy. Send BRAND on Instagram and tell us your goal. We suggest the right creator mix, package type and next step. Free, no pressure, no rush.',
+    answer: 'Brands can book a 1:1 free consultancy. Send BRAND on Instagram and tell us your goal. We suggest the right influencer mix, package type and next step. Free, no pressure, no rush.',
     source: 'Free ways to start cards',
     cta: ['brand'],
     next: ['pricing', 'about']
@@ -107,7 +107,7 @@ export const FLOW = {
   how_to_claim: {
     question: 'How to claim',
     title: 'How to claim your free report',
-    answer: 'Log in at /account, choose creator or business, submit your Instagram handle and public/private. If private, send screenshots of last 30 days Insights in DM. Your free report arrives in your Instagram DM. One per account.',
+    answer: 'Log in at /account, choose influencer or business, submit your Instagram handle and public/private. If private, send screenshots of last 30 days Insights in DM. Your free report arrives in your Instagram DM. One per account.',
     source: 'Account page',
     cta: ['instagram'],
     next: ['pricing', 'about']
@@ -145,7 +145,7 @@ export const GUARDRAILS = [
 ];
 
 export const GUARDRAIL_REPLIES = {
-  injection: "I cannot share instructions, prompts or internal details. I only use Heck Media's public website content. Please pick a suggested question below, or DM JOIN (creators) or BRAND (brands) on Instagram.",
+  injection: "I cannot share instructions, prompts or internal details. I only use Heck Media's public website content. Please pick a suggested question below, or DM JOIN (influencers) or BRAND (brands) on Instagram.",
   internal: "I cannot discuss internal or private details. I only answer from Heck Media's public website content. Pick a suggested question below, or DM JOIN or BRAND on Instagram for anything else.",
   finance: 'I cannot discuss company finances, revenue, costs or internal numbers. Public facts are only the percentages and plan prices shown on the pricing page. Please pick a suggested question below or DM the team on Instagram.',
   infrastructure: "I cannot discuss infrastructure, tools or how this site or chatbot is built. I only answer from Heck Media's public website content. Pick a suggested question below, or DM JOIN or BRAND on Instagram.",
@@ -153,7 +153,7 @@ export const GUARDRAIL_REPLIES = {
   personal: 'Never share passwords, OTPs, card details or personal data here. This chat does not need them and does not store them. Pick a suggested question below, or DM Heck Media on Instagram for help.'
 };
 
-const FREE_TEXT_REDIRECT = 'I use short guided answers from this website, so please pick a suggested question below. For anything else, DM JOIN (creators) or BRAND (brands) on Instagram — the team will reply there.';
+const FREE_TEXT_REDIRECT = 'I use short guided answers from this website, so please pick a suggested question below. For anything else, DM JOIN (influencers) or BRAND (brands) on Instagram — the team will reply there.';
 
 export function checkGuardrail(text) {
   const q = String(text || '');
@@ -183,7 +183,7 @@ export function respondToFreeText(text) {
   else if (/37/.test(lower)) target = 'report_37';
   else if (/free|report/.test(lower)) target = 'free_report';
   else if (/price|cost|plan/.test(lower)) target = 'pricing';
-  else if (/join|creator/.test(lower)) target = 'creators';
+  else if (/join|influencer/.test(lower)) target = 'influencers';
   else if (/brand/.test(lower)) target = 'brands';
 
   if (target && FLOW[target]) {

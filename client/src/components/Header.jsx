@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export default function Header({ accountPage, pricingPage, servicesPage, signedIn, onOpenAuth }) {
+export default function Header({ accountPage, pricingPage, servicesPage, innerPage, signedIn, onOpenAuth }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [comingSoonOpen, setComingSoonOpen] = useState(false);
@@ -26,15 +26,15 @@ export default function Header({ accountPage, pricingPage, servicesPage, signedI
 
   const closeMenu = () => setMenuOpen(false);
 
-  const innerPage = accountPage || pricingPage || servicesPage;
-  const hash = (id) => (innerPage ? '/#' + id : '#' + id);
+  const inner = innerPage || accountPage || pricingPage || servicesPage;
+  const hash = (id) => (inner ? '/#' + id : '#' + id);
 
   return (
     <>
     <header className={'site-header' + (scrolled ? ' scrolled' : '')} id="site-header">
       <nav className="nav" aria-label="Main navigation">
         <a className="brand" href={hash('top')} aria-label="Heck Media home" onClick={closeMenu}>
-          <img src="/assets/logo.jpg" alt="Heck Media HM monogram" width="36" height="36" decoding="async" />
+          <img src="/assets/logo.jpg" alt="Heck Media logo" width="36" height="36" decoding="async" />
           <span className="brand-name">Heck Media</span>
         </a>
         <ul className={'nav-links' + (menuOpen ? ' open' : '')} id="nav-links" ref={linksRef}>
@@ -43,13 +43,23 @@ export default function Header({ accountPage, pricingPage, servicesPage, signedI
             <a href="/services" onClick={closeMenu}>Services</a>
             <ul className="nav-sub">
               <li><a href="/pricing" onClick={closeMenu}>Pricing</a></li>
-              <li><button className="btn btn-outline btn-sm" type="button" onClick={() => { closeMenu(); setComingSoonOpen(true); }}>Start campaign</button></li>
+              <li><a href="#" onClick={(e) => { e.preventDefault(); closeMenu(); setComingSoonOpen(true); }}>Start campaign</a></li>
             </ul>
           </li>
           <li><a href="/account" onClick={closeMenu}>{signedIn ? 'My Account' : 'Account / Login'}</a></li>
+          <li><a href="/about" onClick={closeMenu}>About</a></li>
+          <li><a href="/contact" onClick={closeMenu}>Contact</a></li>
+          <li>
+            <span className="nav-group-label">Legal</span>
+            <ul className="nav-sub">
+              <li><a href="/privacy" onClick={closeMenu}>Privacy</a></li>
+              <li><a href="/terms" onClick={closeMenu}>Terms</a></li>
+              <li><a href="/refunds" onClick={closeMenu}>Refunds</a></li>
+            </ul>
+          </li>
         </ul>
         <div className="nav-actions">
-          {innerPage ? (
+          {inner ? (
             <>
               <a className="btn btn-outline btn-sm nav-auth-btn" href="/">Home</a>
             </>
