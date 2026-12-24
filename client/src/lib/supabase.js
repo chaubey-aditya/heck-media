@@ -39,7 +39,7 @@ export const ACCOUNT_URL = (isAllowedOrigin(window.location.origin) ? window.loc
 
 export const ROLE_KEY = 'heck-account-role';
 export const TABLES = { influencer: 'profiles_influencers', business: 'profiles_businesses' };
-export const SETUP_TEXT = 'Login setup in progress — connect via Instagram DM meanwhile.';
+export const SETUP_TEXT = 'Login is temporarily unavailable. Please DM @heck_media on Instagram meanwhile.';
 
 let clientPromise = null;
 export function getClient() {

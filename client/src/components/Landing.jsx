@@ -455,6 +455,17 @@ export default function Landing() {
   const [modal, setModal] = useState({ open: false, mode: 'login', message: '', error: false });
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('auth') === 'signup') {
+      setModal({ open: true, mode: 'signup', message: '', error: false });
+      params.delete('auth');
+      const newSearch = params.toString();
+      const newUrl = window.location.pathname + (newSearch ? '?' + newSearch : '') + window.location.hash;
+      window.history.replaceState({}, '', newUrl);
+    }
+  }, []);
+
+  useEffect(() => {
     let active = true;
     let subscription = null;
     import('../lib/supabase.js').then(({ configured, getClient, urlAuthError }) => {
@@ -472,7 +483,7 @@ export default function Landing() {
         const session = res && res.data ? res.data.session : null;
         if (session && session.user) setSignedIn(true);
         else if (errText) {
-          setModal({ open: true, mode: 'login', message: 'Google login did not finish: ' + errText, error: true });
+          setModal({ open: true, mode: 'login', message: 'Google login did not finish. Please try again.', error: true });
         }
       }).catch(() => { /* login optional on landing */ });
     }).catch(() => { /* login optional */ });
@@ -486,6 +497,7 @@ export default function Landing() {
 
   const openAuth = (mode) => setModal({ open: true, mode: mode || 'login', message: '', error: false });
   const closeAuth = () => setModal((m) => ({ ...m, open: false }));
+  const switchAuthMode = (mode) => setModal((m) => ({ ...m, mode: mode || 'login', message: '', error: false }));
 
   return (
     <>
@@ -764,6 +776,7 @@ export default function Landing() {
           open={modal.open}
           mode={modal.mode}
           onClose={closeAuth}
+          onSwitchMode={switchAuthMode}
           initialMessage={modal.message}
           initialError={modal.error}
         />

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import ChatBot from './ChatBot.jsx';
-import { GoogleIcon, RoleChoices, SetupNote } from './AuthModal.jsx';
+import { GoogleIcon, RoleChoices, SetupNote, emailRe } from './AuthModal.jsx';
 import { useReveal } from '../lib/useReveal.js';
 import { ALL_REGIONS, BUSINESS_CATEGORIES, citiesForState } from '../lib/locations.js';
 import {
@@ -39,7 +39,11 @@ function hasSubmittedProfile(profile, role) {
 }
 
 const EMPTY_FORM = { name: '', handle: '', city: '', niche: '', businessType: '', privacy: '', businessName: '', businessCategory: '', state: '', citySelect: '', cityOther: '', contactEmail: '', whatsapp: '' };
-const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function passwordOk(p) {
+  const s = String(p || '');
+  return s.length >= 8 && /[A-Za-z]/.test(s) && /\d/.test(s);
+}
 
 const RC_EMPTY = { reel: '', story: '', static_post: '', carousel: '', ugc_video: '', live_session: '', usage_rights_pct: '', whitelisting_pct: '', barter: 'no', notes: '' };
 
@@ -153,8 +157,20 @@ export default function Account() {
   const [authStatus, setAuthStatus] = useState('');
   const [authError, setAuthError] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [loginBusy, setLoginBusy] = useState(false);
+  const [loginStatus, setLoginStatus] = useState('');
+  const [loginStatusError, setLoginStatusError] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [recoveryBusy, setRecoveryBusy] = useState(false);
+  const [recoveryStatus, setRecoveryStatus] = useState('');
+  const [recoveryStatusError, setRecoveryStatusError] = useState(false);
+  const recoveryPendingRef = useRef(false);
 
-  const current = useRef({ client: null, user: null, role: 'influencer', profile: null, locked: false });
+  const current = useRef({ client: null, user: null, role: 'influencer', dbRole: 'influencer', profile: null, locked: false });
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [view, setView] = useState('form'); // form | details
@@ -175,8 +191,6 @@ export default function Account() {
   const [formConsent, setFormConsent] = useState(false);
   const [rcConsent, setRcConsent] = useState(false);
   const [forcePrivate, setForcePrivate] = useState(false);
-  const [roleLocked, setRoleLocked] = useState(false);
-  const [roleNotice, setRoleNotice] = useState('');
   const handleRef = useRef(null);
   const initialFormRef = useRef(EMPTY_FORM);
   const nicheRef = useRef(null);
@@ -284,17 +298,10 @@ export default function Account() {
   }, []);
 
   const showAccount = useCallback((p, u, r, successText, locked, preferredRole) => {
-    current.current = { client: current.current.client, user: u, role: r, profile: p, locked: !!locked };
-    setRoleState(setRole(r, locked ? true : false));
+    current.current = { client: current.current.client, user: u, role: r, dbRole: r, profile: p, locked: false };
+    setRoleState(setRole(r));
     setUser(u);
     setProfile(p);
-    setRoleLocked(!!locked);
-    if (locked && preferredRole && preferredRole !== r) {
-      const label = r === 'business' ? 'Business' : 'Creator';
-      setRoleNotice('This Google account is registered as an ' + label + ' account. One account, one category — it cannot be changed. Use a different Google account for the other category.');
-    } else {
-      setRoleNotice('');
-    }
     fillAccount(p, (u && u.user_metadata) || {}, r);
     setPrivateNotice(false);
     setSuccess('');
@@ -351,37 +358,48 @@ export default function Account() {
     });
   }, []);
 
-  const handleSignedIn = useCallback((client, session) => {
+  const handleSignedIn = useCallback(async (client, session) => {
     if (!session || !session.user) return;
     current.current.client = client;
     current.current.user = session.user;
-    const preferred = getRole();
+    const meta = (session.user && session.user.user_metadata) || {};
+    let pending = '';
+    try { pending = window.sessionStorage.getItem('heck-pending-role') || ''; } catch (e) { pending = ''; }
+    const metaRole = meta.heck_role === 'business' ? 'business' : (meta.heck_role === 'influencer' ? 'influencer' : '');
+    const pendingRole = pending === 'business' ? 'business' : (pending === 'influencer' ? 'influencer' : '');
+    const preferred = metaRole || pendingRole || getRole();
     setProfileLoadError('');
-    loadProfile(client, session.user, preferred).then((out) => {
-      showAccount(out.profile, session.user, out.role, undefined, out.locked, preferred);
-    }).catch((err) => {
-      const code = err && err.code ? String(err.code) : '';
-      const hint = (code === '42P01' || code === 'PGRST205')
-        ? 'Your Google login worked, but the profile table is missing. Run schema.sql in Supabase.'
-        : 'Your Google login worked, but your profile did not load: ' + (err && err.message ? err.message : 'unknown error');
-      setProfileLoadError(hint);
+    try {
+      const out = await loadProfile(client, session.user, preferred);
+      let finalUser = session.user;
+      const hasProfile = !!out.profile;
+      if (!hasProfile && pendingRole) {
+        try {
+          const { data } = await client.auth.updateUser({ data: { heck_role: pendingRole, age_confirmed_18_plus: true } });
+          if (data && data.user) finalUser = data.user;
+        } catch (e) { /* ignore */ }
+        try { window.sessionStorage.removeItem('heck-pending-role'); } catch (e) { /* ignore */ }
+        try { window.sessionStorage.removeItem('heck-age-confirmed'); } catch (e) { /* ignore */ }
+      }
+      showAccount(out.profile, finalUser, out.role, undefined, false, preferred);
+    } catch (err) {
+      setProfileLoadError('Your profile could not load. Please try again.');
       setPhase('profileError');
-    });
+    }
   }, [loadProfile, showAccount]);
 
   const retryProfileLoad = useCallback(() => {
     if (!current.current.client || !current.current.user) return;
     setRetryingProfile(true);
     setProfileLoadError('');
-    const preferred = getRole();
+    const meta = (current.current.user && current.current.user.user_metadata) || {};
+    let pending = '';
+    try { pending = window.sessionStorage.getItem('heck-pending-role') || ''; } catch (e) { pending = ''; }
+    const preferred = (meta.heck_role === 'business' ? 'business' : (meta.heck_role === 'influencer' ? 'influencer' : (pending === 'business' ? 'business' : (pending === 'influencer' ? 'influencer' : getRole()))));
     loadProfile(current.current.client, current.current.user, preferred).then((out) => {
       showAccount(out.profile, current.current.user, out.role, undefined, out.locked, preferred);
     }).catch((err) => {
-      const code = err && err.code ? String(err.code) : '';
-      const hint = (code === '42P01' || code === 'PGRST205')
-        ? 'Your Google login worked, but the profile table is missing. Run schema.sql in Supabase.'
-        : 'Your Google login worked, but your profile did not load: ' + (err && err.message ? err.message : 'unknown error');
-      setProfileLoadError(hint);
+      setProfileLoadError('Your profile could not load. Please try again.');
       setPhase('profileError');
     }).finally(() => {
       setRetryingProfile(false);
@@ -396,8 +414,6 @@ export default function Account() {
     setAccountStatus('');
     setSuccess('');
     setPrivateNotice(false);
-    setRoleLocked(false);
-    setRoleNotice('');
     showLoginPrompt('', false);
   }, [showLoginPrompt]);
 
@@ -410,12 +426,26 @@ export default function Account() {
       return;
     }
     const errText = urlAuthError();
+    const isRecovery = /type=recovery/i.test(String(window.location.hash || '') + String(window.location.search || ''));
+    if (isRecovery) {
+      recoveryPendingRef.current = true;
+      setPhase('passwordRecovery');
+    }
     getClient().then((client) => {
       if (!active) return;
       current.current.client = client;
       const sub = client.auth.onAuthStateChange((event, session) => {
         if (event === 'SIGNED_OUT') {
           hideAccount();
+          return;
+        }
+        if (event === 'PASSWORD_RECOVERY') {
+          recoveryPendingRef.current = true;
+          current.current.client = client;
+          if (session && session.user) current.current.user = session.user;
+          setPhase('passwordRecovery');
+          setRecoveryStatus('');
+          setRecoveryStatusError(false);
           return;
         }
         if (session && session.user) {
@@ -428,14 +458,16 @@ export default function Account() {
       if (!active || !out) return;
       const { client, res } = out;
       const session = res && res.data ? res.data.session : null;
-      if (session && session.user) {
+      if (recoveryPendingRef.current) {
+        // password recovery flow handles loading
+      } else if (session && session.user) {
         handleSignedIn(client, session);
       } else {
         showLoginPrompt(errText ? 'Google login did not finish: ' + errText : '', !!errText);
       }
     }).catch((err) => {
       if (!active) return;
-      showLoginPrompt('Login could not start: ' + (err && err.message ? err.message : 'unknown error'), true);
+      showLoginPrompt('Login could not start. Please try again.', true);
     });
     return () => {
       active = false;
@@ -449,7 +481,7 @@ export default function Account() {
     setRoleState(setRole(role));
     setAuthMsg('');
     if (!configured) {
-      setAuthMsg(SETUP_TEXT + ' Google login needs the Supabase URL, anon key and Google provider first.', true);
+      setAuthMsg(SETUP_TEXT, true);
       return;
     }
     setGoogleBusy(true);
@@ -464,7 +496,7 @@ export default function Account() {
       if (res && res.error) throw res.error;
     }).catch((err) => {
       setGoogleBusy(false);
-      setAuthMsg('Google login could not start: ' + (err && err.message ? err.message : 'unknown error'), true);
+      setAuthMsg('Google login could not start. Please try again.', true);
     });
   };
 
@@ -664,32 +696,26 @@ export default function Account() {
     const declaredPrivate = privacy === 'private';
 
     const chosenRole = current.current.role;
+    const dbRole = current.current.dbRole || current.current.role;
 
-    // Role lock enforcement: refuse writing to the other table if a row exists.
-    const guard = Promise.all([
-      current.current.client.from(TABLES.influencer).select('id').eq('id', current.current.user.id).maybeSingle(),
-      current.current.client.from(TABLES.business).select('id').eq('id', current.current.user.id).maybeSingle()
-    ]).then(([a, b]) => {
-      if (a.error) throw a.error;
-      if (b.error) throw b.error;
-      const existing = a.data ? 'influencer' : (b.data ? 'business' : null);
-      if (existing && existing !== chosenRole) {
-        const err = new Error('ROLE_LOCKED');
-        err.lockedRole = existing;
-        throw err;
-      }
-      return existing;
-    });
+    const switchIfNeeded = () => {
+      if (chosenRole === dbRole) return Promise.resolve();
+      return current.current.client.rpc('heck_switch_role', { target_role: chosenRole }).then((res) => {
+        if (res && res.error) throw res.error;
+        current.current.dbRole = chosenRole;
+        current.current.role = chosenRole;
+        setRoleState(setRole(chosenRole));
+      }).catch((err) => {
+        const e = new Error('SWITCH_FAILED');
+        throw e;
+      });
+    };
 
-    guard.then((existing) => {
+    switchIfNeeded().then(() => {
       setBusy(true);
       setPrivateNotice(false);
       setSaveLabel('Checking your Instagram account\\u2026');
       setAccountStatus('Checking your Instagram account\\u2026');
-      if (existing) {
-        setRoleLocked(true);
-        current.current.locked = true;
-      }
 
       checkHandle(handle).then((serverPrivate) => {
         const isPrivate = declaredPrivate || serverPrivate === true;
@@ -783,8 +809,7 @@ export default function Account() {
           setSaveLabel('');
           current.current.profile = row;
           setProfile(row);
-          setRoleLocked(true);
-          current.current.locked = true;
+          current.current.dbRole = current.current.role;
           fillAccount(row, (current.current.user && current.current.user.user_metadata) || {}, current.current.role);
           setEditing(false);
           clearDraft(current.current.user && current.current.user.id);
@@ -797,17 +822,10 @@ export default function Account() {
       setBusy(false);
       setSaveLabel('');
       setSuccess('');
-      if (err && err.message === 'ROLE_LOCKED') {
-        const label = err.lockedRole === 'business' ? 'Business' : 'Creator';
-        const msg = 'This Google account is registered as an ' + label + ' account. One account, one category — it cannot be changed. Use a different Google account for the other category.';
-        setRoleNotice(msg);
-        setAccountStatus(msg, true);
-        current.current.role = err.lockedRole;
-        setRoleState(setRole(err.lockedRole, false));
-        setRoleLocked(true);
-        current.current.locked = true;
+      if (err && err.message === 'SWITCH_FAILED') {
+        setAccountStatus('Could not switch category right now. Please try again later.', true);
       } else {
-        setAccountStatus('Could not save: ' + (err && err.message ? err.message : 'unknown error'), true);
+        setAccountStatus('Could not save. Please try again.', true);
       }
     });
   };
@@ -815,6 +833,8 @@ export default function Account() {
   const onEdit = () => {
     if (!current.current.profile) return;
     setEditing(true);
+    current.current.role = current.current.dbRole || current.current.role;
+    setRoleState(setRole(current.current.role));
     fillAccount(current.current.profile, (current.current.user && current.current.user.user_metadata) || {}, current.current.role);
     const restored = restoreDraft(current.current.user && current.current.user.id);
     if (!restored) setDraftNote('');
@@ -830,6 +850,8 @@ export default function Account() {
   const onCancel = () => {
     if (!current.current.profile) return;
     setEditing(false);
+    current.current.role = current.current.dbRole || current.current.role;
+    setRoleState(setRole(current.current.role));
     const meta = (current.current.user && current.current.user.user_metadata) || {};
     fillAccount(current.current.profile, meta, current.current.role);
     setDraftNote('');
@@ -917,7 +939,7 @@ export default function Account() {
           const prof = current.current.profile ? { ...current.current.profile, rate_card: rc } : null;
           if (prof) { setProfile(prof); current.current.profile = prof; }
         } else {
-          setRcMsg('Could not save: ' + (err && err.message ? err.message : 'unknown error'), true);
+          setRcMsg('Could not save your rate card. Please try again.', true);
           setRcStatusError(true);
         }
       });
@@ -941,13 +963,13 @@ export default function Account() {
     current.current.client.auth.signOut().then((res) => {
       if (btn) btn.disabled = false;
       if (res && res.error) {
-        setAccountStatus('Could not log out: ' + res.error.message, true);
+        setAccountStatus('Could not log out. Please try again.', true);
         return;
       }
       window.location.href = '/';
     }).catch((err) => {
       if (btn) btn.disabled = false;
-      setAccountStatus('Could not log out: ' + (err && err.message ? err.message : 'unknown error'), true);
+      setAccountStatus('Could not log out. Please try again.', true);
     });
   };
 
@@ -1048,27 +1070,123 @@ export default function Account() {
               <div className="account-card account-login" id="account-login">
                 <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Log in</p>
                 <h2>Log in to Heck Media</h2>
-                <p className="auth-sub">Pick your account type first, then continue with Google. You will come back to this page.</p>
 
                 <SetupNote />
-
-                <p className="micro-note auth-micro">By continuing you agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
 
                 <button className="btn auth-google" id="auth-google" type="button" onClick={startGoogle} disabled={googleBusy}>
                   <GoogleIcon />
                   Continue with Google
                 </button>
-                <p className="micro-note auth-micro">Google is the main sign-in. This site never collects a password.</p>
                 <p className={'auth-status' + (authError ? ' is-error' : '')} id="auth-status" role="status" aria-live="polite">{authStatus}</p>
+
+                <div className="auth-divider" id="auth-divider"><span>OR</span></div>
+
+                <form className="account-form" id="account-login-form" noValidate onSubmit={(e) => { e.preventDefault(); (async () => {
+                  const emailVal = String(loginEmail || '').trim();
+                  if (!emailRe.test(emailVal)) { setLoginStatus('Enter a valid email address.'); setLoginStatusError(true); return; }
+                  if (!loginPassword) { setLoginStatus('Please enter your password.'); setLoginStatusError(true); return; }
+                  if (!configured) { setLoginStatus(SETUP_TEXT); setLoginStatusError(true); return; }
+                  setLoginBusy(true);
+                  setLoginStatus('');
+                  setLoginStatusError(false);
+                  try {
+                    const client = await getClient();
+                    const { error } = await client.auth.signInWithPassword({ email: emailVal, password: loginPassword });
+                    if (error) throw error;
+                  } catch (err) {
+                    setLoginStatus('Something went wrong. Please try again.');
+                    setLoginStatusError(true);
+                  } finally {
+                    setLoginBusy(false);
+                  }
+                })(); }}>
+                  <div className="field">
+                    <label htmlFor="account-login-email">Email</label>
+                    <input id="account-login-email" name="email" type="email" maxLength={254} autoComplete="email" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="account-login-password">Password</label>
+                    <div className="password-row">
+                      <input id="account-login-password" name="password" type={showLoginPassword ? 'text' : 'password'} autoComplete="current-password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} />
+                      <button type="button" className="btn btn-outline btn-sm" onClick={() => setShowLoginPassword((v) => !v)}>{showLoginPassword ? 'Hide' : 'Show'}</button>
+                    </div>
+                  </div>
+                  <div className="account-actions">
+                    <button className="btn btn-dark" id="account-login-submit" type="submit" disabled={loginBusy}>{loginBusy ? 'Logging in…' : 'Log in'}</button>
+                    <button className="btn btn-outline" id="account-forgot" type="button" disabled={loginBusy} onClick={async () => {
+                      const emailVal = String(loginEmail || '').trim();
+                      if (!emailRe.test(emailVal)) { setLoginStatus('Enter a valid email address.'); setLoginStatusError(true); return; }
+                      setLoginBusy(true);
+                      setLoginStatus('');
+                      setLoginStatusError(false);
+                      try {
+                        const client = await getClient();
+                        const { error } = await client.auth.resetPasswordForEmail(emailVal, { redirectTo: ACCOUNT_URL });
+                        if (error) throw error;
+                        setLoginStatus('If an account exists, a reset link has been sent.');
+                        setLoginStatusError(false);
+                      } catch (err) {
+                        setLoginStatus('Something went wrong. Please try again.');
+                        setLoginStatusError(true);
+                      } finally {
+                        setLoginBusy(false);
+                      }
+                    }}>Forgot password</button>
+                  </div>
+                  <p className={'auth-status' + (loginStatusError ? ' is-error' : '')} id="auth-status" role="status" aria-live="polite">{loginStatus}</p>
+                </form>
+
+                <p className="micro-note auth-micro"><a href="/?auth=signup">New here? Create an account</a></p>
+
+                <p className="micro-note auth-micro">By continuing you agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+              </div>
+            )}
+
+            {phase === 'passwordRecovery' && (
+              <div className="account-card account-login" id="account-password-recovery">
+                <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Set new password</p>
+                <h2>Set a new password</h2>
+                <form className="account-form" id="account-recovery-form" noValidate onSubmit={(e) => { e.preventDefault(); (async () => {
+                  if (!passwordOk(newPassword)) { setRecoveryStatus('Password must be at least 8 characters with at least one letter and one number.'); setRecoveryStatusError(true); return; }
+                  setRecoveryBusy(true);
+                  setRecoveryStatus('');
+                  setRecoveryStatusError(false);
+                  try {
+                    const client = current.current.client || await getClient();
+                    const { error } = await client.auth.updateUser({ password: newPassword });
+                    if (error) throw error;
+                    const { data } = await client.auth.getSession();
+                    const session = data && data.session;
+                    recoveryPendingRef.current = false;
+                    if (session && session.user) {
+                      await handleSignedIn(client, session);
+                    } else {
+                      setPhase('loggedOut');
+                    }
+                  } catch (err) {
+                    setRecoveryStatus('Something went wrong. Please try again.');
+                    setRecoveryStatusError(true);
+                  } finally {
+                    setRecoveryBusy(false);
+                  }
+                })(); }}>
+                  <div className="field">
+                    <label htmlFor="account-new-password">New password</label>
+                    <div className="password-row">
+                      <input id="account-new-password" name="new_password" type={showNewPassword ? 'text' : 'password'} autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+                      <button type="button" className="btn btn-outline btn-sm" onClick={() => setShowNewPassword((v) => !v)}>{showNewPassword ? 'Hide' : 'Show'}</button>
+                    </div>
+                  </div>
+                  <div className="account-actions">
+                    <button className="btn btn-dark" id="account-set-password" type="submit" disabled={recoveryBusy}>{recoveryBusy ? 'Saving…' : 'Set new password'}</button>
+                  </div>
+                  <p className={'auth-status' + (recoveryStatusError ? ' is-error' : '')} id="recovery-status" role="status" aria-live="polite">{recoveryStatus}</p>
+                </form>
               </div>
             )}
 
             {phase === 'signedIn' && (
               <div className="account-wrap" id="account-panel">
-                {roleNotice && (
-                  <p className="account-status is-error" id="role-notice" role="status" aria-live="polite">{roleNotice}</p>
-                )}
-
                 {/* FORM VIEW */}
                 <div className="account-card" id="account-form-card" hidden={view !== 'form'}>
                   <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Your account</p>
@@ -1076,9 +1194,7 @@ export default function Account() {
                     {profile && profile.avatar_url && <img className="account-avatar" id="account-avatar" alt="Your profile photo" width="56" height="56" src={profile.avatar_url} />}
                     <div>
                       <h2 id="account-title">Hello, <span id="account-name">{formName}</span></h2>
-                      <p className="account-role" id="account-role">{roleLocked
-                        ? (currentRole === 'business' ? 'Business account — category locked' : 'Creator account — category locked')
-                        : (currentRole === 'business' ? 'Business account' : 'Creator account')}</p>
+                      <p className="account-role" id="account-role">{currentRole === 'business' ? 'Business account' : 'Influencer account'}</p>
                     </div>
                   </div>
                   <p className="account-email" id="account-email">{profile ? (profile.email || '') : ''}</p>
@@ -1087,12 +1203,10 @@ export default function Account() {
 
                   <form className="account-form" id="account-form" noValidate onSubmit={onSubmit}>
                     <div className="form-grid">
-                      {!roleLocked && (
-                        <div className="field" style={{ gridColumn: '1 / -1' }}>
-                          <span className="field-label" id="account-category-label">Choose your category — this is permanent for this account <span className="req" aria-hidden="true">*</span></span>
-                          <RoleChoices role={role} onChange={onCategoryChange} prefix="account-form-" />
-                        </div>
-                      )}
+                      <div className="field" style={{ gridColumn: '1 / -1' }}>
+                        <span className="field-label" id="account-category-label">Account type <span className="req" aria-hidden="true">*</span></span>
+                        <RoleChoices role={role} onChange={onCategoryChange} prefix="account-form-" />
+                      </div>
                       <div className="field">
                         <label htmlFor="account-handle">Instagram handle <span className="req" aria-hidden="true">*</span></label>
                         <input
@@ -1325,7 +1439,7 @@ export default function Account() {
                     )}
                     <div className="details-hero-text">
                       <h2 id="details-name">{detailsName}</h2>
-                      <p className="account-role" id="details-role">{currentRole === 'business' ? 'Business account' : 'Creator account'}{roleLocked ? ' — category locked' : ''}</p>
+                      <p className="account-role" id="details-role">{currentRole === 'business' ? 'Business account' : 'Influencer account'}</p>
                       <p className="details-handle">
                         <a
                           id="details-handle-link"

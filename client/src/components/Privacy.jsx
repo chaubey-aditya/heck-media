@@ -24,13 +24,16 @@ export default function Privacy() {
               <h2 className="legal-h">Data we collect</h2>
               <ul className="tick-list">
                 <li><strong>Google account data via Supabase Auth:</strong> your name, email and profile photo when you sign in with Google.</li>
+              <li><strong>Account data:</strong> your name, email, account type (Influencer or Business) and 18+ confirmation when you sign up or log in.</li>
+              <li><strong>Password:</strong> your password is handled by our auth provider with secure hashing. Heck Media cannot see or read it.</li>
+              <li><strong>Session:</strong> after login a signed session token (JWT) is stored in your browser to keep you logged in. It is used only to verify your session.</li>
                 <li><strong>Creator form fields:</strong> Instagram handle, niche, city, public/private status.</li>
                 <li><strong>Business form fields:</strong> business name, category, state, city, contact email, WhatsApp number, Instagram handle.</li>
                 <li><strong>Rate card:</strong> your rates and notes if you add them.</li>
                 <li><strong>Instagram handle and Insights screenshots:</strong> sent by you in DM when your account is private.</li>
                 <li><strong>Analytics:</strong> only after you accept cookies. GA4 (G-TLK1N4F56K) and GTM (GTM-TXCCR4T3) load only after consent.</li>
               </ul>
-              <p>We do not collect passwords, OTPs, bank details or payment credentials. Google is the only sign-in.</p>
+              <p>Passwords are stored only as secure hashes by our auth provider. We do not collect OTPs, bank details or payment credentials.</p>
 
               <h2 className="legal-h">Why we collect it</h2>
               <p>To prepare your free analytics report or page audit, to contact you about campaigns and reports, to share your rate card with brands for deals, and to run the site.</p>
