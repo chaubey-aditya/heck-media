@@ -189,7 +189,11 @@ export default function Account() {
   const [touched, setTouched] = useState({ handle: false, contactEmail: false, whatsapp: false });
   const [draftNote, setDraftNote] = useState('');
   const [formConsent, setFormConsent] = useState(false);
+  const [privacyAgreed, setPrivacyAgreed] = useState(false);
+  const [termsAgreed, setTermsAgreed] = useState(false);
   const [rcConsent, setRcConsent] = useState(false);
+  const [rcPrivacyAgreed, setRcPrivacyAgreed] = useState(false);
+  const [rcTermsAgreed, setRcTermsAgreed] = useState(false);
   const [forcePrivate, setForcePrivate] = useState(false);
   const handleRef = useRef(null);
   const initialFormRef = useRef(EMPTY_FORM);
@@ -583,6 +587,10 @@ export default function Account() {
       setAccountStatus('Please agree to the use of your details before submitting.', true);
       return;
     }
+    if (!privacyAgreed || !termsAgreed) {
+      setAccountStatus('Please agree to the Privacy Policy and Terms of Service to continue.', true);
+      return;
+    }
 
     const handle = parseHandle(form.handle);
     setForm((f) => ({ ...f, handle: handle ? '@' + handle : '' }));
@@ -833,6 +841,9 @@ export default function Account() {
   const onEdit = () => {
     if (!current.current.profile) return;
     setEditing(true);
+    setFormConsent(false);
+    setPrivacyAgreed(false);
+    setTermsAgreed(false);
     current.current.role = current.current.dbRole || current.current.role;
     setRoleState(setRole(current.current.role));
     fillAccount(current.current.profile, (current.current.user && current.current.user.user_metadata) || {}, current.current.role);
@@ -866,6 +877,10 @@ export default function Account() {
     }
     if (!rcConsent) {
       setRcMsg('Please agree to the use of your details before saving.', true);
+      return;
+    }
+    if (!rcPrivacyAgreed || !rcTermsAgreed) {
+      setRcMsg('Please agree to the Privacy Policy and Terms of Service to continue.', true);
       return;
     }
     const rc = {
@@ -951,6 +966,8 @@ export default function Account() {
     setRcMsg('');
     setRcStatusError(false);
     setRcConsent(false);
+    setRcPrivacyAgreed(false);
+    setRcTermsAgreed(false);
   };
 
   const runLogout = (btn) => {
@@ -1414,6 +1431,35 @@ export default function Account() {
                         <span>I agree that Heck Media may use my details for my report/audit and campaign contact{currentRole === 'influencer' ? ', and may share my rate card with brands for deals' : ''}. Read <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
                       </label>
                     </div>
+                    <div className="field" style={{ gridColumn: '1 / -1' }}>
+                      <p className="field-label">Before you save</p>
+                      <div className="consent-checklist">
+                        <label className="auth-checkbox">
+                          <input
+                            type="checkbox"
+                            checked={privacyAgreed}
+                            onChange={(e) => setPrivacyAgreed(e.target.checked)}
+                            aria-label="I agree to the Privacy Policy"
+                            required
+                            aria-required="true"
+                            disabled={busy}
+                          />
+                          <span>I agree to the <a href="/privacy" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Privacy Policy</a></span>
+                        </label>
+                        <label className="auth-checkbox">
+                          <input
+                            type="checkbox"
+                            checked={termsAgreed}
+                            onChange={(e) => setTermsAgreed(e.target.checked)}
+                            aria-label="I agree to the Terms of Service"
+                            required
+                            aria-required="true"
+                            disabled={busy}
+                          />
+                          <span>I agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Terms of Service</a></span>
+                        </label>
+                      </div>
+                    </div>
                     <div className="account-actions">
                       <button className="btn btn-dark" id="account-save" type="submit" disabled={busy}>{saveLabel || submitDefault}</button>
                       <button className="btn btn-outline" id="account-cancel" type="button" hidden={!profile || !hasSubmittedProfile(profile, currentRole)} onClick={onCancel}>Cancel</button>
@@ -1487,7 +1533,7 @@ export default function Account() {
                             <div className="account-report-note" id="rate-card-empty">
                               <p>You haven't set your rates yet — brands see a clear rate card as professional. Add yours.</p>
                               <div className="account-actions">
-                                <button className="btn btn-dark" id="rate-card-edit" type="button" onClick={() => { setRcEditing(true); setRcMsg(''); }}>Edit rate card</button>
+                                <button className="btn btn-dark" id="rate-card-edit" type="button" onClick={() => { setRcEditing(true); setRcMsg(''); setRcConsent(false); setRcPrivacyAgreed(false); setRcTermsAgreed(false); }}>Edit rate card</button>
                               </div>
                             </div>
                           ) : (
@@ -1509,7 +1555,7 @@ export default function Account() {
                               </dl>
                               {rcColumnMissing && <p className="micro-note">Saved on this device. Online saving will activate shortly.</p>}
                               <div className="account-actions">
-                                <button className="btn btn-dark" id="rate-card-edit" type="button" onClick={() => { setRcEditing(true); setRcMsg(''); }}>Edit rate card</button>
+                                <button className="btn btn-dark" id="rate-card-edit" type="button" onClick={() => { setRcEditing(true); setRcMsg(''); setRcConsent(false); setRcPrivacyAgreed(false); setRcTermsAgreed(false); }}>Edit rate card</button>
                               </div>
                             </div>
                           )}
@@ -1588,6 +1634,35 @@ export default function Account() {
                               <input type="checkbox" checked={rcConsent} onChange={(e) => setRcConsent(e.target.checked)} required aria-required="true" />
                               <span>I agree that Heck Media may use my details for my report/audit and campaign contact, and may share my rate card with brands for deals. Read <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
                             </label>
+                          </div>
+                          <div className="field" style={{ gridColumn: '1 / -1' }}>
+                            <p className="field-label">Before you save</p>
+                            <div className="consent-checklist">
+                              <label className="auth-checkbox">
+                                <input
+                                  type="checkbox"
+                                  checked={rcPrivacyAgreed}
+                                  onChange={(e) => setRcPrivacyAgreed(e.target.checked)}
+                                  aria-label="I agree to the Privacy Policy"
+                                  required
+                                  aria-required="true"
+                                  disabled={rcSaving}
+                                />
+                                <span>I agree to the <a href="/privacy" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Privacy Policy</a></span>
+                              </label>
+                              <label className="auth-checkbox">
+                                <input
+                                  type="checkbox"
+                                  checked={rcTermsAgreed}
+                                  onChange={(e) => setRcTermsAgreed(e.target.checked)}
+                                  aria-label="I agree to the Terms of Service"
+                                  required
+                                  aria-required="true"
+                                  disabled={rcSaving}
+                                />
+                                <span>I agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Terms of Service</a></span>
+                              </label>
+                            </div>
                           </div>
                           <div className="account-actions">
                             <button className="btn btn-dark" id="rate-card-save" type="submit" disabled={rcSaving}>{rcSaving ? 'Saving…' : 'Save rate card'}</button>

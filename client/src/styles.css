@@ -1275,6 +1275,8 @@ body.auth-open { overflow: hidden; }
 .auth-checkbox input { width: 20px; height: 20px; flex: none; }
 .auth-checkbox input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
+.consent-checklist { display: grid; gap: 0.6rem; }
+
 .auth-switch {
   margin: 0.85rem 0 0;
   font-size: 0.88rem;

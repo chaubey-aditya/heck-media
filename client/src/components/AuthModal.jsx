@@ -85,9 +85,13 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [ageConfirmed, setAgeConfirmed] = useState(false);
+  const [privacyAgreed, setPrivacyAgreed] = useState(false);
+  const [termsAgreed, setTermsAgreed] = useState(false);
   const [googleModalOpen, setGoogleModalOpen] = useState(false);
   const [googleRole, setGoogleRole] = useState(null);
   const [googleAge, setGoogleAge] = useState(false);
+  const [googlePrivacy, setGooglePrivacy] = useState(false);
+  const [googleTerms, setGoogleTerms] = useState(false);
   const [googleModalError, setGoogleModalError] = useState('');
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
@@ -106,6 +110,8 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
     setMessage(initialMessage || '', initialError);
     setBusy(false);
     setAgeConfirmed(false);
+    setPrivacyAgreed(false);
+    setTermsAgreed(false);
     setEmail('');
     setPassword('');
     setName('');
@@ -173,6 +179,8 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
     setGoogleModalError('');
     setGoogleRole(role);
     setGoogleAge(ageConfirmed);
+    setGooglePrivacy(false);
+    setGoogleTerms(false);
     setGoogleModalOpen(true);
   };
 
@@ -183,6 +191,10 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
     }
     if (!googleAge) {
       setGoogleModalError('You must be 18 or older to create an account.');
+      return;
+    }
+    if (!googlePrivacy || !googleTerms) {
+      setGoogleModalError('Please agree to the Privacy Policy and Terms of Service to continue.');
       return;
     }
     setRoleState(googleRole);
@@ -216,6 +228,10 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
     }
     if (!ageConfirmed) {
       setMessage('You must be 18 or older to create an account.', true);
+      return;
+    }
+    if (!privacyAgreed || !termsAgreed) {
+      setMessage('Please agree to the Privacy Policy and Terms of Service to continue.', true);
       return;
     }
     const nameVal = String(name || '').trim();
@@ -403,6 +419,32 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
                 />
                 <span>I am 18 years or older</span>
               </label>
+              <div className="consent-checklist">
+                <label className="auth-checkbox">
+                  <input
+                    type="checkbox"
+                    checked={privacyAgreed}
+                    onChange={(e) => setPrivacyAgreed(e.target.checked)}
+                    aria-label="I agree to the Privacy Policy"
+                    required
+                    aria-required="true"
+                    disabled={busy}
+                  />
+                  <span>I agree to the <a href="/privacy" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Privacy Policy</a></span>
+                </label>
+                <label className="auth-checkbox">
+                  <input
+                    type="checkbox"
+                    checked={termsAgreed}
+                    onChange={(e) => setTermsAgreed(e.target.checked)}
+                    aria-label="I agree to the Terms of Service"
+                    required
+                    aria-required="true"
+                    disabled={busy}
+                  />
+                  <span>I agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Terms of Service</a></span>
+                </label>
+              </div>
               <button className="btn btn-dark" id="auth-submit" type="submit" disabled={busy}>
                 {busy ? 'Please wait\u2026' : 'Sign up'}
               </button>
@@ -472,6 +514,30 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
               <input type="checkbox" checked={googleAge} onChange={(e) => setGoogleAge(e.target.checked)} />
               <span>I am 18 years or older</span>
             </label>
+            <div className="consent-checklist">
+              <label className="auth-checkbox">
+                <input
+                  type="checkbox"
+                  checked={googlePrivacy}
+                  onChange={(e) => setGooglePrivacy(e.target.checked)}
+                  aria-label="I agree to the Privacy Policy"
+                  required
+                  aria-required="true"
+                />
+                <span>I agree to the <a href="/privacy" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Privacy Policy</a></span>
+              </label>
+              <label className="auth-checkbox">
+                <input
+                  type="checkbox"
+                  checked={googleTerms}
+                  onChange={(e) => setGoogleTerms(e.target.checked)}
+                  aria-label="I agree to the Terms of Service"
+                  required
+                  aria-required="true"
+                />
+                <span>I agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Terms of Service</a></span>
+              </label>
+            </div>
             {googleModalError && <p className="auth-status is-error" role="alert">{googleModalError}</p>}
             <div className="auth-google-actions">
               <button type="button" className="btn btn-outline" onClick={() => setGoogleModalOpen(false)}>Cancel</button>

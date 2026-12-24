@@ -49,6 +49,8 @@ async function main() {
   const bundleFiles = allDistFiles.filter((f) => /\.(js|css)$/i.test(f));
   let heroFound = false;
   let handleFound = false;
+  let privacyConsentFound = false;
+  let termsConsentFound = false;
   for (const f of bundleFiles) {
     let content = '';
     try {
@@ -58,9 +60,13 @@ async function main() {
     }
     if (content.includes('Target a city')) heroFound = true;
     if (content.includes('@heckmedia.in')) handleFound = true;
+    if (content.includes('I agree to the Privacy Policy')) privacyConsentFound = true;
+    if (content.includes('I agree to the Terms')) termsConsentFound = true;
   }
   record('dist bundle contains hero hook "Target a city"', heroFound);
   record('dist bundle contains "@heckmedia.in"', handleFound);
+  record('dist bundle contains "I agree to the Privacy Policy"', privacyConsentFound);
+  record('dist bundle contains "I agree to the Terms"', termsConsentFound);
 
   let heckMediaFound = false;
   let heckMediaFile = '';
