@@ -55,7 +55,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // Centralise StringTune init once for all routes (smooth scroll on desktop + mobile).
+  // Centralise StringTune init once for all routes: desktop uses native wheel/trackpad scroll (crisp text, no overscroll, no stutter); mobile keeps JS smooth scroll.
   useEffect(() => {
     let cancelled = false;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -67,10 +67,10 @@ export default function App() {
         const core = await import('@fiddle-digital/string-tune/core');
         if (cancelled) return;
         const tune = (core.StringTune || core.default).getInstance();
-        tune.scrollDesktopMode = 'smooth';
+        tune.scrollDesktopMode = 'default';
         tune.scrollMobileMode = 'smooth';
         tune.speed = 0.1;
-        tune.speedAccelerate = 0.5;
+        tune.speedAccelerate = 0.25;
         if (finePointer.matches) {
           const cursor = await import('@fiddle-digital/string-tune/cursor');
           if (cancelled) return;
