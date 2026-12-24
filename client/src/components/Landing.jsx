@@ -212,6 +212,19 @@ function HeroVisual() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let tune;
+    let cancelled = false;
+    Promise.all([import('@fiddle-digital/string-tune/core'), import('@fiddle-digital/string-tune/cursor')]).then(([core, cursor]) => {
+      if (cancelled) return;
+      tune = core.StringTune.getInstance();
+      tune.use(cursor.StringMagnetic);
+      tune.start(60);
+    }).catch(() => {});
+    return () => { cancelled = true; if (tune && tune.destroy) tune.destroy(); };
+  }, []);
+
   return (
     <section className="hero" id="top" aria-labelledby="hero-title" ref={heroRef}>
       <canvas className="dust" id="dust" aria-hidden="true" ref={canvasRef}></canvas>
@@ -223,8 +236,8 @@ function HeroVisual() {
           <p className="hero-slogan">Regional creators.<br /><em>Transparent deals.</em></p>
           <p className="lead">Managed nano and micro creator packages with transparent fees, written terms and creators paid within 7 days.</p>
           <div className="cta-row">
-            <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a creator (opens in a new tab)">DM JOIN on Instagram</a>
-            <a className="btn btn-outline" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM for a brand campaign (opens in a new tab)">DM BRAND on Instagram</a>
+            <a className="btn btn-dark btn-magnetic" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a creator (opens in a new tab)" string="magnetic" string-id="hero-join" string-strength="0.35" string-radius="150">DM JOIN on Instagram</a>
+            <a className="btn btn-outline btn-magnetic" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM for a brand campaign (opens in a new tab)" string="magnetic" string-id="hero-brand" string-strength="0.35" string-radius="150">DM BRAND on Instagram</a>
           </div>
           <p className="micro-note">No upfront fee for creators. No invented numbers. Just clear terms.</p>
           <p className="micro-note">Tap JOIN or BRAND — it opens our Instagram DM.</p>

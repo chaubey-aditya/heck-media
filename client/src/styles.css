@@ -123,6 +123,9 @@ a { color: inherit; }
 }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
+.btn-magnetic{transform:translate3d(calc(var(--magnetic-x,0)*1px),calc(var(--magnetic-y,0)*1px),0);transition:background-color .2s ease,color .2s ease,border-color .2s ease;will-change:transform}
+.btn-magnetic:hover{transform:translate3d(calc(var(--magnetic-x,0)*1px),calc(var(--magnetic-y,0)*1px),0)}
+@media (prefers-reduced-motion:reduce){.btn-magnetic{transform:none}}
 .btn-dark { background: var(--ink); color: var(--bg); }
 .btn-dark:hover { background: #2a2a2a; }
 .btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }

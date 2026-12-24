@@ -10,6 +10,7 @@
     "sitemap": "node scripts/generate-sitemap.mjs"
   },
   "dependencies": {
+    "@fiddle-digital/string-tune": "^1.3.3",
     "@supabase/supabase-js": "^2.45.4",
     "cors": "^2.8.5",
     "express": "^4.19.2",
