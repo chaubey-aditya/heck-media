@@ -5,9 +5,11 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <div className="footer-col footer-brand">
-          <img src="/assets/logo-144.webp" alt="Heck Media logo" width="32" height="32" loading="lazy" decoding="async" />
-          <div>
+          <a href="/" aria-label="Heck Media home" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.7rem', textDecoration: 'none', color: 'inherit' }}>
+            <img src="/assets/logo-144.webp" alt="Heck Media logo" width="32" height="32" loading="lazy" decoding="async" />
             <p className="footer-name">Heck Media</p>
+          </a>
+          <div>
             <p className="footer-tagline">AI-Powered Creative Influencer Management Agency</p>
             <p className="footer-tag">Regional creators. Transparent deals.</p>
           </div>

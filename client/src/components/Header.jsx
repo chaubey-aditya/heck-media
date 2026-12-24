@@ -33,7 +33,7 @@ export default function Header({ accountPage, pricingPage, servicesPage, innerPa
     <>
     <header className={'site-header' + (scrolled ? ' scrolled' : '')} id="site-header">
       <nav className="nav" aria-label="Main navigation">
-        <a className="brand" href={hash('top')} aria-label="Heck Media home" onClick={closeMenu}>
+        <a className="brand" href="/" aria-label="Heck Media home" onClick={closeMenu}>
           <img src="/assets/logo-144.webp" alt="Heck Media logo" width="36" height="36" decoding="async" fetchpriority="high" />
           <span className="brand-name">Heck Media</span>
         </a>
