@@ -212,19 +212,6 @@ function HeroVisual() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let tune;
-    let cancelled = false;
-    Promise.all([import('@fiddle-digital/string-tune/core'), import('@fiddle-digital/string-tune/cursor')]).then(([core, cursor]) => {
-      if (cancelled) return;
-      tune = core.StringTune.getInstance();
-      tune.use(cursor.StringMagnetic);
-      tune.start(60);
-    }).catch(() => {});
-    return () => { cancelled = true; if (tune && tune.destroy) tune.destroy(); };
-  }, []);
-
   return (
     <section className="hero" id="top" aria-labelledby="hero-title" ref={heroRef}>
       <canvas className="dust" id="dust" aria-hidden="true" ref={canvasRef}></canvas>

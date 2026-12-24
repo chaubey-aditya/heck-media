@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Landing from './components/Landing.jsx';
 const Account = lazy(() => import('./components/Account.jsx'));
 const NotFound = lazy(() => import('./components/NotFound.jsx'));
@@ -47,6 +47,7 @@ function isContactPath(path) {
 
 export default function App() {
   const [path, setPath] = useState(currentPath());
+  const tuneRef = useRef(null);
 
   useEffect(() => {
     const onPop = () => setPath(currentPath());
@@ -54,8 +55,42 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  // Centralise StringTune init once for all routes (smooth scroll on desktop + mobile).
   useEffect(() => {
-    window.scrollTo(0, 0);
+    let cancelled = false;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(pointer: fine)');
+    // Reduced motion: do not enable JS smooth scroll; native scroll stays (accessibility).
+    if (reduceMotion.matches) return;
+    (async () => {
+      try {
+        const core = await import('@fiddle-digital/string-tune/core');
+        if (cancelled) return;
+        const tune = (core.StringTune || core.default).getInstance();
+        tune.scrollDesktopMode = 'smooth';
+        tune.scrollMobileMode = 'smooth';
+        tune.speed = 0.1;
+        tune.speedAccelerate = 0.5;
+        if (finePointer.matches) {
+          const cursor = await import('@fiddle-digital/string-tune/cursor');
+          if (cancelled) return;
+          tune.use(cursor.StringMagnetic);
+        }
+        tune.start(60);
+        tuneRef.current = tune;
+      } catch (e) {
+        // ignore init errors; native scroll remains
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const tune = tuneRef.current;
+    if (tune) {
+      try { tune.scrollPosition = 0; } catch (e) { /* ignore */ }
+    }
   }, [path]);
 
   useEffect(() => {
