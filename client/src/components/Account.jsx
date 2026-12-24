@@ -167,12 +167,18 @@ export default function Account() {
   const [statusError, setStatusError] = useState(false);
   const [success, setSuccess] = useState('');
   const [privateNotice, setPrivateNotice] = useState(false);
+  const [profileLoadError, setProfileLoadError] = useState('');
+  const [retryingProfile, setRetryingProfile] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [touched, setTouched] = useState({ handle: false, contactEmail: false, whatsapp: false });
+  const [draftNote, setDraftNote] = useState('');
   const [formConsent, setFormConsent] = useState(false);
   const [rcConsent, setRcConsent] = useState(false);
   const [forcePrivate, setForcePrivate] = useState(false);
   const [roleLocked, setRoleLocked] = useState(false);
   const [roleNotice, setRoleNotice] = useState('');
   const handleRef = useRef(null);
+  const initialFormRef = useRef(EMPTY_FORM);
   const nicheRef = useRef(null);
   const bizRef = useRef(null);
   const privacyRef = useRef(null);
@@ -242,7 +248,7 @@ export default function Account() {
       else if (savedCity) { citySelect = 'Other — type my city'; cityOther = savedCity; }
     }
     const googleEmail = (meta && (meta.email || meta.preferred_email)) || (current.current.user && current.current.user.email) || '';
-    setForm({
+    const nextForm = {
       name: (p && p.name) || displayName,
       handle: (p && p.instagram_handle) || '',
       city: isBiz ? '' : ((p && p.city) || ''),
@@ -258,7 +264,9 @@ export default function Account() {
       cityOther: cityOther,
       contactEmail: (p && p.contact_email) || googleEmail || '',
       whatsapp: (p && p.whatsapp_number) || ''
-    });
+    };
+    setForm(nextForm);
+    initialFormRef.current = { ...nextForm };
     setErrors({ handle: '', niche: '', businessType: '', privacy: '', businessName: '', businessCategory: '', state: '', city: '', contactEmail: '', whatsapp: '' });
   }, []);
 
@@ -266,6 +274,7 @@ export default function Account() {
     current.current.profile = p;
     setProfile(p);
     setView('details');
+    setEditing(false);
     setAccountStatus('');
     const sent = !!(p && p.report_status === 'report_sent');
     const waiting = !sent && (force === true || (p && p.report_status === 'waiting_screenshots'));
@@ -290,18 +299,45 @@ export default function Account() {
     setPrivateNotice(false);
     setSuccess('');
     setAccountStatus('');
+    setDraftNote('');
     if (hasSubmittedProfile(p, r)) {
       current.current.profile = p;
       setView('details');
       showDetailsCard(p, (u && u.user_metadata) || {}, r, successText);
     } else {
       setView('form');
+      restoreDraft(u && u.id);
     }
     setPhase('signedIn');
     setBusy(false);
     setSaveLabel('');
+    setEditing(false);
+    setProfileLoadError('');
     hydrateRateCard(p, u);
   }, [fillAccount, showDetailsCard, hydrateRateCard]);
+
+  const draftKey = (uid) => 'heck-account-draft-' + uid;
+
+  const restoreDraft = useCallback((uid) => {
+    if (!uid) return false;
+    let draft = null;
+    try { draft = JSON.parse(window.localStorage.getItem(draftKey(uid)) || 'null'); } catch (e) { draft = null; }
+    if (!draft || typeof draft !== 'object' || Array.isArray(draft)) return false;
+    delete draft.contactEmail;
+    delete draft.whatsapp;
+    const base = initialFormRef.current || EMPTY_FORM;
+    const next = { ...base, ...draft };
+    initialFormRef.current = { ...next };
+    setForm(next);
+    setDraftNote('Draft restored from this device');
+    return true;
+  }, []);
+
+  const clearDraft = useCallback((uid) => {
+    if (!uid) return;
+    try { window.localStorage.removeItem(draftKey(uid)); } catch (e) { /* ignore */ }
+    setDraftNote('');
+  }, []);
 
   const loadProfile = useCallback((client, u, preferredRole) => {
     const read = (r) => client.from(TABLES[r]).select('*').eq('id', u.id).maybeSingle();
@@ -320,6 +356,7 @@ export default function Account() {
     current.current.client = client;
     current.current.user = session.user;
     const preferred = getRole();
+    setProfileLoadError('');
     loadProfile(client, session.user, preferred).then((out) => {
       showAccount(out.profile, session.user, out.role, undefined, out.locked, preferred);
     }).catch((err) => {
@@ -327,8 +364,27 @@ export default function Account() {
       const hint = (code === '42P01' || code === 'PGRST205')
         ? 'Your Google login worked, but the profile table is missing. Run schema.sql in Supabase.'
         : 'Your Google login worked, but your profile did not load: ' + (err && err.message ? err.message : 'unknown error');
-      setPhase('loggedOut');
-      setAuthMsg(hint, true);
+      setProfileLoadError(hint);
+      setPhase('profileError');
+    });
+  }, [loadProfile, showAccount]);
+
+  const retryProfileLoad = useCallback(() => {
+    if (!current.current.client || !current.current.user) return;
+    setRetryingProfile(true);
+    setProfileLoadError('');
+    const preferred = getRole();
+    loadProfile(current.current.client, current.current.user, preferred).then((out) => {
+      showAccount(out.profile, current.current.user, out.role, undefined, out.locked, preferred);
+    }).catch((err) => {
+      const code = err && err.code ? String(err.code) : '';
+      const hint = (code === '42P01' || code === 'PGRST205')
+        ? 'Your Google login worked, but the profile table is missing. Run schema.sql in Supabase.'
+        : 'Your Google login worked, but your profile did not load: ' + (err && err.message ? err.message : 'unknown error');
+      setProfileLoadError(hint);
+      setPhase('profileError');
+    }).finally(() => {
+      setRetryingProfile(false);
     });
   }, [loadProfile, showAccount]);
 
@@ -412,7 +468,53 @@ export default function Account() {
     });
   };
 
-  const onField = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  const validateHandle = (value, isTouched) => {
+    const v = String(value || '').trim();
+    if (!v) return isTouched ? 'Enter your Instagram handle.' : '';
+    const h = parseHandle(v);
+    if (!h) return 'Enter your Instagram handle.';
+    if (!handleRe.test(h)) return 'Use only letters, numbers, dots and underscores (up to 30 characters).';
+    return '';
+  };
+  const validateContactEmail = (value, isTouched) => {
+    const v = String(value || '').trim();
+    if (!v) return isTouched ? 'Enter your contact email.' : '';
+    if (!emailRe.test(v)) return 'Enter a valid email address.';
+    return '';
+  };
+  const validateWhatsapp = (value) => {
+    const v = String(value || '').trim();
+    if (!v) return '';
+    const digits = v.replace(/\D/g, '');
+    let ten = digits;
+    if (ten.length === 12 && ten.startsWith('91')) ten = ten.slice(2);
+    if (ten.length !== 10 || !/^[6-9]/.test(ten)) return 'Enter a valid 10-digit Indian mobile number.';
+    return '';
+  };
+
+  const blurField = (key) => () => {
+    setTouched((t) => ({ ...t, [key]: true }));
+    setErrors((er) => ({
+      ...er,
+      [key]: key === 'handle'
+        ? validateHandle(form[key], true)
+        : (key === 'contactEmail' ? validateContactEmail(form[key], true) : validateWhatsapp(form[key]))
+    }));
+  };
+
+  const onField = (key) => (e) => {
+    const val = e.target.value;
+    setForm((f) => ({ ...f, [key]: val }));
+    if (key === 'handle' || key === 'contactEmail' || key === 'whatsapp') {
+      setErrors((er) => {
+        if (!er[key]) return er;
+        const msg = key === 'handle' ? validateHandle(val, true)
+          : (key === 'contactEmail' ? validateContactEmail(val, true) : validateWhatsapp(val, true));
+        if (msg === er[key]) return er;
+        return { ...er, [key]: msg };
+      });
+    }
+  };
 
   const onCategoryChange = (r) => {
     setRoleState(setRole(r));
@@ -684,6 +786,8 @@ export default function Account() {
           setRoleLocked(true);
           current.current.locked = true;
           fillAccount(row, (current.current.user && current.current.user.user_metadata) || {}, current.current.role);
+          setEditing(false);
+          clearDraft(current.current.user && current.current.user.id);
           showDetailsCard(row, (current.current.user && current.current.user.user_metadata) || {}, current.current.role, SUCCESS_TEXT[current.current.role], isPrivate);
           hydrateRateCard(row, current.current.user);
           if (editRef.current) { try { editRef.current.focus(); } catch (e2) { /* ignore */ } }
@@ -710,7 +814,10 @@ export default function Account() {
 
   const onEdit = () => {
     if (!current.current.profile) return;
+    setEditing(true);
     fillAccount(current.current.profile, (current.current.user && current.current.user.user_metadata) || {}, current.current.role);
+    const restored = restoreDraft(current.current.user && current.current.user.id);
+    if (!restored) setDraftNote('');
     setSaveLabel('Save changes');
     setView('form');
     setAccountStatus('');
@@ -722,8 +829,10 @@ export default function Account() {
 
   const onCancel = () => {
     if (!current.current.profile) return;
+    setEditing(false);
     const meta = (current.current.user && current.current.user.user_metadata) || {};
     fillAccount(current.current.profile, meta, current.current.role);
+    setDraftNote('');
     showDetailsCard(current.current.profile, meta, current.current.role, SUCCESS_TEXT[current.current.role]);
     setTimeout(() => { if (editRef.current) { try { editRef.current.focus(); } catch (e) { /* ignore */ } } }, 0);
   };
@@ -863,7 +972,44 @@ export default function Account() {
     ? 'Submit — get my free page audit'
     : 'Submit — get my free analytics report';
 
+  /* Autosave draft. */
+  useEffect(() => {
+    if (phase !== 'signedIn' || view !== 'form') return;
+    const uid = user && user.id;
+    if (!uid) return;
+    if (hasSubmittedProfile(profile, currentRole) && !editing) return;
+    if (JSON.stringify(form) === JSON.stringify(initialFormRef.current)) return;
+    const draft = { ...form };
+    delete draft.contactEmail;
+    delete draft.whatsapp;
+    try {
+      window.localStorage.setItem('heck-account-draft-' + uid, JSON.stringify(draft));
+      setDraftNote('Draft saved on this device');
+    } catch (e) { /* ignore */ }
+  }, [form, phase, view, user, profile, currentRole, editing]);
+
+  /* Unsaved-changes protection: beforeunload. */
+  useEffect(() => {
+    const isDirty = () => phase === 'signedIn' && view === 'form' && JSON.stringify(form) !== JSON.stringify(initialFormRef.current);
+    const handler = (e) => {
+      if (isDirty()) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [phase, view, form]);
+
   const tier = suggestTier(rcFollowers);
+  const isDirtyForm = () => phase === 'signedIn' && view === 'form' && JSON.stringify(form) !== JSON.stringify(initialFormRef.current);
+  const handleLogout = (btn) => {
+    if (isDirtyForm()) {
+      const ok = window.confirm('You have unsaved changes. Log out anyway?');
+      if (!ok) return;
+    }
+    runLogout(btn);
+  };
 
   return (
     <>
@@ -878,7 +1024,25 @@ export default function Account() {
               <h1 className="account-title" id="account-page-title">My Account</h1>
             </div>
 
-            {phase === 'loading' && <p className="account-loading" id="account-loading">Checking your login…</p>}
+            {phase === 'loading' && (
+              <div className="account-skeleton" aria-busy="true" aria-live="polite">
+                <div className="skeleton-card" aria-hidden="true">
+                  <div className="skeleton-bar skeleton-bar--lg" aria-hidden="true"></div>
+                  <div className="skeleton-bar" aria-hidden="true"></div>
+                  <div className="skeleton-bar skeleton-bar--sm" aria-hidden="true"></div>
+                </div>
+                <p className="account-loading" id="account-loading" role="status">Checking your login…</p>
+              </div>
+            )}
+
+            {phase === 'profileError' && (
+              <div className="account-card account-login" id="account-profile-error">
+                <p className={'account-status is-error'} id="account-profile-error-status" role="status" aria-live="polite">{profileLoadError}</p>
+                <div className="account-actions">
+                  <button className="btn btn-dark" id="account-retry" type="button" onClick={retryProfileLoad} disabled={retryingProfile}>{retryingProfile ? 'Trying again…' : 'Try again'}</button>
+                </div>
+              </div>
+            )}
 
             {phase === 'loggedOut' && (
               <div className="account-card account-login" id="account-login">
@@ -919,6 +1083,7 @@ export default function Account() {
                   </div>
                   <p className="account-email" id="account-email">{profile ? (profile.email || '') : ''}</p>
                   <p className="account-help" id="account-help">{helpText}</p>
+                  {draftNote && <p className="micro-note" id="account-draft-note" role="status" aria-live="polite">{draftNote}</p>}
 
                   <form className="account-form" id="account-form" noValidate onSubmit={onSubmit}>
                     <div className="form-grid">
@@ -945,6 +1110,7 @@ export default function Account() {
                           aria-invalid={errors.handle ? 'true' : undefined}
                           value={form.handle}
                           onChange={onField('handle')}
+                          onBlur={blurField('handle')}
                           ref={handleRef}
                         />
                         <span className="field-error" id="account-handle-error" role="alert" hidden={!errors.handle}>{errors.handle}</span>
@@ -1103,6 +1269,7 @@ export default function Account() {
                           aria-invalid={errors.contactEmail ? 'true' : undefined}
                           value={form.contactEmail}
                           onChange={onField('contactEmail')}
+                          onBlur={blurField('contactEmail')}
                           ref={contactEmailRef}
                         />
                         <span className="field-error" id="account-contact-email-error" role="alert" hidden={!errors.contactEmail}>{errors.contactEmail}</span>
@@ -1121,6 +1288,7 @@ export default function Account() {
                           aria-invalid={errors.whatsapp ? 'true' : undefined}
                           value={form.whatsapp}
                           onChange={onField('whatsapp')}
+                          onBlur={blurField('whatsapp')}
                           ref={whatsappRef}
                         />
                         <span className="field-error" id="account-whatsapp-error" role="alert" hidden={!errors.whatsapp}>{errors.whatsapp}</span>
@@ -1136,7 +1304,7 @@ export default function Account() {
                       <button className="btn btn-dark" id="account-save" type="submit" disabled={busy}>{saveLabel || submitDefault}</button>
                       <button className="btn btn-outline" id="account-cancel" type="button" hidden={!profile || !hasSubmittedProfile(profile, currentRole)} onClick={onCancel}>Cancel</button>
                       <a className="btn btn-outline" id="account-pricing" href="/pricing">Pricing</a>
-                      <button className="btn btn-outline" id="account-logout" type="button" onClick={(e) => runLogout(e.currentTarget)}>Log out</button>
+                      <button className="btn btn-outline" id="account-logout" type="button" onClick={(e) => handleLogout(e.currentTarget)}>Log out</button>
                     </div>
                     <p className={'account-status' + (statusError ? ' is-error' : '')} id="account-status" role="status" aria-live="polite">{status}</p>
                   </form>
@@ -1344,7 +1512,7 @@ export default function Account() {
                   <div className="account-actions">
                     <button className="btn btn-dark" id="account-edit" type="button" onClick={onEdit} ref={editRef}>Edit</button>
                     <a className="btn btn-outline" id="account-pricing-details" href="/pricing">Pricing</a>
-                    <button className="btn btn-outline" id="account-logout-details" type="button" onClick={(e) => runLogout(e.currentTarget)}>Log out</button>
+                    <button className="btn btn-outline" id="account-logout-details" type="button" onClick={(e) => handleLogout(e.currentTarget)}>Log out</button>
                   </div>
                   <p className={'account-status' + (statusError ? ' is-error' : '')} id="account-status-details" role="status" aria-live="polite">{status}</p>
                   <p className="micro-note"><a className="link-gold" href="/#plans">See plans and packages</a></p>

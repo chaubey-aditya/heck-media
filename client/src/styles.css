@@ -1211,6 +1211,38 @@ body.auth-open { overflow: hidden; }
 .account-page [hidden] { display: none !important; }
 .account-title { font-size: clamp(1.9rem, 5vw, 2.8rem); margin: 0 0 0.6rem; }
 .account-loading { color: var(--muted); font-size: 0.92rem; }
+
+/* Skeleton loaders */
+.page-skeleton { min-height: 60vh; padding: 2rem 0; display: grid; gap: 0.9rem; }
+.skeleton-bar {
+  height: 1rem;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--bg-alt, #f2efe6) 0%, var(--line, #e6e1d6) 50%, var(--bg-alt, #f2efe6) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+.skeleton-bar--lg { height: 2rem; width: 60%; }
+.skeleton-bar--sm { width: 40%; }
+.skeleton-card {
+  background: var(--white, #fff);
+  border: 1px solid var(--line, #e6e1d6);
+  border-radius: var(--radius, 12px);
+  padding: 1.2rem;
+  display: grid;
+  gap: 0.7rem;
+}
+.skeleton-card .skeleton-bar { animation: skeleton-pulse 1.4s ease-in-out infinite; }
+@keyframes skeleton-pulse {
+  0% { background-position: 200% 0; opacity: 0.6; }
+  50% { background-position: 0 0; opacity: 1; }
+  100% { background-position: 200% 0; opacity: 0.6; }
+}
+.account-skeleton { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.account-skeleton .skeleton-card { min-height: 120px; }
+
+/* 404 page */
+.not-found-page { padding-top: 3rem; }
+.not-found-line { color: var(--muted); font-size: 0.98rem; margin: 0 0 1.2rem; }
 .account-wrap { display: grid; gap: 1rem; }
 .account-login h2 { font-size: 1.5rem; margin: 0 0 0.35rem; }
 .details-hero {

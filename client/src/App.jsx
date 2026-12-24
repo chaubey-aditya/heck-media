@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import Landing from './components/Landing.jsx';
 const Account = lazy(() => import('./components/Account.jsx'));
+const NotFound = lazy(() => import('./components/NotFound.jsx'));
 const Pricing = lazy(() => import('./components/Pricing.jsx'));
 const Services = lazy(() => import('./components/Services.jsx'));
 const Privacy = lazy(() => import('./components/Privacy.jsx'));
@@ -81,10 +82,21 @@ export default function App() {
   else if (isCookiePolicyPath(path)) page = <CookiePolicy />;
   else if (isAboutPath(path)) page = <About />;
   else if (isContactPath(path)) page = <Contact />;
+  else if (path !== '/' && path !== '') page = <NotFound />;
 
   return (
     <>
-      <Suspense fallback={<div style={{minHeight:'60vh'}} aria-hidden="true" />}>
+      <Suspense fallback={
+        <div className="page-skeleton" aria-busy="true" aria-live="polite">
+          <div className="skeleton-bar skeleton-bar--lg" aria-hidden="true"></div>
+          <div className="skeleton-card" aria-hidden="true">
+            <div className="skeleton-bar" aria-hidden="true"></div>
+            <div className="skeleton-bar skeleton-bar--sm" aria-hidden="true"></div>
+            <div className="skeleton-bar" aria-hidden="true"></div>
+          </div>
+          <span className="sr-only">Loading…</span>
+        </div>
+      }>
         {page}
       </Suspense>
       <CookieBanner />

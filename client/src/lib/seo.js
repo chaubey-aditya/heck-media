@@ -67,14 +67,20 @@ function isAccountPath(path) {
 }
 
 export function applySeo(path) {
-  const { title, description } = getSeo(path);
+  let p = String(path || '').trim();
+  if (p.endsWith('.html')) p = p.slice(0, -5);
+  if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
+  if (!p) p = '/';
+  const known = Object.prototype.hasOwnProperty.call(SEO, p);
+  const seo = known ? (SEO[p] || SEO['/']) : { title: '404 — Page not found | Heck Media', description: (SEO['/'] && SEO['/'].description) || '' };
+  const { title, description } = seo;
   document.title = title;
   setMeta('name', 'description', description);
   setMeta('property', 'og:title', title);
   setMeta('property', 'og:description', description);
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
-  const robots = isAccountPath(path)
+  const robots = (!known || isAccountPath(path))
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1';
   setMeta('name', 'robots', robots);
