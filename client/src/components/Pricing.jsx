@@ -244,6 +244,8 @@ export default function Pricing() {
               <p className="lead">Regular monitoring of your Instagram handle. Pick a billing cycle. Enroll by DM.</p>
             </div>
 
+            <p className="micro-note" style={{ textAlign: 'center', marginBottom: '1rem' }}>No auto-renew. No auto-debit. Cancel anytime by DM or email before renewal — renewal only after your confirmation.</p>
+
             <div className="monitor-grid">
               {MONITOR_PLANS.map((plan) => (
                 <article

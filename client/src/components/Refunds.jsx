@@ -36,7 +36,7 @@ export default function Refunds() {
               <p>Approved refunds go to the original UPI within 5–7 working days.</p>
 
               <h2 className="legal-h">Digital service</h2>
-              <p>This is a digital service. No shipping. No auto-debit or auto-renew. Payment is made on UPI after DM confirmation.</p>
+              <p>This is a digital service. No shipping. No auto-debit or auto-renew. Monitoring can be cancelled anytime by DM or email before renewal, with no cancellation fee. Payment is made on UPI after DM confirmation.</p>
             </div>
           </div>
         </section>

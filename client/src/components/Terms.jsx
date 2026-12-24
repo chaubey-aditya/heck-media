@@ -54,6 +54,12 @@ export default function Terms() {
               <h2 className="legal-h">Pricing and taxes</h2>
               <p>Prices shown are final payable amounts; taxes, if applicable, will be shown before payment confirmation.</p>
 
+              <h2 className="legal-h">Eligibility</h2>
+              <p>You must be 18 years or older to create an account or use our services.</p>
+
+              <h2 className="legal-h">Monitoring plans</h2>
+              <p>Monitoring plans do not auto-renew and there is no auto-debit or e-mandate. Renewal happens only after you confirm and pay. You may cancel monitoring anytime by DM or email before renewal, with no cancellation fee. We will remind and confirm before any renewal payment request.</p>
+
               <h2 className="legal-h">Law and disputes</h2>
               <p>Indian law applies. Disputes are first discussed by email.</p>
             </div>

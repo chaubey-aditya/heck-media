@@ -55,6 +55,12 @@ export default function Privacy() {
 
               <h2 className="legal-h">Age</h2>
               <p>This service is for people aged 18 and above.</p>
+
+              <h2 className="legal-h">Children</h2>
+              <p>Accounts are for adults aged 18 and above. We do not knowingly collect data from children under 18. If a child's data was shared with us, contact the grievance email above and we will delete it.</p>
+
+              <h2 className="legal-h">No session replay</h2>
+              <p>We do not use session-replay or keystroke-recording tools. Analytics loads only after you accept cookies.</p>
             </div>
           </div>
         </section>

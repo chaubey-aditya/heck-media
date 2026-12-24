@@ -74,6 +74,7 @@ export default function AuthModal({ open, mode, onClose, initialMessage, initial
   const [statusError, setStatusError] = useState(false);
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const lastFocus = useRef(null);
@@ -90,6 +91,7 @@ export default function AuthModal({ open, mode, onClose, initialMessage, initial
     setRoleState(getRole());
     setMessage(initialMessage || '', initialError);
     setBusy(false);
+    setAgeConfirmed(false);
     const t = setTimeout(() => { if (closeRef.current) closeRef.current.focus(); }, 0);
     return () => {
       clearTimeout(t);
@@ -117,6 +119,10 @@ export default function AuthModal({ open, mode, onClose, initialMessage, initial
   }, [open, onClose]);
 
   const startGoogle = () => {
+    if (mode === 'signup' && !ageConfirmed) {
+      setMessage('Please confirm you are 18 years or older to create an account.', true);
+      return;
+    }
     setRole(getRole());
     setMessage('');
     if (!configured) {
@@ -140,6 +146,10 @@ export default function AuthModal({ open, mode, onClose, initialMessage, initial
   };
 
   const sendEmail = () => {
+    if (mode === 'signup' && !ageConfirmed) {
+      setMessage('Please confirm you are 18 years or older to create an account.', true);
+      return;
+    }
     const value = String(email || '').trim();
     setMessage('');
     if (!emailRe.test(value)) {
@@ -184,6 +194,13 @@ export default function AuthModal({ open, mode, onClose, initialMessage, initial
         {mode === 'signup' && <RoleChoices role={role} onChange={setRoleState} />}
 
         <p className="micro-note auth-micro">By continuing you agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+
+        {mode === 'signup' && (
+          <label className="micro-note auth-micro" style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', marginTop: '0.4rem' }}>
+            <input type="checkbox" checked={ageConfirmed} onChange={(e) => setAgeConfirmed(e.target.checked)} required aria-required="true" />
+            <span>I confirm I am 18 years or older and agree to the Terms and Privacy Policy.</span>
+          </label>
+        )}
 
         <button className="btn auth-google" id="auth-google" type="button" onClick={startGoogle} disabled={busy}>
           <GoogleIcon />

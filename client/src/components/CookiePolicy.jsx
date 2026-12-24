@@ -61,6 +61,8 @@ export default function CookiePolicy() {
                 </table>
               </div>
 
+              <p>We do not use session-replay or keystroke-recording cookies or tools.</p>
+
               <h2 className="legal-h">5. How you can control cookies</h2>
               <ul className="tick-list">
                 <li><strong>Our banner:</strong> analytics loads only after you tap Accept. If you tap Reject, analytics is not loaded, and you can still use the full site.</li>
