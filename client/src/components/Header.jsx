@@ -46,7 +46,6 @@ export default function Header({ accountPage, pricingPage, servicesPage, innerPa
               <li><a href="#" onClick={(e) => { e.preventDefault(); closeMenu(); setComingSoonOpen(true); }}>Start campaign</a></li>
             </ul>
           </li>
-          <li><a href="/account" onClick={closeMenu}>{signedIn ? 'My Account' : 'Account / Login'}</a></li>
           <li><a href="/about" onClick={closeMenu}>About</a></li>
           <li><a href="/contact" onClick={closeMenu}>Contact</a></li>
         </ul>
