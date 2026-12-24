@@ -1,0 +1,192 @@
+/* Dependency-free smoke test for Heck Media.
+ * Run via: npm test
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(__dirname, '..');
+const distDir = path.join(root, 'dist');
+
+const results = [];
+function record(name, ok, detail) {
+  const status = ok ? 'PASS' : 'FAIL';
+  results.push({ name, ok, detail });
+  console.log(`[${status}] ${name}${detail ? ' - ' + detail : ''}`);
+}
+
+function walk(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  const stack = [dir];
+  while (stack.length) {
+    const cur = stack.pop();
+    let entries = [];
+    try {
+      entries = fs.readdirSync(cur, { withFileTypes: true });
+    } catch (e) {
+      continue;
+    }
+    for (const ent of entries) {
+      const full = path.join(cur, ent.name);
+      if (ent.isDirectory()) stack.push(full);
+      else if (ent.isFile()) out.push(full);
+    }
+  }
+  return out;
+}
+
+async function main() {
+  // 1. dist/index.html exists
+  const indexHtmlPath = path.join(distDir, 'index.html');
+  record('dist/index.html exists', fs.existsSync(indexHtmlPath));
+
+  // 2. dist JS/CSS bundle contains hero hook and @heckmedia.in; no heck_media anywhere in dist
+  const allDistFiles = walk(distDir);
+  const bundleFiles = allDistFiles.filter((f) => /\.(js|css)$/i.test(f));
+  let heroFound = false;
+  let handleFound = false;
+  for (const f of bundleFiles) {
+    let content = '';
+    try {
+      content = fs.readFileSync(f, 'utf8');
+    } catch (e) {
+      continue;
+    }
+    if (content.includes('Target a city')) heroFound = true;
+    if (content.includes('@heckmedia.in')) handleFound = true;
+  }
+  record('dist bundle contains hero hook "Target a city"', heroFound);
+  record('dist bundle contains "@heckmedia.in"', handleFound);
+
+  let heckMediaFound = false;
+  let heckMediaFile = '';
+  for (const f of allDistFiles) {
+    let content = '';
+    try {
+      content = fs.readFileSync(f, 'utf8');
+    } catch (e) {
+      // binary or unreadable; skip text check but still no false positive
+      continue;
+    }
+    if (content.includes('heck_media')) {
+      heckMediaFound = true;
+      heckMediaFile = path.relative(root, f);
+      break;
+    }
+  }
+  record('no "heck_media" anywhere in dist', !heckMediaFound,
+    heckMediaFound ? 'found in ' + heckMediaFile : '');
+
+  // 3. vercel.json valid + /assets cache immutable + account no-store
+  const vercelPath = path.join(root, 'vercel.json');
+  let vercel = null;
+  let vercelValid = false;
+  try {
+    vercel = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
+    vercelValid = true;
+  } catch (e) {
+    vercelValid = false;
+  }
+  record('vercel.json valid JSON', vercelValid);
+
+  const headers = (vercel && Array.isArray(vercel.headers)) ? vercel.headers : [];
+  const assetsRule = headers.find((h) => h && h.source === '/assets/(.*)');
+  const assetsImmutable = !!assetsRule && Array.isArray(assetsRule.headers) &&
+    assetsRule.headers.some((x) => x && x.key === 'Cache-Control' && /immutable/i.test(String(x.value || '')));
+  record('/assets cache immutable header', assetsImmutable);
+
+  const accountSources = ['/account', '/account.html'];
+  let accountNoStoreOk = true;
+  for (const src of accountSources) {
+    const rule = headers.find((h) => h && h.source === src);
+    const ok = !!rule && Array.isArray(rule.headers) &&
+      rule.headers.some((x) => x && x.key === 'Cache-Control' && String(x.value || '').toLowerCase().includes('no-store'));
+    if (!ok) accountNoStoreOk = false;
+  }
+  record('account no-store header', accountNoStoreOk);
+
+  // 4. start server/app.js on ephemeral port, health + invalid JSON
+  const require = createRequire(import.meta.url);
+  let server = null;
+  let port = null;
+  let serverStarted = false;
+  try {
+    const app = require(path.join(root, 'server', 'app.js'));
+    server = app.listen(0);
+    await new Promise((resolve, reject) => {
+      server.on('listening', resolve);
+      server.on('error', reject);
+    });
+    port = server.address().port;
+    serverStarted = true;
+  } catch (e) {
+    serverStarted = false;
+  }
+  record('server/app.js starts on ephemeral port', serverStarted,
+    serverStarted ? 'port ' + port : 'failed to start');
+
+  if (serverStarted) {
+    // GET /api/health -> 200
+    let healthStatus = 0;
+    try {
+      healthStatus = await new Promise((resolve, reject) => {
+        const req = http.get(`http://127.0.0.1:${port}/api/health`, (res) => {
+          res.resume();
+          resolve(res.statusCode);
+        });
+        req.on('error', reject);
+      });
+    } catch (e) {
+      healthStatus = 0;
+    }
+    record('GET /api/health returns 200', healthStatus === 200, 'status ' + healthStatus);
+
+    // POST invalid JSON to /api/check-handle -> 400
+    let postStatus = 0;
+    try {
+      postStatus = await new Promise((resolve, reject) => {
+        const data = '{invalid json';
+        const req = http.request({
+          hostname: '127.0.0.1',
+          port,
+          path: '/api/check-handle',
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Content-Length': Buffer.byteLength(data)
+          }
+        }, (res) => {
+          res.resume();
+          resolve(res.statusCode);
+        });
+        req.on('error', reject);
+        req.write(data);
+        req.end();
+      });
+    } catch (e) {
+      postStatus = 0;
+    }
+    record('POST invalid JSON to /api/check-handle returns 400', postStatus === 400, 'status ' + postStatus);
+  } else {
+    record('GET /api/health returns 200', false, 'server not started');
+    record('POST invalid JSON to /api/check-handle returns 400', false, 'server not started');
+  }
+
+  if (server) {
+    await new Promise((resolve) => server.close(resolve));
+  }
+
+  const failed = results.filter((r) => !r.ok).length;
+  console.log('');
+  console.log(`Smoke test: ${results.length - failed}/${results.length} passed` + (failed ? `, ${failed} failed` : ''));
+  process.exit(failed ? 1 : 0);
+}
+
+main().catch((err) => {
+  console.error(err && err.stack ? err.stack : err);
+  process.exit(1);
+});

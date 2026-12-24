@@ -35,6 +35,18 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '32kb' }));
 
+/* JSON parse / body size errors must be handled immediately after express.json(),
+ * otherwise they fall through and surface as 500. Keep detail out of responses. */
+app.use(function (err, req, res, next) {
+  if (err && (err.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400))) {
+    return res.status(400).json({ error: 'Invalid request' });
+  }
+  if (err && err.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Request too large' });
+  }
+  return next(err);
+});
+
 /* General API limiter. The check-handle route keeps its own stricter
  * 10 req/min token bucket with Retry-After. */
 const apiLimiter = rateLimit({
@@ -69,14 +81,8 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(distDir, 'index.html'));
 });
 
-/* JSON error handler: no stack or internal detail. */
+/* Generic error handler: no stack or internal detail. */
 app.use(function (err, req, res, next) {
-  if (err && (err.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400))) {
-    return res.status(400).json({ error: 'Invalid request' });
-  }
-  if (err && err.type === 'entity.too.large') {
-    return res.status(413).json({ error: 'Request too large' });
-  }
   return res.status(500).json({ error: 'Server error' });
 });
 
