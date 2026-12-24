@@ -18,7 +18,24 @@ export const configured = urlOk && keyOk;
 /* Google and email logins always return to the account page.
  * Use /account.html because that address is in the Supabase allowlist.
  */
-export const ACCOUNT_URL = window.location.origin + '/account.html';
+const ALLOWED_ORIGINS = new Set([
+  'https://heckmedia.in',
+  'https://www.heckmedia.in',
+  'https://heck-media.vercel.app'
+]);
+
+function isAllowedOrigin(origin) {
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  try {
+    const u = new URL(origin);
+    if (u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) return true;
+  } catch (e) {
+    return false;
+  }
+  return false;
+}
+
+export const ACCOUNT_URL = (isAllowedOrigin(window.location.origin) ? window.location.origin : 'https://heckmedia.in') + '/account.html';
 
 export const ROLE_KEY = 'heck-account-role';
 export const TABLES = { influencer: 'profiles_influencers', business: 'profiles_businesses' };
