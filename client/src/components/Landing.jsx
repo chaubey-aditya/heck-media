@@ -223,8 +223,8 @@ function HeroVisual() {
           <p className="hero-slogan">Regional creators.<br /><em>Transparent deals.</em></p>
           <p className="lead">Managed nano and micro creator packages with transparent fees, written terms and creators paid within 7 days.</p>
           <div className="cta-row">
-            <a className="btn btn-dark btn-magnetic" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a creator (opens in a new tab)" string="magnetic" string-id="hero-join" string-strength="0.35" string-radius="150">DM JOIN on Instagram</a>
-            <a className="btn btn-outline btn-magnetic" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM for a brand campaign (opens in a new tab)" string="magnetic" string-id="hero-brand" string-strength="0.35" string-radius="150">DM BRAND on Instagram</a>
+            <a className="btn btn-dark btn-magnetic" href="https://ig.me/m/heckmedia.in?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a creator (opens in a new tab)" string="magnetic" string-id="hero-join" string-strength="0.35" string-radius="150">DM JOIN on Instagram</a>
+            <a className="btn btn-outline btn-magnetic" href="https://ig.me/m/heckmedia.in?text=BRAND" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM for a brand campaign (opens in a new tab)" string="magnetic" string-id="hero-brand" string-strength="0.35" string-radius="150">DM BRAND on Instagram</a>
           </div>
           <p className="micro-note">No upfront fee for creators. No invented numbers. Just clear terms.</p>
           <p className="micro-note">Tap JOIN or BRAND — it opens our Instagram DM.</p>
@@ -274,7 +274,7 @@ const SWIPE_CARDS = [
     heading: 'Book a 1:1 free consultancy',
     text: 'Talk to us one to one about your brand goal. We will suggest the right creator mix, package type and next step. No pressure and no rush.',
     ticks: ['Free 1:1 meeting for brands', 'Clear advice on creators and package type', 'Decide only when it feels right'],
-    cta: { href: 'https://ig.me/m/heck_media?text=BRAND', label: 'Book free consultancy', aria: 'Book a free 1:1 consultancy by opening a Heck Media Instagram DM for brands (opens in a new tab)' }
+    cta: { href: 'https://ig.me/m/heckmedia.in?text=BRAND', label: 'Book free consultancy', aria: 'Book a free 1:1 consultancy by opening a Heck Media Instagram DM for brands (opens in a new tab)' }
   },
   {
     key: 'analytics',
@@ -284,7 +284,7 @@ const SWIPE_CARDS = [
     heading: 'Get a one-time free analytics report',
     text: 'Send JOIN and we will look at your creator profile. You get a one-time free analytics report with clear, honest next steps for your content and rates.',
     ticks: ['One-time free report for creators', 'Simple notes on views, content and rates', 'No upfront fee and no obligation'],
-    cta: { href: 'https://ig.me/m/heck_media?text=JOIN', label: 'Get free analytics report', aria: 'Request a free analytics report by opening a Heck Media Instagram DM for creators (opens in a new tab)' }
+    cta: { href: 'https://ig.me/m/heckmedia.in?text=JOIN', label: 'Get free analytics report', aria: 'Request a free analytics report by opening a Heck Media Instagram DM for creators (opens in a new tab)' }
   },
   {
     key: 'earn',
@@ -295,7 +295,7 @@ const SWIPE_CARDS = [
     chips: ['Paid for every collab', 'Payouts to UPI or bank'],
     text: 'Join free. You keep 80% of every deal Heck Media brings you, and you pay 20% commission only on those deals. No upfront fee.',
     footnote: '*Illustrative example only, not a client result or a promise. Earnings depend on creator performance, profile, niche, views and brand deals. Not guaranteed.',
-    cta: { href: 'https://ig.me/m/heck_media?text=JOIN', label: 'DM JOIN on Instagram', aria: 'Join Heck Media as a creator by opening an Instagram DM (opens in a new tab)' }
+    cta: { href: 'https://ig.me/m/heckmedia.in?text=JOIN', label: 'DM JOIN on Instagram', aria: 'Join Heck Media as a creator by opening an Instagram DM (opens in a new tab)' }
   },
   {
     key: 'managed',
@@ -311,7 +311,7 @@ const SWIPE_CARDS = [
       'Zero upfront fee and non-exclusive',
       '20% commission only on deals we bring'
     ],
-    cta: { href: 'https://ig.me/m/heck_media?text=JOIN', label: 'DM JOIN on Instagram', aria: 'Join Heck Media as a creator by opening an Instagram DM (opens in a new tab)' }
+    cta: { href: 'https://ig.me/m/heckmedia.in?text=JOIN', label: 'DM JOIN on Instagram', aria: 'Join Heck Media as a creator by opening an Instagram DM (opens in a new tab)' }
   }
 ];
 
@@ -538,7 +538,7 @@ export default function Landing() {
               <p className="eyebrow">For Creators</p>
               <h2 id="influencers-title">You keep more. We bring the deals.</h2>
               <p className="lead">For regional nano and micro creators who want brand work without confusing contracts or late payments.</p>
-              <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a creator (opens in a new tab)">DM JOIN on Instagram</a>
+              <a className="btn btn-dark" href="https://ig.me/m/heckmedia.in?text=JOIN" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM to join as a creator (opens in a new tab)">DM JOIN on Instagram</a>
             </div>
             <ul className="feature-grid">
               <li className="feature"><h3>Zero upfront fee</h3><p>You pay nothing to join or to be matched.</p></li>
@@ -559,7 +559,7 @@ export default function Landing() {
               <p className="eyebrow">For Brands</p>
               <h2 id="brands-title">Regional reach, handled end to end.</h2>
               <p className="lead">One contract and one invoice for a package of reviewed regional creators.</p>
-              <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM for a brand campaign (opens in a new tab)">DM BRAND on Instagram</a>
+              <a className="btn btn-dark" href="https://ig.me/m/heckmedia.in?text=BRAND" target="_blank" rel="noopener noreferrer" aria-label="Open a Heck Media Instagram DM for a brand campaign (opens in a new tab)">DM BRAND on Instagram</a>
             </div>
             <ul className="feature-grid two">
               <li className="feature"><h3>One contract, one invoice</h3><p>We handle creator coordination so your team talks to one partner.</p></li>
@@ -661,8 +661,8 @@ export default function Landing() {
               <h3>We're onboarding our first pilot creators and brands.</h3>
               <p>Real case studies will be published here with permission after our first campaigns.</p>
               <div className="cta-row center-row">
-                <a className="btn btn-dark" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer">DM JOIN on Instagram</a>
-                <a className="btn btn-outline" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer">DM BRAND on Instagram</a>
+                <a className="btn btn-dark" href="https://ig.me/m/heckmedia.in?text=JOIN" target="_blank" rel="noopener noreferrer">DM JOIN on Instagram</a>
+                <a className="btn btn-outline" href="https://ig.me/m/heckmedia.in?text=BRAND" target="_blank" rel="noopener noreferrer">DM BRAND on Instagram</a>
               </div>
             </div>
           </div>
@@ -698,7 +698,7 @@ export default function Landing() {
                 <li><strong>For brands:</strong> reviewed regional creators, one contract and one invoice, brief and approval support, ASCI disclosure checks, honest outcome reports, and a 25% management fee shown separately from creator spend.</li>
                 <li><strong>Package types:</strong> Starter creator bundle, Growth bundle and Launch bundle. Each is described by what it includes. Price is decided with you after we understand your goal — no rush.</li>
                 <li><strong>Free ways to start:</strong> a 1:1 free consultancy for brands and a one-time free analytics report for creators.</li>
-                <li><strong>How to start:</strong> send <strong>JOIN</strong> (creators) or <strong>BRAND</strong> (brands) in an Instagram DM to <a className="link-gold" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">@heck_media on Instagram (opens in a new tab)</a>, or visit <a className="link-gold" href="https://heckmedia.in/">heckmedia.in</a>.</li>
+                <li><strong>How to start:</strong> send <strong>JOIN</strong> (creators) or <strong>BRAND</strong> (brands) in an Instagram DM to <a className="link-gold" href="https://instagram.com/heckmedia.in" target="_blank" rel="noopener noreferrer">@heckmedia.in on Instagram (opens in a new tab)</a>, or visit <a className="link-gold" href="https://heckmedia.in/">heckmedia.in</a>.</li>
               </ul>
               <p className="micro-note">Ask about services, package types, percentages, free consultancy, the free analytics report or how to join. No internal or private details are shared.</p>
             </div>
@@ -713,17 +713,17 @@ export default function Landing() {
               <h2 id="links-title">One tap. Pick your side.</h2>
             </div>
             <div className="hub">
-              <a className="hub-btn reveal" href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">
+              <a className="hub-btn reveal" href="https://instagram.com/heckmedia.in" target="_blank" rel="noopener noreferrer">
                 <span className="hub-label">Instagram profile</span>
-                <span className="hub-sub">@heck_media</span>
+                <span className="hub-sub">@heckmedia.in</span>
                 <span className="hub-arrow" aria-hidden="true">→</span>
               </a>
-              <a className="hub-btn reveal" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer">
+              <a className="hub-btn reveal" href="https://ig.me/m/heckmedia.in?text=JOIN" target="_blank" rel="noopener noreferrer">
                 <span className="hub-label">DM JOIN on Instagram</span>
                 <span className="hub-sub">For creators. Send the word JOIN.</span>
                 <span className="hub-arrow" aria-hidden="true">→</span>
               </a>
-              <a className="hub-btn reveal" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer">
+              <a className="hub-btn reveal" href="https://ig.me/m/heckmedia.in?text=BRAND" target="_blank" rel="noopener noreferrer">
                 <span className="hub-label">DM BRAND on Instagram</span>
                 <span className="hub-sub">For brands. Send the word BRAND.</span>
                 <span className="hub-arrow" aria-hidden="true">→</span>
@@ -762,8 +762,8 @@ export default function Landing() {
             <h2 id="final-title">Ready to work with clear terms?</h2>
             <p className="lead light">Creators send JOIN. Brands send BRAND. We reply on Instagram.</p>
             <div className="cta-row center-row">
-              <a className="btn btn-gold" href="https://ig.me/m/heck_media?text=JOIN" target="_blank" rel="noopener noreferrer">DM JOIN on Instagram</a>
-              <a className="btn btn-light" href="https://ig.me/m/heck_media?text=BRAND" target="_blank" rel="noopener noreferrer">DM BRAND on Instagram</a>
+              <a className="btn btn-gold" href="https://ig.me/m/heckmedia.in?text=JOIN" target="_blank" rel="noopener noreferrer">DM JOIN on Instagram</a>
+              <a className="btn btn-light" href="https://ig.me/m/heckmedia.in?text=BRAND" target="_blank" rel="noopener noreferrer">DM BRAND on Instagram</a>
             </div>
           </div>
         </section>

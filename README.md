@@ -26,7 +26,7 @@ vercel.json      Build, rewrites, headers, function maxDuration
 
 ## Features
 
-- **Landing page (`/`)**: all live sections — hero with 3D cards and gold dust, trust strip, swipe cards, creators, brands, how it works, pricing (20% / 25% and example maths), plans and packages, proof and examples, niches, about, link hub, FAQ, final call to action. Login and sign up modal. Links: JOIN `https://ig.me/m/heck_media?text=JOIN`, BRAND `https://ig.me/m/heck_media?text=BRAND`.
+- **Landing page (`/`)**: all live sections — hero with 3D cards and gold dust, trust strip, swipe cards, creators, brands, how it works, pricing (20% / 25% and example maths), plans and packages, proof and examples, niches, about, link hub, FAQ, final call to action. Login and sign up modal. Links: JOIN `https://ig.me/m/heckmedia.in?text=JOIN`, BRAND `https://ig.me/m/heckmedia.in?text=BRAND`.
 - **Account page (`/account`)**: Google sign-in via Supabase with an account type selector (Influencer / Business). Profile rows use `profiles_influencers` and `profiles_businesses`. Public / Private selector, private account notice with DM screenshots button, details card with Edit and Log out. Success messages match the live site. Column-missing fallback still works if `submitted_at` / `report_status` are not in the table yet.
 - **Chatbot**: same guided prewritten answers, guardrails, and suggestion flow. No external API.
 - **API**:
@@ -63,7 +63,7 @@ Quick API checks:
 
 ```bash
 curl http://localhost:3000/api/health
-curl "http://localhost:3000/api/check-handle?username=heck_media"
+curl "http://localhost:3000/api/check-handle?username=heckmedia.in"
 curl -i "http://localhost:3000/api/check-handle?username=bad handle"
 ```
 

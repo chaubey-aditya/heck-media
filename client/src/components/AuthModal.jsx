@@ -54,8 +54,8 @@ export function SetupNote() {
   return (
     <div className="auth-setup" id="auth-setup-note">
       <p className="auth-setup-title">Login is temporarily unavailable</p>
-      <p>Login is temporarily unavailable. Please DM @heck_media on Instagram meanwhile.</p>
-      <a className="btn btn-dark btn-sm" href={supportUrl || 'https://ig.me/m/heck_media'} target="_blank" rel="noopener noreferrer">DM @heck_media</a>
+      <p>Login is temporarily unavailable. Please DM @heckmedia.in on Instagram meanwhile.</p>
+      <a className="btn btn-dark btn-sm" href={supportUrl || 'https://ig.me/m/heckmedia.in'} target="_blank" rel="noopener noreferrer">DM @heckmedia.in</a>
     </div>
   );
 }

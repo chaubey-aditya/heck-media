@@ -15,7 +15,7 @@ const MONITOR_PLANS = [
     per: '/month',
     total: '₹299/month',
     enroll: 'MONITOR MONTHLY',
-    dmHref: 'https://ig.me/m/heck_media?text=MONITOR%20MONTHLY'
+    dmHref: 'https://ig.me/m/heckmedia.in?text=MONITOR%20MONTHLY'
   },
   {
     id: 'quarterly',
@@ -26,7 +26,7 @@ const MONITOR_PLANS = [
     per: '/month',
     total: '₹717/quarter',
     enroll: 'MONITOR QUARTERLY',
-    dmHref: 'https://ig.me/m/heck_media?text=MONITOR%20QUARTERLY'
+    dmHref: 'https://ig.me/m/heckmedia.in?text=MONITOR%20QUARTERLY'
   },
   {
     id: 'annual',
@@ -37,7 +37,7 @@ const MONITOR_PLANS = [
     per: '/month',
     total: '₹2,148/year',
     enroll: 'MONITOR ANNUAL',
-    dmHref: 'https://ig.me/m/heck_media?text=MONITOR%20ANNUAL'
+    dmHref: 'https://ig.me/m/heckmedia.in?text=MONITOR%20ANNUAL'
   }
 ];
 
@@ -226,7 +226,7 @@ export default function Pricing() {
                   <li>Posting plan</li>
                 </ul>
                 <div className="pricing-action">
-                  <a className="btn btn-gold" id="plan-report-enroll" href="https://ig.me/m/heck_media" target="_blank" rel="noopener noreferrer">Enroll — ₹37</a>
+                  <a className="btn btn-gold" id="plan-report-enroll" href="https://ig.me/m/heckmedia.in" target="_blank" rel="noopener noreferrer">Enroll — ₹37</a>
                   <p className="pricing-helper">Send &quot;37 REPORT&quot; in DM to enroll and pay via UPI.</p>
                 </div>
               </article>

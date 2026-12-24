@@ -26,7 +26,7 @@ export default function About() {
               <h2>Pilot stage</h2>
               <p>Honest early-stage note: Heck Media is in a pilot stage and is onboarding its first pilot creators and brands. Real case studies will be published with permission after first campaigns.</p>
               <h2>Contact</h2>
-              <p>Contact: <a href="mailto:adi.personal.works27@gmail.com">adi.personal.works27@gmail.com</a>, +91 7827813368, <a href="https://instagram.com/heck_media" target="_blank" rel="noopener noreferrer">@heck_media on Instagram</a>.</p>
+              <p>Contact: <a href="mailto:adi.personal.works27@gmail.com">adi.personal.works27@gmail.com</a>, +91 7827813368, <a href="https://instagram.com/heckmedia.in" target="_blank" rel="noopener noreferrer">@heckmedia.in on Instagram</a>.</p>
             </div>
           </div>
         </section>

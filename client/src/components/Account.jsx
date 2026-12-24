@@ -1443,7 +1443,7 @@ export default function Account() {
                       <p className="details-handle">
                         <a
                           id="details-handle-link"
-                          href={handleValue ? 'https://instagram.com/' + encodeURIComponent(handleValue) : 'https://instagram.com/heck_media'}
+                          href={handleValue ? 'https://instagram.com/' + encodeURIComponent(handleValue) : 'https://instagram.com/heckmedia.in'}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -1615,8 +1615,8 @@ export default function Account() {
                       <li>Audience (top cities + age/gender)</li>
                     </ol>
                     <p><strong>Please don't share your password or any OTP — screenshots only.</strong></p>
-                    <p className="private-notice-follow">Follow @heck_media so we can reply to your DM.</p>
-                    <a className="btn btn-dark private-notice-btn" href="https://ig.me/m/heck_media" target="_blank" rel="noopener noreferrer">Send screenshots in Instagram DM</a>
+                    <p className="private-notice-follow">Follow @heckmedia.in so we can reply to your DM.</p>
+                    <a className="btn btn-dark private-notice-btn" href="https://ig.me/m/heckmedia.in" target="_blank" rel="noopener noreferrer">Send screenshots in Instagram DM</a>
                   </div>
 
                   {saveColumnMissing && (

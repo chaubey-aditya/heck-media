@@ -17,7 +17,7 @@ const SEO = {
   },
   '/contact': {
     title: 'Contact Heck Media | Creator Management Agency',
-    description: 'Talk to Heck Media about creator campaigns, brand deals or a free consultancy. Email adi.personal.works27@gmail.com, call +91 7827813368, or DM @heck_media.'
+    description: 'Talk to Heck Media about creator campaigns, brand deals or a free consultancy. Email adi.personal.works27@gmail.com, call +91 7827813368, or DM @heckmedia.in.'
   },
   '/privacy': {
     title: 'Privacy Policy | Heck Media',

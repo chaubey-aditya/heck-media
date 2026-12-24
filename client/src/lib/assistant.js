@@ -2,14 +2,14 @@
    No external API, no data collection, no storage beyond the current page session. */
 
 export const LINKS = {
-  join: { label: 'DM JOIN on Instagram', href: 'https://ig.me/m/heck_media?text=JOIN' },
-  brand: { label: 'DM BRAND on Instagram', href: 'https://ig.me/m/heck_media?text=BRAND' },
-  instagram: { label: 'Instagram @heck_media', href: 'https://instagram.com/heck_media' },
+  join: { label: 'DM JOIN on Instagram', href: 'https://ig.me/m/heckmedia.in?text=JOIN' },
+  brand: { label: 'DM BRAND on Instagram', href: 'https://ig.me/m/heckmedia.in?text=BRAND' },
+  instagram: { label: 'Instagram @heckmedia.in', href: 'https://instagram.com/heckmedia.in' },
   pricing: { label: 'View monitoring plans', href: '/pricing' },
-  report_37: { label: 'Enroll — Rs37', href: 'https://ig.me/m/heck_media?text=37%20REPORT' },
-  monitor_monthly: { label: 'Enroll — Monthly', href: 'https://ig.me/m/heck_media?text=MONITOR%20MONTHLY' },
-  monitor_quarterly: { label: 'Enroll — Quarterly', href: 'https://ig.me/m/heck_media?text=MONITOR%20QUARTERLY' },
-  monitor_annual: { label: 'Enroll — Annual', href: 'https://ig.me/m/heck_media?text=MONITOR%20ANNUAL' }
+  report_37: { label: 'Enroll — Rs37', href: 'https://ig.me/m/heckmedia.in?text=37%20REPORT' },
+  monitor_monthly: { label: 'Enroll — Monthly', href: 'https://ig.me/m/heckmedia.in?text=MONITOR%20MONTHLY' },
+  monitor_quarterly: { label: 'Enroll — Quarterly', href: 'https://ig.me/m/heckmedia.in?text=MONITOR%20QUARTERLY' },
+  monitor_annual: { label: 'Enroll — Annual', href: 'https://ig.me/m/heckmedia.in?text=MONITOR%20ANNUAL' }
 };
 
 export const INITIAL_QUESTIONS = ['about', 'pricing', 'free_report'];

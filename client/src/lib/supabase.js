@@ -5,7 +5,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const DEFAULT_URL = 'https://xdpbarrqqasmsnwtkryi.supabase.co';
 const DEFAULT_KEY = 'sb_publishable_JvxGvkBje8peSxsAy9keWA_yGOkVaqu';
-const DEFAULT_SUPPORT = 'https://ig.me/m/heck_media';
+const DEFAULT_SUPPORT = 'https://ig.me/m/heckmedia.in';
 
 export const supabaseUrl = String(import.meta.env.VITE_SUPABASE_URL || DEFAULT_URL).trim().replace(/\/+$/, '');
 export const supabaseKey = String(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || DEFAULT_KEY).trim();
@@ -39,7 +39,7 @@ export const ACCOUNT_URL = (isAllowedOrigin(window.location.origin) ? window.loc
 
 export const ROLE_KEY = 'heck-account-role';
 export const TABLES = { influencer: 'profiles_influencers', business: 'profiles_businesses' };
-export const SETUP_TEXT = 'Login is temporarily unavailable. Please DM @heck_media on Instagram meanwhile.';
+export const SETUP_TEXT = 'Login is temporarily unavailable. Please DM @heckmedia.in on Instagram meanwhile.';
 
 let clientPromise = null;
 export function getClient() {
@@ -88,8 +88,8 @@ export function parseHandle(raw) {
 export const handleRe = /^(?=.*[A-Za-z0-9])[A-Za-z0-9._]{1,30}$/;
 
 export const SUCCESS_TEXT = {
-  influencer: 'Submitted successfully. Your free analytics report will be sent to your Instagram DM. Please make sure your DMs are open and follow @heck_media so we can reach you.',
-  business: 'Submitted successfully. Your free page audit will be sent to your Instagram DM. Please make sure your DMs are open and follow @heck_media so we can reach you.'
+  influencer: 'Submitted successfully. Your free analytics report will be sent to your Instagram DM. Please make sure your DMs are open and follow @heckmedia.in so we can reach you.',
+  business: 'Submitted successfully. Your free page audit will be sent to your Instagram DM. Please make sure your DMs are open and follow @heckmedia.in so we can reach you.'
 };
 
 export function urlAuthError() {
