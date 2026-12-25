@@ -456,8 +456,9 @@ export default function Landing() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('auth') === 'signup') {
-      setModal({ open: true, mode: 'signup', message: '', error: false });
+    const authParam = params.get('auth');
+    if (authParam === 'signup' || authParam === 'login') {
+      setModal({ open: true, mode: authParam === 'signup' ? 'signup' : 'login', message: '', error: false });
       params.delete('auth');
       const newSearch = params.toString();
       const newUrl = window.location.pathname + (newSearch ? '?' + newSearch : '') + window.location.hash;

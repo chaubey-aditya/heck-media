@@ -50,9 +50,21 @@ export default function Header({ accountPage, pricingPage, servicesPage, innerPa
           <li><a href="/contact" onClick={closeMenu}>Contact</a></li>
         </ul>
         <div className="nav-actions">
-          {inner ? (
+          {accountPage ? (
+            null
+          ) : (innerPage || pricingPage || servicesPage) ? (
             <>
-              <a className="btn btn-outline btn-sm nav-auth-btn" href="/">Home</a>
+              {!signedIn && (
+                <>
+                  <a className="btn btn-outline btn-sm nav-auth-btn" id="nav-login" href="/?auth=login">Log in</a>
+                  <a className="btn btn-dark btn-sm nav-auth-btn" id="nav-signup" href="/?auth=signup">Sign up</a>
+                </>
+              )}
+              {signedIn && (
+                <>
+                  <a className="btn btn-outline btn-sm nav-auth-btn" id="nav-account" href="/account">My Account</a>
+                </>
+              )}
             </>
           ) : (
             <>
