@@ -87,6 +87,29 @@ async function main() {
   record('no "heck_media" anywhere in dist', !heckMediaFound,
     heckMediaFound ? 'found in ' + heckMediaFile : '');
 
+  // favicon + manifest files at dist root
+  const faviconFiles = [
+    'favicon.ico',
+    'favicon-48x48.png',
+    'favicon-96x96.png',
+    'favicon-192x192.png',
+    'favicon-512x512.png',
+    'apple-touch-icon.png',
+    'site.webmanifest'
+  ];
+  for (const f of faviconFiles) {
+    record(`dist/${f} exists`, fs.existsSync(path.join(distDir, f)));
+  }
+
+  // dist/index.html references favicon + manifest
+  if (fs.existsSync(indexHtmlPath)) {
+    const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+    record('dist/index.html references /favicon.ico', indexHtml.includes('/favicon.ico'));
+    record('dist/index.html references /favicon-96x96.png', indexHtml.includes('/favicon-96x96.png'));
+    record('dist/index.html references /apple-touch-icon.png', indexHtml.includes('/apple-touch-icon.png'));
+    record('dist/index.html references /site.webmanifest', indexHtml.includes('/site.webmanifest'));
+  }
+
   // 3. vercel.json valid + /assets cache immutable + account no-store
   const vercelPath = path.join(root, 'vercel.json');
   let vercel = null;
