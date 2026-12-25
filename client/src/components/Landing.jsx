@@ -678,30 +678,13 @@ export default function Landing() {
             <ul className="niche-grid">
               <li className="niche reveal"><span className="niche-mark" aria-hidden="true">01</span><h3>Beauty &amp; grooming</h3><p>Skincare, makeup, hair and personal care.</p></li>
               <li className="niche reveal"><span className="niche-mark" aria-hidden="true">02</span><h3>Fashion</h3><p>Everyday style, regional wear and accessories.</p></li>
-              <li className="niche reveal"><span className="niche-mark" aria-hidden="true">03</span><h3>Lifestyle</h3><p>Home, wellness, tech and daily life.</p></li>
+              <li className="niche reveal"><span className="niche-mark" aria-hidden="true">03</span><h3>Lifestyle</h3><p>Home, daily life and personal routines.</p></li>
               <li className="niche reveal"><span className="niche-mark" aria-hidden="true">04</span><h3>Food &amp; local</h3><p>Cafes, snacks, restaurants and city finds.</p></li>
+              <li className="niche reveal"><span className="niche-mark" aria-hidden="true">05</span><h3>Fitness &amp; wellness</h3><p>Workouts, yoga, nutrition and healthy routines.</p></li>
+              <li className="niche reveal"><span className="niche-mark" aria-hidden="true">06</span><h3>Travel &amp; city</h3><p>City guides, stays, experiences and local discoveries.</p></li>
+              <li className="niche reveal"><span className="niche-mark" aria-hidden="true">07</span><h3>Parenting &amp; family</h3><p>Family life, kids, home routines and everyday parenting.</p></li>
+              <li className="niche reveal"><span className="niche-mark" aria-hidden="true">08</span><h3>Tech &amp; gadgets</h3><p>Phones, apps, gadgets and useful everyday tech.</p></li>
             </ul>
-          </div>
-        </section>
-
-        {/* ABOUT HECK MEDIA */}
-        <section className="section reveal" id="about" aria-labelledby="about-title">
-          <div className="container narrow">
-            <div className="section-head center">
-              <p className="eyebrow">About Heck Media</p>
-              <h2 id="about-title">What Heck Media is</h2>
-            </div>
-            <div className="about-card">
-              <p><strong>Heck Media</strong> is an AI-Powered Creative Influencer Management Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle and food, and connects them with brands and local businesses.</p>
-              <ul className="tick-list">
-                <li><strong>For creators:</strong> free to join, 20% commission only on deals Heck Media brings, 80% kept, non-exclusive, written terms first, paid within 7 days after approval.</li>
-                <li><strong>For brands:</strong> reviewed regional creators, one contract and one invoice, brief and approval support, ASCI disclosure checks, honest outcome reports, and a 25% management fee shown separately from creator spend.</li>
-                <li><strong>Package types:</strong> Starter creator bundle, Growth bundle and Launch bundle. Each is described by what it includes. Price is decided with you after we understand your goal — no rush.</li>
-                <li><strong>Free ways to start:</strong> a 1:1 free consultancy for brands and a one-time free analytics report for creators.</li>
-                <li><strong>How to start:</strong> send <strong>JOIN</strong> (creators) or <strong>BRAND</strong> (brands) in an Instagram DM to <a className="link-gold" href="https://instagram.com/heckmedia.in" target="_blank" rel="noopener noreferrer">@heckmedia.in on Instagram (opens in a new tab)</a>, or visit <a className="link-gold" href="https://heckmedia.in/">heckmedia.in</a>.</li>
-              </ul>
-              <p className="micro-note">Ask about services, package types, percentages, free consultancy, the free analytics report or how to join. No internal or private details are shared.</p>
-            </div>
           </div>
         </section>
 

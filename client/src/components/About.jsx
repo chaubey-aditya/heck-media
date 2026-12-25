@@ -18,9 +18,18 @@ export default function About() {
             </div>
             <div className="about-card">
               <h2>What we do</h2>
-              <p><strong>Heck Media</strong> is an AI-Powered Creative Influencer Management Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle and food, and connects them with brands and local businesses.</p>
+              <p><strong>Heck Media</strong> is an AI-Powered Creative Influencer Management Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle, food, fitness, travel, parenting and tech, and connects them with brands and local businesses.</p>
               <h2>How we charge</h2>
               <p>Model: creators pay a 20% commission only on deals Heck Media brings; brands pay a 25% management fee shown separately. Written terms first. Creators paid within 7 days after content approval and brand payment received. Non-exclusive.</p>
+              <h2>Who we help</h2>
+              <ul className="tick-list">
+                <li><strong>For creators:</strong> free to join, 20% commission only on deals Heck Media brings, 80% kept, non-exclusive, written terms first, paid within 7 days after approval.</li>
+                <li><strong>For brands:</strong> reviewed regional creators, one contract and one invoice, brief and approval support, ASCI disclosure checks, honest outcome reports, and a 25% management fee shown separately from creator spend.</li>
+                <li><strong>Package types:</strong> Starter creator bundle, Growth bundle and Launch bundle. Each is described by what it includes. Price is decided with you after we understand your goal — no rush.</li>
+                <li><strong>Free ways to start:</strong> a 1:1 free consultancy for brands and a one-time free analytics report for creators.</li>
+                <li><strong>How to start:</strong> send <strong>JOIN</strong> (creators) or <strong>BRAND</strong> (brands) in an Instagram DM to <a className="link-gold" href="https://instagram.com/heckmedia.in" target="_blank" rel="noopener noreferrer">@heckmedia.in on Instagram (opens in a new tab)</a>, or visit <a className="link-gold" href="https://heckmedia.in/">heckmedia.in</a>.</li>
+              </ul>
+              <p className="micro-note">Ask about services, package types, percentages, free consultancy, the free analytics report or how to join. No internal or private details are shared.</p>
               <h2>Founder</h2>
               <p>Founder: Aditya Chaubey.</p>
               <h2>Pilot stage</h2>

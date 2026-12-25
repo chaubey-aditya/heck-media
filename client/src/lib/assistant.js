@@ -19,7 +19,7 @@ export const FLOW = {
   about: {
     question: 'About the agency',
     title: 'About the agency',
-    answer: 'Heck Media is an AI-Powered Creative Influencer Management Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle and food, and connects them with brands and local businesses. Transparent deals, written terms, creators paid within 7 days after content approval and brand payment received.',
+    answer: 'Heck Media is an AI-Powered Creative Influencer Management Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle, food, fitness, travel, parenting and tech, and connects them with brands and local businesses. Transparent deals, written terms, creators paid within 7 days after content approval and brand payment received.',
     source: 'About Heck Media section',
     cta: ['instagram'],
     next: ['influencers', 'brands']
