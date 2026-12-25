@@ -209,6 +209,43 @@ async function main() {
     await new Promise((resolve) => server.close(resolve));
   }
 
+  // Prerender/static fallback checks
+  const publicRoutes = [
+    { route: '/', h1: 'Target a city. We bring its creators.', canonical: 'https://heckmedia.in/' },
+    { route: '/services', h1: 'Creator Campaign &amp; Management Services', canonical: 'https://heckmedia.in/services' },
+    { route: '/pricing', h1: 'Instagram Creator Analytics Report &amp; Monitoring Pricing', canonical: 'https://heckmedia.in/pricing' },
+    { route: '/about', h1: 'About Heck Media — Creator Management Agency in India', canonical: 'https://heckmedia.in/about' },
+    { route: '/contact', h1: 'Contact Heck Media for Creator Campaigns &amp; Brand Deals', canonical: 'https://heckmedia.in/contact' },
+    { route: '/privacy', h1: 'Privacy Policy', canonical: 'https://heckmedia.in/privacy' },
+    { route: '/terms', h1: 'Terms of Service', canonical: 'https://heckmedia.in/terms' },
+    { route: '/refunds', h1: 'Refund &amp; Cancellation Policy', canonical: 'https://heckmedia.in/refunds' },
+    { route: '/cookie-policy', h1: 'Cookie Policy', canonical: 'https://heckmedia.in/cookie-policy' }
+  ];
+
+  function checkPrerenderFile(filePath, h1, canonical, label) {
+    const exists = fs.existsSync(filePath);
+    record(label + ' exists', exists);
+    if (!exists) return;
+    const html = fs.readFileSync(filePath, 'utf8');
+    record(label + ' contains H1', html.includes(h1));
+    const h1Count = (html.match(/<h1/g) || []).length;
+    record(label + ' exactly one <h1', h1Count === 1, 'found ' + h1Count);
+    record(label + ' correct canonical', html.includes('rel="canonical" href="' + canonical + '"'));
+  }
+
+  for (const r of publicRoutes) {
+    if (r.route === '/') {
+      const html = fs.existsSync(path.join(distDir, 'index.html')) ? fs.readFileSync(path.join(distDir, 'index.html'), 'utf8') : '';
+      record('dist/index.html raw contains home H1', html.includes('Target a city. We bring its creators.'));
+      record('dist/index.html raw contains home lead', html.includes('Managed nano and micro creator packages with transparent fees, written terms and creators paid within 7 days.'));
+      checkPrerenderFile(path.join(distDir, 'index.html'), r.h1, r.canonical, 'dist/index.html');
+    } else {
+      const slug = r.route.slice(1);
+      checkPrerenderFile(path.join(distDir, slug, 'index.html'), r.h1, r.canonical, 'dist/' + slug + '/index.html');
+      checkPrerenderFile(path.join(distDir, slug + '.html'), r.h1, r.canonical, 'dist/' + slug + '.html');
+    }
+  }
+
   const failed = results.filter((r) => !r.ok).length;
   console.log('');
   console.log(`Smoke test: ${results.length - failed}/${results.length} passed` + (failed ? `, ${failed} failed` : ''));

@@ -5,7 +5,7 @@
   "description": "Heck Media — MERN conversion (React + Vite client, Express API on Vercel, Supabase auth/profiles, optional MongoDB).",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/decode-assets.mjs && node scripts/generate-sitemap.mjs && vite build",
+    "build": "node scripts/decode-assets.mjs && node scripts/generate-sitemap.mjs && vite build && node scripts/prerender.mjs",
     "start": "node server/index.js",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "test": "node scripts/smoke-test.mjs"
