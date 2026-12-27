@@ -293,7 +293,7 @@ const SWIPE_CARDS = [
     tag: 'For creators',
     heading: 'Earn from brand deals — illustrative maths*',
     chips: ['Paid for every collab', 'Payouts to UPI or bank'],
-    text: 'Join free. You keep 80% of every deal Heck Media brings you, and you pay 20% commission only on those deals. No upfront fee.',
+    text: 'Join free. You keep 90% of every deal Heck Media brings you, and you pay 10% commission only on those deals. No upfront fee.',
     footnote: '*Illustrative example only, not a client result or a promise. Earnings depend on creator performance, profile, niche, views and brand deals. Not guaranteed.',
     cta: { href: 'https://ig.me/m/heckmedia.in?text=JOIN', label: 'DM JOIN on Instagram', aria: 'Join Heck Media as a creator by opening an Instagram DM (opens in a new tab)' }
   },
@@ -309,7 +309,7 @@ const SWIPE_CARDS = [
       'Written terms before you shoot',
       'Payment within 7 days after content approval and brand payment received',
       'Zero upfront fee and non-exclusive',
-      '20% commission only on deals we bring'
+      '10% commission only on deals we bring'
     ],
     cta: { href: 'https://ig.me/m/heckmedia.in?text=JOIN', label: 'DM JOIN on Instagram', aria: 'Join Heck Media as a creator by opening an Instagram DM (opens in a new tab)' }
   }
@@ -421,7 +421,7 @@ function SwipeDeck() {
 const FAQS = [
   {
     q: 'What does it cost creators?',
-    a: 'Nothing upfront. Heck Media takes a 20% commission only on deals we bring you, so you keep 80%. There is no joining fee.'
+    a: 'Nothing upfront. Heck Media takes a 10% commission only on deals we bring you, so you keep 90%. There is no joining fee.'
   },
   {
     q: 'Is it exclusive?',
@@ -433,7 +433,7 @@ const FAQS = [
   },
   {
     q: 'What is the minimum brand budget?',
-    a: 'There is no fixed package price list. Tell us your goal and we suggest the right package and price. Decide only when it feels right. Creator spend is separate, with a 25% management fee shown separately. Usage rights or exclusivity are extra and time-bound.'
+    a: 'There is no fixed package price list. Tell us your goal and we suggest the right package and price. Decide only when it feels right. Creator spend is separate, with a 20% management fee shown separately. Usage rights or exclusivity are extra and time-bound.'
   },
   {
     q: 'Are the example numbers real?',
@@ -543,7 +543,7 @@ export default function Landing() {
             </div>
             <ul className="feature-grid">
               <li className="feature"><h3>Zero upfront fee</h3><p>You pay nothing to join or to be matched.</p></li>
-              <li className="feature"><h3>20% commission</h3><p>Only on deals we bring you. You keep 80%.</p></li>
+              <li className="feature"><h3>10% commission</h3><p>Only on deals we bring you. You keep 90%.</p></li>
               <li className="feature"><h3>Non-exclusive</h3><p>You stay free to work with other brands and platforms.</p></li>
               <li className="feature"><h3>Rate guidance</h3><p>Rate advice based on your median views, not follower hype.</p></li>
               <li className="feature"><h3>Written terms first</h3><p>You see scope, deliverables and pay before you shoot.</p></li>
@@ -617,8 +617,8 @@ export default function Landing() {
                 <p className="proof-sub">5 creators. Example fees:</p>
                 <dl className="maths">
                   <div><dt>Creator fees</dt><dd>₹20,000</dd></div>
-                  <div><dt>Management fee (25%)</dt><dd>₹5,000</dd></div>
-                  <div className="total"><dt>Total</dt><dd>₹25,000</dd></div>
+                  <div><dt>Management fee (20%)</dt><dd>₹4,000</dd></div>
+                  <div className="total"><dt>Total</dt><dd>₹24,000</dd></div>
                 </dl>
                 <p className="proof-sub">What the report shows: posts live, views, comments, and coupon or footfall tracking if used.</p>
               </article>
@@ -628,8 +628,8 @@ export default function Landing() {
                 <h3>Creator reel deal</h3>
                 <p className="proof-sub">One reel deal at ₹4,000:</p>
                 <dl className="maths">
-                  <div><dt>Creator keeps (80%)</dt><dd>₹3,200</dd></div>
-                  <div><dt>Heck Media (20%)</dt><dd>₹800</dd></div>
+                  <div><dt>Creator keeps (90%)</dt><dd>₹3,600</dd></div>
+                  <div><dt>Heck Media (10%)</dt><dd>₹400</dd></div>
                   <div className="total"><dt>Deal value</dt><dd>₹4,000</dd></div>
                 </dl>
                 <p className="proof-sub">Paid within 7 days after content approval and brand payment received.</p>
@@ -642,7 +642,7 @@ export default function Landing() {
                   <li><strong>Salon:</strong> 5 creators, one reel or post each, location tag, report after the campaign.</li>
                   <li><strong>Real estate:</strong> 5 creators, walkthrough reel per property, approval before posting, report after the campaign.</li>
                 </ul>
-                <p className="proof-sub">In both: creator spend and 25% management fee are shown separately.</p>
+                <p className="proof-sub">In both: creator spend and 20% management fee are shown separately.</p>
               </article>
             </div>
 

@@ -23,7 +23,7 @@ export default function Terms() {
 
               <h2 className="legal-h">Creators</h2>
               <ul className="tick-list">
-                <li>20% commission only on deals Heck Media brings. Zero upfront fee.</li>
+                <li>10% commission only on deals Heck Media brings. Zero upfront fee.</li>
                 <li>Non-exclusive: you can work with other brands.</li>
                 <li>Paid within 7 days after content approval and brand payment received.</li>
                 <li>One free analytics report per account.</li>
@@ -33,7 +33,7 @@ export default function Terms() {
 
               <h2 className="legal-h">Brands</h2>
               <ul className="tick-list">
-                <li>25% management fee, shown separately from creator spend.</li>
+                <li>20% management fee, shown separately from creator spend.</li>
                 <li>50–100% advance.</li>
                 <li>Usage rights and whitelisting are extra and agreed in writing.</li>
                 <li>One free page audit per account.</li>

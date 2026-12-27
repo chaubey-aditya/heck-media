@@ -27,7 +27,7 @@ export const FLOW = {
   influencers: {
     question: 'For creators',
     title: 'For creators',
-    answer: 'Creators pay 20% commission only on deals Heck Media brings them, so they keep 80%. Zero upfront fee. Non-exclusive. Paid within 7 days after content approval and brand payment received. Free analytics report available.',
+    answer: 'Creators pay 10% commission only on deals Heck Media brings them, so they keep 90%. Zero upfront fee. Non-exclusive. Paid within 7 days after content approval and brand payment received. Free analytics report available.',
     source: 'For Creators section',
     cta: ['join'],
     next: ['free_report', 'pricing']
@@ -35,7 +35,7 @@ export const FLOW = {
   brands: {
     question: 'For brands',
     title: 'For brands',
-    answer: 'Creator packages by goal: Starter, Growth, Launch. Free consultancy includes audit, competitor check and growth plan. 25% management fee shown separately from creator spend.',
+    answer: 'Creator packages by goal: Starter, Growth, Launch. Free consultancy includes audit, competitor check and growth plan. 20% management fee shown separately from creator spend.',
     source: 'For Brands and Plans sections',
     cta: ['brand'],
     next: ['free_consultancy', 'pricing']

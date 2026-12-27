@@ -66,7 +66,7 @@ const routes = [
   <p class="eyebrow"><span class="dot" aria-hidden="true"></span>About</p>
   <h1>About Heck Media — Creator Management Agency in India</h1>
   <p>Heck Media is an AI-Powered Creative Influencer Management Agency in India. It manages regional nano and micro creators in beauty, fashion, lifestyle, food, fitness, travel, parenting and tech, and connects them with brands and local businesses.</p>
-  <p>Model: creators pay a 20% commission only on deals Heck Media brings; brands pay a 25% management fee shown separately. Written terms first. Creators paid within 7 days after content approval and brand payment received. Non-exclusive.</p>
+  <p>Model: creators pay a 10% commission only on deals Heck Media brings; brands pay a 20% management fee shown separately. Written terms first. Creators paid within 7 days after content approval and brand payment received. Non-exclusive.</p>
   ${NAV}
 </div>`
   },
@@ -100,8 +100,8 @@ const routes = [
   <h1>Terms of Service</h1>
   <p class="micro-note">Effective date: 23 Dec 2026. Changes are announced on this page.</p>
   <p>Heck Media manages regional nano and micro creators and runs creator campaigns for brands. Services include creator matching, brief and approval support, ASCI disclosure checks, and honest outcome reports.</p>
-  <p>Creators: 20% commission only on deals Heck Media brings, zero upfront fee, non-exclusive, paid within 7 days after content approval and brand payment received.</p>
-  <p>Brands: 25% management fee shown separately, 50-100% advance.</p>
+  <p>Creators: 10% commission only on deals Heck Media brings, zero upfront fee, non-exclusive, paid within 7 days after content approval and brand payment received.</p>
+  <p>Brands: 20% management fee shown separately, 50-100% advance.</p>
   ${NAV}
 </div>`
   },
