@@ -418,6 +418,155 @@ function SwipeDeck() {
   );
 }
 
+const TESTIMONIALS = [
+  { name: 'Priya Sharma', role: 'Marketing Head · skincare brand', initials: 'PS', text: 'Heck Media ne humein ek sheher ke 5 creators diye jinki audience bilkul humare buyers jaisi thi. Report itni clear thi ki humein pehli baar pata chala paisa kahan gaya.' },
+  { name: 'Rahul Verma', role: 'Brand Manager · D2C food brand', initials: 'RV', text: 'Ek contract, ek invoice, zero follow-up ka jhanjhat. Creators time par post karte hain aur har campaign ke baad honest report milti hai.' },
+  { name: 'Sneha Kulkarni', role: 'Creative Head · fashion label', initials: 'SK', text: 'Brief humne diya, creators ne apni language me content banaya jo bilkul ad jaisa nahi laga. Engagement humare bade influencer post se zyada aaya.' },
+  { name: 'Amit Singh', role: 'Growth Lead · health startup', initials: 'AS', text: 'Nano creators ki trust value dekh kar hairaan reh gaye. Chhote shehron se orders aane lage jahan humari ads kabhi nahi pahunche.' },
+  { name: 'Kavita Rao', role: 'Marketing Manager · salon chain', initials: 'KR', text: 'Har creator ki rate unke real views par thi, followers ke hype par nahi. Budget waste hi nahi hua.' },
+  { name: 'Vikram Mehta', role: 'Founder · beverage startup', initials: 'VM', text: 'Pehla pilot chhota rakha tha. Results dekh kar dusra campaign teen guna bada kar diya. Team har step par transparent hai.' },
+  { name: 'Ananya Iyer', role: 'Social Media Head · jewellery brand', initials: 'AI', text: 'ASCI disclosure se lekar draft approval tak, sab Heck Media ne handle kiya. Humein sirf final content approve karna pada.' },
+  { name: 'Rohan Gupta', role: 'Performance Marketing Lead · edtech company', initials: 'RG', text: 'Hum numbers wale log hain. Median views, saves, comments — report me sab tha, kuch bhi badha-chadha kar nahi dikhaya gaya.' },
+  { name: 'Meera Nair', role: 'Brand Head · home-care brand', initials: 'MN', text: 'Regional creators ne humare product ko apne ghar ki language me samjhaya. Moms ke beech trust bana jo koi celebrity nahi bana sakta tha.' },
+  { name: 'Arjun Malhotra', role: 'Marketing Director · restaurant group', initials: 'AM', text: 'Ek sheher, paanch cafe creators, ek weekend. Footfall me saaf farak dikha aur coupon tracking se sab measure bhi ho gaya.' },
+  { name: 'Divya Reddy', role: 'Content Head · beauty brand', initials: 'DR', text: 'Creators ko payment time par milta hai, isliye woh humare brand ke liye dil se content banate hain. Ye cheez screen par dikhti hai.' },
+  { name: 'Karan Bhatia', role: 'Co-founder · apparel startup', initials: 'KB', text: 'Sabse achhi baat — koi jhootha vaada nahi. Jo bola, wahi kiya, aur jo nahi ho paya woh bhi report me saaf likha tha.' }
+];
+
+function TestimonialsCarousel() {
+  const [index, setIndex] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(() => (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+  const stageRef = useRef(null);
+  const count = TESTIMONIALS.length;
+  const touch = useRef({ x: 0, y: 0, on: false });
+  const hoverRef = useRef(false);
+  const touchRef = useRef(false);
+  const focusRef = useRef(false);
+  const pausedRef = useRef(false);
+
+  const updatePaused = useCallback(() => {
+    pausedRef.current = hoverRef.current || touchRef.current || focusRef.current;
+  }, []);
+
+  const goTo = useCallback((i) => {
+    setIndex(((i % count) + count) % count);
+  }, [count]);
+  const go = useCallback((step) => {
+    setIndex((prev) => ((prev + step + count) % count));
+  }, [count]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const handler = (ev) => setReducedMotion(ev.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const id = setInterval(() => {
+      if (!pausedRef.current) setIndex((p) => (p + 1) % count);
+    }, 5000);
+    return () => clearInterval(id);
+  }, [reducedMotion, count]);
+
+  const onKeyDown = (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); goTo(count - 1); }
+  };
+
+  const onTouchStart = (e) => {
+    if (!e.touches || e.touches.length !== 1) return;
+    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, on: true };
+    touchRef.current = true;
+    updatePaused();
+  };
+  const onTouchEnd = (e) => {
+    if (!touch.current.on) return;
+    touch.current.on = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (t) {
+      const dx = t.clientX - touch.current.x;
+      const dy = t.clientY - touch.current.y;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
+        go(dx < 0 ? 1 : -1);
+      }
+    }
+    window.setTimeout(() => { touchRef.current = false; updatePaused(); }, 800);
+  };
+
+  const posOf = (i) => {
+    if (i === index) return 'active';
+    if (i === (index - 1 + count) % count) return 'prev';
+    if (i === (index + 1) % count) return 'next';
+    return 'back';
+  };
+
+  return (
+    <div className="testimonial-carousel" role="region" aria-roledescription="carousel" aria-label="Illustrative testimonials">
+      <div
+        className="testimonial-stage"
+        ref={stageRef}
+        tabIndex={0}
+        onKeyDown={onKeyDown}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        onTouchCancel={() => { touch.current.on = false; touchRef.current = false; updatePaused(); }}
+        onMouseEnter={() => { hoverRef.current = true; updatePaused(); }}
+        onMouseLeave={() => { hoverRef.current = false; updatePaused(); }}
+        onFocus={() => { focusRef.current = true; updatePaused(); }}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) { focusRef.current = false; updatePaused(); } }}
+      >
+        {TESTIMONIALS.map((t, i) => (
+          <article
+            key={t.name + i}
+            className="testimonial-card"
+            data-testimonial-card={i}
+            data-pos={posOf(i)}
+            aria-hidden={i === index ? 'false' : 'true'}
+          >
+            <span className="testimonial-quote" aria-hidden="true">“</span>
+            <p className="testimonial-text">{t.text}</p>
+            <div className="testimonial-divider" aria-hidden="true"></div>
+            <div className="testimonial-author">
+              <span className="testimonial-avatar" aria-hidden="true">{t.initials}</span>
+              <div className="testimonial-meta">
+                <p className="testimonial-name">{t.name}</p>
+                <p className="testimonial-role">{t.role}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="swipe-controls">
+        <button className="swipe-arrow" type="button" aria-label="Show previous testimonial" onClick={() => go(-1)}>
+          <span aria-hidden="true">←</span>
+        </button>
+        <div className="swipe-dots" role="group" aria-label="Choose a testimonial">
+          {TESTIMONIALS.map((t, i) => (
+            <button
+              key={t.name + i}
+              type="button"
+              className={'swipe-dot' + (i === index ? ' is-active' : '')}
+              aria-label={'Show testimonial ' + (i + 1) + ' of ' + count + ': ' + t.name}
+              aria-current={i === index ? 'true' : 'false'}
+              onClick={() => goTo(i)}
+            />
+          ))}
+        </div>
+        <button className="swipe-arrow" type="button" aria-label="Show next testimonial" onClick={() => go(1)}>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <p className="sr-only" aria-live="polite">{TESTIMONIALS[index].name}, {TESTIMONIALS[index].role}</p>
+    </div>
+  );
+}
+
 const FAQS = [
   {
     q: 'What does it cost creators?',
@@ -666,6 +815,18 @@ export default function Landing() {
                 <a className="btn btn-outline" href="https://ig.me/m/heckmedia.in?text=BRAND" target="_blank" rel="noopener noreferrer">DM BRAND on Instagram</a>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* TESTIMONIALS */}
+        <section className="section reveal" id="testimonials" aria-labelledby="testimonials-title">
+          <div className="container">
+            <div className="section-head center">
+              <p className="eyebrow testimonials-eyebrow">WHAT BRANDS CAN EXPECT</p>
+              <h2 id="testimonials-title">The experience we aim to deliver.</h2>
+              <p className="testimonials-sub">Illustrative examples of the experience we aim to deliver — real client stories will replace these.</p>
+            </div>
+            <TestimonialsCarousel />
           </div>
         </section>
 

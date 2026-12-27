@@ -2123,3 +2123,170 @@ body.auth-open { overflow: hidden; }
 .chat-suggestion { min-height: 48px; padding: 0.65rem 1rem; font-size: 0.9rem; line-height: 1.3; }
 .chat-back { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 .chat-back:hover { background: #2a2a2a; }
+
+/* ---------- Testimonials carousel ---------- */
+.testimonials-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.testimonials-eyebrow::before,
+.testimonials-eyebrow::after {
+  content: "";
+  width: 2.4rem;
+  height: 1px;
+  background: var(--line);
+  flex: none;
+}
+.testimonials-sub {
+  margin: 0.6rem auto 0;
+  max-width: 40em;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.testimonial-carousel { max-width: 960px; margin-inline: auto; }
+.testimonial-stage {
+  position: relative;
+  overflow: hidden;
+  height: 300px;
+  touch-action: pan-y;
+  border-radius: var(--radius);
+}
+.testimonial-stage:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+.testimonial-card {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 68%;
+  margin-left: -34%;
+  padding: 1.6rem 1.8rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 30px rgba(17, 17, 17, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.25, 1), opacity 0.4s ease, box-shadow 0.4s ease;
+  will-change: transform, opacity;
+  overflow: hidden;
+}
+.testimonial-quote {
+  font-family: var(--serif);
+  font-size: 3.2rem;
+  line-height: 0.8;
+  color: var(--gold);
+  margin: 0;
+}
+.testimonial-text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  flex: 1 1 auto;
+}
+.testimonial-divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0.2rem 0;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: #14110a;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  flex: none;
+}
+.testimonial-meta { min-width: 0; }
+.testimonial-name { margin: 0; font-weight: 700; font-size: 0.98rem; color: var(--ink); }
+.testimonial-role { margin: 0; font-size: 0.85rem; color: var(--gold); font-weight: 600; }
+
+.testimonial-card[data-pos="active"] {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  z-index: 4;
+  pointer-events: auto;
+  box-shadow: 0 20px 40px rgba(17, 17, 17, 0.14);
+}
+.testimonial-card[data-pos="prev"] {
+  transform: translateX(-105%) scale(0.9);
+  opacity: 0.5;
+  z-index: 3;
+  pointer-events: none;
+}
+.testimonial-card[data-pos="next"] {
+  transform: translateX(105%) scale(0.9);
+  opacity: 0.5;
+  z-index: 3;
+  pointer-events: none;
+}
+.testimonial-card[data-pos="back"] {
+  transform: translateX(0) scale(0.85);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  .testimonial-stage { height: 320px; }
+  .testimonial-card { width: 90%; margin-left: -45%; padding: 1.3rem 1.2rem; }
+  .testimonial-quote { font-size: 2.6rem; }
+  .testimonial-text { font-size: 0.95rem; }
+  .testimonial-card[data-pos="prev"] { transform: translateX(-102%) scale(0.9); opacity: 0.35; }
+  .testimonial-card[data-pos="next"] { transform: translateX(102%) scale(0.9); opacity: 0.35; }
+}
+
+/* Testimonials carousel controls: fit on mobile */
+@media (max-width: 600px) {
+  .testimonial-carousel .swipe-controls {
+    max-width: 100%;
+    padding-inline: 0.5rem;
+    gap: 0.4rem;
+    flex-wrap: nowrap;
+  }
+  .testimonial-carousel .swipe-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+    flex: 0 0 auto;
+  }
+  .testimonial-carousel .swipe-dots {
+    gap: 0;
+    flex: 1 1 auto;
+    justify-content: center;
+    min-width: 0;
+  }
+  .testimonial-carousel .swipe-dot {
+    width: 20px;
+    height: 20px;
+  }
+  .testimonial-carousel .swipe-dot::before {
+    width: 8px;
+    height: 8px;
+  }
+}
