@@ -15,7 +15,7 @@ export default function CookiePolicy() {
             <div className="section-head">
               <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Legal</p>
               <h1>Cookie Policy</h1>
-              <p className="micro-note">Last updated 24 December 2026.</p>
+              <p className="micro-note">Last updated 28 December 2026.</p>
             </div>
             <div className="about-card">
               <h2 className="legal-h">1. Intro</h2>
@@ -47,15 +47,15 @@ export default function CookiePolicy() {
                     </tr>
                     <tr style={{ borderBottom: '1px solid var(--line)', verticalAlign: 'top' }}>
                       <td style={{ padding: '0.5rem 0.4rem', fontWeight: 600 }}>Analytics</td>
-                      <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>Only after you tap Accept: pages visited, device/browser type and approximate location, to improve the site. Not loaded at all if you tap Reject.</td>
-                      <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>Google Analytics 4 and Google Tag Manager.</td>
+                      <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>Only after you allow it: pages visited, device/browser type and approximate location, to improve the site. Not loaded at all if you reject.</td>
+                      <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>Google Analytics 4 (GA4).</td>
                       <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>Per Google's default retention.</td>
                     </tr>
                     <tr style={{ verticalAlign: 'top' }}>
-                      <td style={{ padding: '0.5rem 0.4rem', fontWeight: 600 }}>Advertising</td>
-                      <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>We do NOT use advertising or targeted-ads cookies. No Flash cookies.</td>
-                      <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>None.</td>
-                      <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>Not applicable.</td>
+                      <td style={{ padding: '0.5rem 0.4rem', fontWeight: 600 }}>Marketing</td>
+                      <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>Only after you allow it: loads Google Tag Manager so marketing tags can run. No targeted-advertising cookies are used.</td>
+                      <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>Google Tag Manager (GTM-TXCCR4T3).</td>
+                      <td style={{ padding: '0.5rem 0.4rem', color: 'var(--muted)' }}>Per Google's default retention.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -64,8 +64,11 @@ export default function CookiePolicy() {
               <p>We do not use session-replay or keystroke-recording cookies or tools.</p>
 
               <h2 className="legal-h">5. How you can control cookies</h2>
-              <ul className="tick-list">
-                <li><strong>Our banner:</strong> analytics loads only after you tap Accept. If you tap Reject, analytics is not loaded, and you can still use the full site.</li>
+              <p>You can change your choice at any time using the Cookie Settings link in the footer or the button below.</p>
+              <button type="button" className="btn btn-dark btn-sm" onClick={() => window.dispatchEvent(new Event('heck-cookie-settings'))}>Customise cookie settings</button>
+              <ul className="tick-list" style={{ marginTop: '1rem' }}>
+                <li><strong>Our banner:</strong> analytics and marketing load only after you allow them. If you reject, they are not loaded, and you can still use the full site.</li>
+                <li><strong>Categories:</strong> Necessary is always on. Analytics controls Google Analytics 4. Marketing controls Google Tag Manager. We do not use advertising or targeted-ads cookies.</li>
                 <li><strong>Browser settings:</strong> you can block or delete cookies in your browser (Chrome, Safari, Firefox, Edge). Check your browser's help or settings for how to do this.</li>
                 <li><strong>Clearing browser data:</strong> clearing this site's cookies or browser storage resets your choice, and the banner shows again.</li>
               </ul>

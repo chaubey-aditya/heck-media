@@ -1687,6 +1687,100 @@ label.auth-checkbox input:focus-visible {
   .cookie-card { margin-bottom: 0; }
 }
 
+/* Cookie settings modal */
+.cookie-settings-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.cookie-settings-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.cookie-settings-card {
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.cookie-settings-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.cookie-settings-close:hover { background: var(--bg-alt); color: var(--ink); }
+.cookie-settings-rows { display: grid; gap: 0; margin: 0.25rem 0 1rem; }
+.cookie-settings-row {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+.cookie-settings-row:first-child { border-top: 0; padding-top: 0; }
+.cookie-settings-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.cookie-settings-row-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.cookie-settings-row-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.cookie-toggle {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-alt);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.cookie-toggle.is-on {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.cookie-toggle:disabled { opacity: 0.7; cursor: not-allowed; }
+.cookie-toggle .cookie-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.2);
+  transition: transform 0.2s ease;
+}
+.cookie-toggle.is-on .cookie-toggle-knob { transform: translateX(20px); }
+.cookie-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
 /* ---------- Utilities ---------- */
 .sr-only {
   position: absolute;

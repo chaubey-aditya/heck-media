@@ -30,6 +30,7 @@ export default function Footer() {
           <a href="/about">About</a>
           <a href="/contact">Contact</a>
           <a href="/cookie-policy">Cookie Policy</a>
+          <button type="button" className="footer-link-btn" onClick={() => window.dispatchEvent(new Event('heck-cookie-settings'))}>Cookie Settings</button>
         </nav>
         <p className="footer-copy">© 2026 Heck Media</p>
       </div>
