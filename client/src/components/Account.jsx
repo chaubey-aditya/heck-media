@@ -1451,8 +1451,8 @@ export default function Account() {
                       </div>
                     </div>
                     <div className="field" style={{ gridColumn: '1 / -1' }}>
-                      <label className="privacy-choice">
-                        <input type="checkbox" checked={formConsent} onChange={(e) => setFormConsent(e.target.checked)} required aria-required="true" />
+                      <label className="auth-checkbox">
+                        <input type="checkbox" checked={formConsent} onChange={(e) => setFormConsent(e.target.checked)} required aria-required="true" disabled={busy} />
                         <span>I agree that Heck Media may use my details for my report/audit and campaign contact{currentRole === 'influencer' ? ', and may share my rate card with brands for deals' : ''}. Read <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
                       </label>
                     </div>
@@ -1655,8 +1655,8 @@ export default function Account() {
                           </div>
 
                           <div className="field" style={{ gridColumn: '1 / -1' }}>
-                            <label className="privacy-choice">
-                              <input type="checkbox" checked={rcConsent} onChange={(e) => setRcConsent(e.target.checked)} required aria-required="true" />
+                            <label className="auth-checkbox">
+                              <input type="checkbox" checked={rcConsent} onChange={(e) => setRcConsent(e.target.checked)} required aria-required="true" disabled={rcSaving} />
                               <span>I agree that Heck Media may use my details for my report/audit and campaign contact, and may share my rate card with brands for deals. Read <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
                             </label>
                           </div>

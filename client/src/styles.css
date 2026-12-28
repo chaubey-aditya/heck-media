@@ -1276,18 +1276,36 @@ body.auth-open { overflow: hidden; }
 .auth-toggle:hover { border-color: var(--gold); }
 .auth-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-.auth-checkbox {
+.auth-checkbox,
+.field .auth-checkbox,
+.auth-form .auth-checkbox,
+label.auth-checkbox {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.6rem;
   min-height: 44px;
   padding: 0.2rem 0;
+  margin-bottom: 0;
   font-size: 0.9rem;
   color: var(--ink);
   cursor: pointer;
+  flex-direction: row;
 }
-.auth-checkbox input { width: 20px; height: 20px; flex: none; }
-.auth-checkbox input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.auth-checkbox input,
+.field .auth-checkbox input,
+.auth-form .auth-checkbox input,
+label.auth-checkbox input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.auth-checkbox input:focus-visible,
+.field .auth-checkbox input:focus-visible,
+.auth-form .auth-checkbox input:focus-visible,
+label.auth-checkbox input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 
 .consent-checklist { display: grid; gap: 0.6rem; }
 
@@ -2161,8 +2179,8 @@ body.auth-open { overflow: hidden; }
 .testimonials-sub {
   margin: 0.6rem auto 0;
   max-width: 40em;
-  font-size: 1rem;
-  color: var(--muted);
+  font-size: 0.72rem;
+  color: #6b6b6b;
 }
 
 .testimonial-carousel { max-width: 960px; margin-inline: auto; }
