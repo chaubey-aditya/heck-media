@@ -122,10 +122,11 @@ const routes = [
     fallback: `<div class="container narrow">
   <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Legal</p>
   <h1>Cookie Policy</h1>
-  <p class="micro-note">Last updated 24 December 2026.</p>
+  <p class="micro-note">Last updated 28 December 2026.</p>
   <p>Heck Media ("we") uses cookies and similar browser storage on https://heckmedia.in. This page explains what they are, which ones we use, and how you can control them.</p>
   <p>We use cookies to keep you signed in, to remember your cookie choice, and - only if you accept - to understand how visitors use the site.</p>
-  <p>Analytics: Google Analytics 4 and Google Tag Manager load only after consent.</p>
+  <p>Analytics: Google Analytics 4 (GA4) loads only after consent. Marketing: Google Tag Manager (GTM) loads only after consent.</p>
+  <p>You can customise your cookie settings at any time using the Cookie Settings link in the footer.</p>
   ${NAV}
 </div>`
   }
