@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import GoogleSignInButton from './GoogleSignInButton.jsx';
 import {
   ACCOUNT_URL,
   configured,
@@ -96,6 +97,7 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const lastFocus = useRef(null);
+  const googleCredentialRef = useRef(null);
 
   const setMessage = (text, isError) => {
     setStatus(text || '');
@@ -120,6 +122,7 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
     setGoogleRole(null);
     setGoogleAge(false);
     setGoogleModalError('');
+    googleCredentialRef.current = null;
     const t = setTimeout(() => { if (closeRef.current) closeRef.current.focus(); }, 0);
     return () => {
       clearTimeout(t);
@@ -134,7 +137,7 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (googleModalOpen) { setGoogleModalOpen(false); return; }
+        if (googleModalOpen) { setGoogleModalOpen(false); googleCredentialRef.current = null; return; }
         onClose();
         return;
       }
@@ -172,6 +175,29 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
     });
   };
 
+  const handleGoogleCredentialLogin = (credential, rawNonce) => {
+    if (busy) return;
+    setBusy(true);
+    setMessage('Opening Google\u2026');
+    getClient().then((client) => client.auth.signInWithIdToken({
+      provider: 'google',
+      token: credential,
+      nonce: rawNonce
+    })).then((res) => {
+      if (res && res.error) throw res.error;
+      window.location.assign(ACCOUNT_URL);
+    }).catch((err) => {
+      setBusy(false);
+      setMessage(mapError(err), true);
+    });
+  };
+
+  const handleGoogleCredentialSignup = (credential, rawNonce) => {
+    if (busy) return;
+    googleCredentialRef.current = { credential: credential, nonce: rawNonce };
+    openGoogleModal();
+  };
+
   const openGoogleModal = () => {
     if (!ageConfirmed && mode === 'signup') {
       // overlay will handle 18+; still open
@@ -205,7 +231,25 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
       window.sessionStorage.setItem('heck-age-confirmed', 'true');
     } catch (e) { /* ignore */ }
     setGoogleModalOpen(false);
-    startGoogleOAuth();
+    const stored = googleCredentialRef.current;
+    googleCredentialRef.current = null;
+    if (!stored) {
+      startGoogleOAuth();
+      return;
+    }
+    setBusy(true);
+    setMessage('Opening Google\u2026');
+    getClient().then((client) => client.auth.signInWithIdToken({
+      provider: 'google',
+      token: stored.credential,
+      nonce: stored.nonce
+    })).then((res) => {
+      if (res && res.error) throw res.error;
+      window.location.assign(ACCOUNT_URL);
+    }).catch((err) => {
+      setBusy(false);
+      setMessage(mapError(err), true);
+    });
   };
 
   const handleGoogleClick = () => {
@@ -355,10 +399,12 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
 
           <SetupNote />
 
-          <button className="btn auth-google" id="auth-google" type="button" onClick={handleGoogleClick} disabled={busy}>
-            <GoogleIcon />
-            {mode === 'signup' ? 'Sign up with Google' : 'Continue with Google'}
-          </button>
+          <GoogleSignInButton
+            mode={mode}
+            busy={busy}
+            fallbackHandler={handleGoogleClick}
+            onCredential={mode === 'signup' ? handleGoogleCredentialSignup : handleGoogleCredentialLogin}
+          />
 
           <p className="auth-or" aria-hidden="true">or</p>
 
@@ -504,7 +550,7 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
 
       {googleModalOpen && (
         <div className="auth-google-modal" id="auth-google-role-modal" role="dialog" aria-modal="true" aria-labelledby="google-role-title">
-          <div className="auth-google-backdrop" onClick={() => setGoogleModalOpen(false)}></div>
+          <div className="auth-google-backdrop" onClick={() => { setGoogleModalOpen(false); googleCredentialRef.current = null; }}></div>
           <div className="auth-google-dialog">
             <p className="eyebrow"><span className="dot" aria-hidden="true"></span>Sign up with Google</p>
             <p id="google-role-title">Choose your account type</p>
@@ -540,7 +586,7 @@ export default function AuthModal({ open, mode, onClose, onSwitchMode, initialMe
             </div>
             {googleModalError && <p className="auth-status is-error" role="alert">{googleModalError}</p>}
             <div className="auth-google-actions">
-              <button type="button" className="btn btn-outline" onClick={() => setGoogleModalOpen(false)}>Cancel</button>
+              <button type="button" className="btn btn-outline" onClick={() => { setGoogleModalOpen(false); googleCredentialRef.current = null; }}>Cancel</button>
               <button type="button" className="btn btn-dark" onClick={continueGoogleSignup} disabled={busy}>Continue</button>
             </div>
           </div>

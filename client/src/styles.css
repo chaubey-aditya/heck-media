@@ -1170,6 +1170,20 @@ body.auth-open { overflow: hidden; }
 .auth-google:hover { background: var(--ink); color: var(--bg); }
 .auth-google:disabled { opacity: 0.6; cursor: progress; }
 .google-g { display: inline-flex; align-items: center; }
+
+.google-gis-container {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.google-gis-container.is-busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
 .google-g svg { display: block; }
 .auth-micro { margin: 0.55rem 0 0; font-size: 0.8rem; }
 

@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import ChatBot from './ChatBot.jsx';
-import { GoogleIcon, RoleChoices, SetupNote, emailRe } from './AuthModal.jsx';
+import { RoleChoices, SetupNote, emailRe } from './AuthModal.jsx';
+import GoogleSignInButton from './GoogleSignInButton.jsx';
 import { useReveal } from '../lib/useReveal.js';
 import { ALL_REGIONS, BUSINESS_CATEGORIES, citiesForState } from '../lib/locations.js';
 import {
@@ -496,6 +497,28 @@ export default function Account() {
         redirectTo: ACCOUNT_URL,
         queryParams: { prompt: 'select_account' }
       }
+    })).then((res) => {
+      if (res && res.error) throw res.error;
+    }).catch((err) => {
+      setGoogleBusy(false);
+      setAuthMsg('Google login could not start. Please try again.', true);
+    });
+  };
+
+  const handleGoogleCredential = (credential, rawNonce) => {
+    if (googleBusy) return;
+    setRoleState(setRole(role));
+    setAuthMsg('');
+    if (!configured) {
+      setAuthMsg(SETUP_TEXT, true);
+      return;
+    }
+    setGoogleBusy(true);
+    setAuthMsg('Opening Google\u2026');
+    getClient().then((client) => client.auth.signInWithIdToken({
+      provider: 'google',
+      token: credential,
+      nonce: rawNonce
     })).then((res) => {
       if (res && res.error) throw res.error;
     }).catch((err) => {
@@ -1090,10 +1113,12 @@ export default function Account() {
 
                 <SetupNote />
 
-                <button className="btn auth-google" id="auth-google" type="button" onClick={startGoogle} disabled={googleBusy}>
-                  <GoogleIcon />
-                  Continue with Google
-                </button>
+                <GoogleSignInButton
+                  mode="login"
+                  busy={googleBusy}
+                  fallbackHandler={startGoogle}
+                  onCredential={handleGoogleCredential}
+                />
                 <p className={'auth-status' + (authError ? ' is-error' : '')} id="auth-status" role="status" aria-live="polite">{authStatus}</p>
 
                 <div className="auth-divider" id="auth-divider"><span>OR</span></div>
