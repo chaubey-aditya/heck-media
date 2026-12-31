@@ -15,10 +15,10 @@
   --max: 1120px;
 
   /* Glass system */
-  --glass-bg: rgba(255, 255, 255, 0.62);
-  --glass-bg-cream: rgba(248, 243, 232, 0.62);
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-cream: rgba(248, 243, 232, 0.78);
   --glass-bg-dark: rgba(17, 17, 17, 0.78);
-  --glass-bg-base: rgba(250, 247, 242, 0.72);
+  --glass-bg-base: rgba(250, 247, 242, 0.78);
   --glass-border: rgba(255, 255, 255, 0.55);
   --glass-border-line: rgba(226, 219, 206, 0.6);
   --glass-border-gold: rgba(193, 154, 61, 0.35);
@@ -63,20 +63,37 @@ body::after {
 }
 body::before {
   background:
-    radial-gradient(52% 46% at 10% 6%, rgba(193, 154, 61, 0.26), transparent 70%),
-    radial-gradient(46% 40% at 90% 10%, rgba(231, 215, 174, 0.30), transparent 72%),
-    radial-gradient(60% 52% at 50% 95%, rgba(193, 154, 61, 0.18), transparent 74%),
-    radial-gradient(42% 36% at 95% 85%, rgba(255, 245, 220, 0.22), transparent 70%);
-  animation: ambient-drift 46s ease-in-out infinite alternate;
+    radial-gradient(30% 26% at 0% 0%, rgba(193, 154, 61, 0.14), transparent 58%),
+    radial-gradient(28% 24% at 100% 0%, rgba(231, 215, 174, 0.16), transparent 56%),
+    radial-gradient(32% 28% at 0% 100%, rgba(193, 154, 61, 0.10), transparent 60%),
+    radial-gradient(26% 22% at 100% 100%, rgba(255, 245, 220, 0.12), transparent 58%);
+  filter: blur(40px);
+  animation: ambient-drift 60s ease-in-out infinite alternate;
 }
 body::after {
   background:
-    radial-gradient(68% 58% at 70% 40%, rgba(255, 248, 230, 0.20), transparent 72%),
-    radial-gradient(50% 44% at 25% 60%, rgba(193, 154, 61, 0.12), transparent 74%);
+    radial-gradient(24% 20% at 100% 50%, rgba(255, 248, 230, 0.14), transparent 58%),
+    radial-gradient(22% 18% at 0% 50%, rgba(193, 154, 61, 0.10), transparent 60%);
+  filter: blur(40px);
 }
 @keyframes ambient-drift {
   0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-1.5%, 1%, 0); }
+  100% { transform: translate3d(-0.6%, 0.4%, 0); }
+}
+
+@media (max-width: 639px) {
+  body::before {
+    background:
+      radial-gradient(28% 24% at 0% 0%, rgba(193, 154, 61, 0.08), transparent 58%),
+      radial-gradient(26% 22% at 100% 0%, rgba(231, 215, 174, 0.08), transparent 56%),
+      radial-gradient(30% 26% at 0% 100%, rgba(193, 154, 61, 0.06), transparent 60%),
+      radial-gradient(24% 20% at 100% 100%, rgba(255, 245, 220, 0.07), transparent 58%);
+  }
+  body::after {
+    background:
+      radial-gradient(22% 18% at 100% 50%, rgba(255, 248, 230, 0.07), transparent 58%),
+      radial-gradient(20% 16% at 0% 50%, rgba(193, 154, 61, 0.06), transparent 60%);
+  }
 }
 
 img { max-width: 100%; display: block; }
@@ -370,10 +387,7 @@ a { color: inherit; }
   position: relative;
   overflow: hidden;
   padding: 2.6rem 0 3.5rem;
-  background:
-    radial-gradient(60% 55% at 85% 20%, rgba(193, 154, 61, 0.07), transparent 70%),
-    radial-gradient(50% 45% at 5% 90%, rgba(193, 154, 61, 0.04), transparent 70%),
-    var(--bg);
+  background: rgba(250, 247, 242, 0.92);
 }
 .dust {
   position: absolute;
@@ -508,7 +522,7 @@ a { color: inherit; }
 }
 
 /* Trust strip */
-.trust { border-block: 1px solid var(--line); background: rgba(250, 247, 242, 0.55); }
+.trust { border-block: 1px solid var(--line); background: rgba(250, 247, 242, 0.90); }
 .trust-list {
   list-style: none;
   margin: 0;
@@ -552,7 +566,7 @@ a { color: inherit; }
 
 /* Sections */
 .section { padding: 4.5rem 0; }
-.section.alt { background: rgba(243, 238, 229, 0.55); }
+.section.alt { background: rgba(243, 238, 229, 0.90); }
 .section-head { margin-bottom: 2rem; }
 .section-head.center { text-align: center; }
 .section-head.center .lead { margin-inline: auto; }
@@ -797,7 +811,7 @@ a { color: inherit; }
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(55% 70% at 80% 10%, rgba(193, 154, 61, 0.22), transparent 65%);
+  background: radial-gradient(55% 70% at 80% 10%, rgba(193, 154, 61, 0.12), transparent 65%);
   pointer-events: none;
 }
 .final .container { position: relative; }
@@ -2602,6 +2616,14 @@ label.auth-checkbox input:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 3px;
   }
+
+  /* Mobile navbar menu: opaque cream to prevent bleed-through */
+  @media (max-width: 899px) {
+    .nav-links.open,
+    .nav-links.open .nav-sub {
+      background: var(--bg);
+    }
+  }
 }
 
 /* Fallbacks: near-opaque backgrounds when backdrop-filter is not supported */
@@ -2669,5 +2691,13 @@ label.auth-checkbox input:focus-visible {
   body::after {
     animation: none !important;
     transform: none !important;
+  }
+}
+
+/* Mobile navbar menu: opaque background to prevent bleed-through */
+@media (max-width: 899px) {
+  .nav-links.open,
+  .nav-links.open .nav-sub {
+    background: var(--bg);
   }
 }
