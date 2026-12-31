@@ -13,11 +13,29 @@
   --radius: 16px;
   --shadow: 0 10px 28px rgba(17, 17, 17, 0.07);
   --max: 1120px;
+
+  /* Glass system */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-cream: rgba(248, 243, 232, 0.62);
+  --glass-bg-dark: rgba(17, 17, 17, 0.78);
+  --glass-bg-base: rgba(250, 247, 242, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-border-line: rgba(226, 219, 206, 0.6);
+  --glass-border-gold: rgba(193, 154, 61, 0.35);
+  --glass-border-dark: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 8px 32px rgba(17, 17, 17, 0.08);
+  --glass-shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --glass-highlight-dark: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --blur-strong: 18px;
+  --blur-med: 12px;
+  --blur-soft: 10px;
+  --glass-sat: 140%;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: auto; scroll-padding-top: 84px; }
+html { scroll-behavior: auto; scroll-padding-top: 84px; background: var(--bg); overflow-x: hidden; }
 
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -25,13 +43,40 @@ html { scroll-behavior: auto; scroll-padding-top: 84px; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: transparent;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+/* Ambient light background (fixed behind all content) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  background:
+    radial-gradient(52% 46% at 10% 6%, rgba(193, 154, 61, 0.26), transparent 70%),
+    radial-gradient(46% 40% at 90% 10%, rgba(231, 215, 174, 0.30), transparent 72%),
+    radial-gradient(60% 52% at 50% 95%, rgba(193, 154, 61, 0.18), transparent 74%),
+    radial-gradient(42% 36% at 95% 85%, rgba(255, 245, 220, 0.22), transparent 70%);
+  animation: ambient-drift 46s ease-in-out infinite alternate;
+}
+body::after {
+  background:
+    radial-gradient(68% 58% at 70% 40%, rgba(255, 248, 230, 0.20), transparent 72%),
+    radial-gradient(50% 44% at 25% 60%, rgba(193, 154, 61, 0.12), transparent 74%);
+}
+@keyframes ambient-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-1.5%, 1%, 0); }
 }
 
 img { max-width: 100%; display: block; }
@@ -463,7 +508,7 @@ a { color: inherit; }
 }
 
 /* Trust strip */
-.trust { border-block: 1px solid var(--line); background: var(--bg); }
+.trust { border-block: 1px solid var(--line); background: rgba(250, 247, 242, 0.55); }
 .trust-list {
   list-style: none;
   margin: 0;
@@ -507,7 +552,7 @@ a { color: inherit; }
 
 /* Sections */
 .section { padding: 4.5rem 0; }
-.section.alt { background: var(--bg-alt); }
+.section.alt { background: rgba(243, 238, 229, 0.55); }
 .section-head { margin-bottom: 2rem; }
 .section-head.center { text-align: center; }
 .section-head.center .lead { margin-inline: auto; }
@@ -2273,8 +2318,9 @@ label.auth-checkbox input:focus-visible {
 .testimonials-sub {
   margin: 0.6rem auto 0;
   max-width: 40em;
-  font-size: 0.72rem;
-  color: #6b6b6b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .testimonial-carousel { max-width: 960px; margin-inline: auto; }
@@ -2414,5 +2460,214 @@ label.auth-checkbox input:focus-visible {
   .testimonial-carousel .swipe-dot::before {
     width: 8px;
     height: 8px;
+  }
+}
+
+/* ---------- Glass + ambient system (layered glass surfaces) ---------- */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* Header: stronger glass */
+  .site-header {
+    background: var(--glass-bg-base);
+    backdrop-filter: blur(var(--blur-strong)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--blur-strong)) saturate(var(--glass-sat));
+    border-bottom: 1px solid var(--glass-border-line);
+    box-shadow: 0 6px 24px rgba(17, 17, 17, 0.06), var(--glass-highlight);
+  }
+  .site-header.scrolled {
+    background: var(--glass-bg-base);
+    border-bottom-color: var(--glass-border-line);
+    box-shadow: 0 8px 28px rgba(17, 17, 17, 0.08), var(--glass-highlight);
+  }
+
+  /* Nav dropdowns / mobile menu */
+  .nav-sub,
+  .nav-links.open {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur-med)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--blur-med)) saturate(var(--glass-sat));
+    border-color: var(--glass-border-line);
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+  }
+
+  /* Light glass cards / panels */
+  .feature,
+  .step,
+  .niche,
+  .hub-btn,
+  .faq,
+  .account-card,
+  .auth-dialog,
+  .auth-google-dialog,
+  .searchable-options,
+  .coming-soon-dialog,
+  .about-card,
+  .monitor-card,
+  .testimonial-card,
+  .proof-card,
+  .proof-process,
+  .skeleton-card,
+  .plan-card:not(.gold-card),
+  .swipe-card:not(.swipe-card-main):not(.swipe-card-gold),
+  .chat-panel,
+  .chat-suggestions,
+  .chat-form,
+  .flow li {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur-med)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--blur-med)) saturate(var(--glass-sat));
+    border-color: var(--glass-border-line);
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+  }
+
+  /* Cream / gold tinted glass */
+  .price-card.example,
+  .swipe-card-gold,
+  .plan-card.gold-card,
+  .auth-setup,
+  .account-report-note,
+  .account-private-notice,
+  .example-tag {
+    background: var(--glass-bg-cream);
+    backdrop-filter: blur(var(--blur-soft)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--blur-soft)) saturate(var(--glass-sat));
+    border-color: var(--glass-border-gold);
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+  }
+
+  /* Dark glass surfaces */
+  .price-card.dark,
+  .swipe-card-main,
+  .pilot,
+  .chat-head,
+  .chat-launcher {
+    background: var(--glass-bg-dark);
+    backdrop-filter: blur(var(--blur-med)) saturate(120%);
+    -webkit-backdrop-filter: blur(var(--blur-med)) saturate(120%);
+    border-color: var(--glass-border-dark);
+    box-shadow: var(--glass-shadow-dark), var(--glass-highlight-dark);
+  }
+
+  /* Base-bg glass surfaces */
+  .cookie-card,
+  .cookie-settings-card,
+  .site-footer,
+  .chat-log,
+  .chat-privacy {
+    background: var(--glass-bg-base);
+    backdrop-filter: blur(var(--blur-soft)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--blur-soft)) saturate(var(--glass-sat));
+    border-color: var(--glass-border-line);
+    box-shadow: 0 6px 20px rgba(17, 17, 17, 0.05), var(--glass-highlight);
+  }
+
+  /* Auth modal dialog already covered; ensure backdrop blur a bit stronger */
+  .auth-backdrop,
+  .coming-soon-backdrop,
+  .cookie-backdrop,
+  .cookie-settings-backdrop,
+  .auth-google-backdrop {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  /* Cookie settings card surface */
+  .cookie-settings-card {
+    background: var(--glass-bg-base);
+  }
+
+  /* Pricing cards (light) */
+  .price-card:not(.dark):not(.example) {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur-med)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--blur-med)) saturate(var(--glass-sat));
+    border-color: var(--glass-border-line);
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+  }
+
+  /* Testimonial stage container subtle glass */
+  .testimonial-stage {
+    background: transparent;
+  }
+
+  /* Chat bubbles glass (bot) */
+  .from-bot .chat-bubble {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur-soft)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--blur-soft)) saturate(var(--glass-sat));
+    border-color: var(--glass-border-line);
+  }
+
+  /* Focus outlines stay visible on glass */
+  :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+/* Fallbacks: near-opaque backgrounds when backdrop-filter is not supported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header,
+  .nav-sub,
+  .nav-links.open,
+  .feature,
+  .step,
+  .niche,
+  .hub-btn,
+  .faq,
+  .account-card,
+  .auth-dialog,
+  .auth-google-dialog,
+  .searchable-options,
+  .coming-soon-dialog,
+  .about-card,
+  .monitor-card,
+  .testimonial-card,
+  .proof-card,
+  .proof-process,
+  .skeleton-card,
+  .plan-card,
+  .swipe-card,
+  .chat-panel,
+  .chat-suggestions,
+  .chat-form,
+  .flow li,
+  .price-card,
+  .cookie-card,
+  .cookie-settings-card,
+  .site-footer,
+  .chat-log,
+  .chat-privacy,
+  .from-bot .chat-bubble {
+    background: #ffffff;
+  }
+  .site-header,
+  .cookie-card,
+  .site-footer,
+  .chat-log {
+    background: var(--bg);
+  }
+  .price-card.dark,
+  .swipe-card-main,
+  .pilot,
+  .chat-head,
+  .chat-launcher {
+    background: var(--ink);
+  }
+  .price-card.example,
+  .swipe-card-gold,
+  .plan-card.gold-card,
+  .auth-setup,
+  .account-report-note,
+  .account-private-notice {
+    background: #f8f3e8;
+  }
+}
+
+/* Reduced motion: disable ambient drift */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none !important;
+    transform: none !important;
   }
 }
